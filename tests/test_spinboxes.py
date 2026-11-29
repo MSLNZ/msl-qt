@@ -5,7 +5,7 @@ import string
 
 import pytest
 
-from msl.qt import GREEK, DoubleSpinBox, QtGui
+from msl.qt import DoubleSpinBox, Greek, QtGui
 from msl.qt.widgets.spinbox import _SIPrefixValidator  # pyright: ignore[reportPrivateUsage]
 
 
@@ -97,8 +97,8 @@ def test_double_spinbox() -> None:  # noqa: PLR0915
     assert dsb.suffix() == ""
     assert dsb.toolTip() == ""
 
-    dsb = DoubleSpinBox(suffix=GREEK.beta.value)
-    assert dsb.suffix() == GREEK.beta.value
+    dsb = DoubleSpinBox(suffix=Greek.beta)
+    assert dsb.suffix() == Greek.beta.value
 
     dsb = DoubleSpinBox(
         value=4.3, minimum=-632, maximum=1e5, step=0.02, decimals=4, use_si_prefix=False, suffix="C", tooltip="hi"

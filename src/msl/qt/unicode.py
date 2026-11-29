@@ -16,10 +16,10 @@ __all__: list[str] = [
     "DEGREE",
     "DEGREE_C",
     "DEGREE_F",
-    "GREEK",
     "INFINITY",
     "MICRO",
     "PLUS_MINUS",
+    "Greek",
 ]
 
 DEGREE = "\u00b0"
@@ -41,7 +41,7 @@ PLUS_MINUS = "\u00b1"
 """[str][] &mdash; Plus-minus character."""
 
 
-class GREEK(Enum):
+class Greek(Enum):
     """Greek characters.
 
     Attributes:

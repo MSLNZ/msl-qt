@@ -38,10 +38,10 @@ from .unicode import (
     DEGREE,
     DEGREE_C,
     DEGREE_F,
-    GREEK,
     INFINITY,
     MICRO,
     PLUS_MINUS,
+    Greek,
 )
 from .utils import (
     drag_drop_paths,
@@ -73,7 +73,6 @@ __all__: list[str] = [
     "DEGREE",
     "DEGREE_C",
     "DEGREE_F",
-    "GREEK",
     "INFINITY",
     "LED",
     "MICRO",
@@ -82,6 +81,7 @@ __all__: list[str] = [
     "CheckBox",
     "ComboBox",
     "DoubleSpinBox",
+    "Greek",
     "LineEdit",
     "Logger",
     "LoopUntilAbort",

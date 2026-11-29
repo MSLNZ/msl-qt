@@ -5,6 +5,7 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from msl.qt.binding import QtGui, QtWidgets
+from msl.qt.unicode import Greek
 from msl.qt.utils import number_to_si, si_to_number
 
 if TYPE_CHECKING:
@@ -22,7 +23,7 @@ class SpinBox(QtWidgets.QSpinBox):
         maximum: int = 100,
         parent: QtWidgets.QWidget | None = None,
         step: int = 1,
-        suffix: str | None = None,
+        suffix: str | Greek | None = None,
         tooltip: str | None = None,
         value_changed: Callable[[int], Any] | None = None,
         editing_finished: Callable[[], Any] | None = None,
@@ -55,7 +56,7 @@ class SpinBox(QtWidgets.QSpinBox):
         if tooltip:
             self.setToolTip(tooltip)
         if suffix:
-            self.setSuffix(suffix)
+            self.setSuffix(suffix.value if isinstance(suffix, Greek) else suffix)
         if value_changed:
             _ = self.valueChanged.connect(value_changed)
         if editing_finished:
@@ -84,7 +85,7 @@ class DoubleSpinBox(QtWidgets.QDoubleSpinBox):
         step: float = 1,
         decimals: int = 2,
         parent: QtWidgets.QWidget | None = None,
-        suffix: str | None = None,
+        suffix: str | Greek | None = None,
         tooltip: str | None = None,
         use_si_prefix: bool = False,
         value_changed: Callable[[float], Any] | None = None,
@@ -129,7 +130,7 @@ class DoubleSpinBox(QtWidgets.QDoubleSpinBox):
         if tooltip:
             self.setToolTip(tooltip)
         if suffix:
-            self.setSuffix(suffix)
+            self.setSuffix(suffix.value if isinstance(suffix, Greek) else suffix)
         if value_changed:
             _ = self.valueChanged.connect(value_changed)
         if editing_finished:
