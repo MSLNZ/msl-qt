@@ -2,6 +2,25 @@
 
 Custom [Qt] components for the graphical user interface (GUI).
 
+!!! example "*Hello world!* example"
+    ```python
+    import sys
+
+    from msl.qt import Qt, QtWidgets, application
+
+    # 1. Initialise the application
+    app = application()
+
+    # 2. Create, configure and display a widget
+    label = QtWidgets.QLabel("Hello world!")
+    label.resize(250, 100)
+    label.setAlignment(Qt.AlignmentFlag.AlignCenter)
+    label.show()
+
+    # 3. Run the main event loop of the application
+    sys.exit(app.exec())
+    ```
+
 ## Prompt User
 
 The [prompt][] module provides functions to create a window to either notify the user of an event that happened or to request input from the user. The functions are also convenient in scripts, not just in a GUI application.
