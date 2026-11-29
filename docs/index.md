@@ -27,10 +27,10 @@ angle = prompt.number(f"Enter an angle [{DEGREE}]", minimum=0, maximum=360)
   </thead>
   <tr>
     <td><a href="api/prompt/#msl.qt.prompt.comment">comment</a></td>
-    <td>Prompt the user for a comment.</td>
+    <td>Prompt for a comment. A table displays the previous comments that were entered.</td>
     <td>
-      <a href="assets/images/comment.png" target="_blank" rel="noopener noreferrer">
-        <img src="assets/images/comment.png" style="width: 100%; height: auto;">
+      <a href="assets/images/comment.gif" target="_blank" rel="noopener noreferrer">
+        <img src="assets/images/comment.gif" style="width: 100%; height: auto;">
       </a>
     </td>
   </tr>

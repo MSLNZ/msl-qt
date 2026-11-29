@@ -302,7 +302,7 @@ def item(
 
 
 def comment(*, path: str | Path | None = None, title: str | None = None) -> str:
-    """Prompt the user for a comment.
+    """Prompt for a comment.
 
     Opens a [QDialog][QtWidgets.QDialog] to allow a user to enter a comment about
     a task that they are performing. The dialog provides a table of all the previous
@@ -311,10 +311,11 @@ def comment(*, path: str | Path | None = None, title: str | None = None) -> str:
     desired row(s) and then pressing the `Delete` key.
 
     This function is useful when acquiring data and you want to get a comment about
-    how the data was/will be acquired. Using a prompt to get a comment forces you to
-    enter a comment, or select and modify a previous comment, every time you acquire
-    data rather than having the comment as a constant in your program, which you might
-    forget to update before acquiring the next data run.
+    how the data is acquired so that you can save the comment to a file. Using a
+    prompt to get a comment forces you to enter a new comment, or select and modify
+    a previous comment, every time you run your program rather than having the comment
+    defined as a string value in your program which you might forget to update before
+    acquiring the next data run.
 
     !!! example "Run the example"
         ```console
