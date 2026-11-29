@@ -44,9 +44,9 @@ class Button(QtWidgets.QToolButton):
         Args:
             text: The text to display on the button.
             icon: Any object that is supported by [to_qicon][msl.qt.utils.to_qicon].
-            icon_size: Rescale the icon to the specified `size`.
+            icon_size: Rescale the icon to the specified *size*.
                 If the value is `None` then do not rescale the icon.
-                If an [int][] then set the width and the height to be the `size` value.
+                If an [int][] then set the width and the height to be the same *size* value.
                 If a [float][] then a scaling factor.
                 If a [tuple][] then the (width, height) values.
             left_click: The function to be called on a mouse left-click event.
@@ -141,7 +141,7 @@ class Button(QtWidgets.QToolButton):
         """The function to be called on a mouse left-click event.
 
         Args:
-            fcn: The function to be called on a mouse left-click event.
+            fcn: The function to call on a left-click event.
                 The function does not receive input arguments from the [Signal][msl.qt.binding.Signal].
         """
         _ = self.clicked.connect(fcn)
@@ -150,7 +150,7 @@ class Button(QtWidgets.QToolButton):
         """The function to be called on a mouse right-click event.
 
         Args:
-            fcn: The function to be called on a mouse right-click event.
+            fcn: The function to call on a right-click event.
                 The function does not receive input arguments from the [Signal][msl.qt.binding.Signal].
         """
         _ = self.customContextMenuRequested.connect(fcn)
