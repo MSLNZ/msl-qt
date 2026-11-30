@@ -1594,7 +1594,9 @@
 
 <a href="#msl.qt.utils.drag_drop_paths" class="headerlink" title="Permanent link">¤</a></h2>
 <div class="doc-signature highlight"><pre><span></span><code><span class="nf">drag_drop_paths</span><span class="p">(</span>
-    <span class="n">event</span><span class="p">:</span> <span class="n"><span title="msl.qt.binding.QtGui.QDragEnterEvent">QDragEnterEvent</span></span> <span class="o">|</span> <span class="n"><span title="msl.qt.binding.QtGui.QDropEvent">QDropEvent</span></span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">pattern</span><span class="p">:</span> <span class="n"><a class="autorefs autorefs-external" href="https://docs.python.org/3/builtins/stdtypes.html#str">str</a></span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
+    <span class="n">event</span><span class="p">:</span> <span class="n"><a class="autorefs autorefs-internal" title="            QDragEnterEvent (msl.qt.binding.QtGui.QDragEnterEvent)" href="../binding/#msl.qt.binding.QtGui.QDragEnterEvent">QDragEnterEvent</a></span> <span class="o">|</span> <span class="n"><a class="autorefs autorefs-internal" title="            QDropEvent (msl.qt.binding.QtGui.QDropEvent)" href="../binding/#msl.qt.binding.QtGui.QDropEvent">QDropEvent</a></span><span class="p">,</span>
+    <span class="o">*</span><span class="p">,</span>
+    <span class="n">pattern</span><span class="p">:</span> <span class="n"><a class="autorefs autorefs-external" href="https://docs.python.org/3/builtins/stdtypes.html#str">str</a></span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
 <span class="p">)</span> <span class="o">-&gt;</span> <span class="n"><a class="autorefs autorefs-external" href="https://docs.python.org/3/glossary.html#term-list">list</a></span><span class="p">[</span><span class="n"><a class="autorefs autorefs-external" href="https://docs.python.org/3/builtins/stdtypes.html#str">str</a></span><span class="p">]</span>
 </code></pre></div>
 
@@ -1619,7 +1621,7 @@
                 <code>event</code>
             </td>
             <td>
-                  <code><span title="msl.qt.binding.QtGui.QDragEnterEvent">QDragEnterEvent</span> | <span title="msl.qt.binding.QtGui.QDropEvent">QDropEvent</span></code>
+                  <code><a class="autorefs autorefs-internal" title="            QDragEnterEvent (msl.qt.binding.QtGui.QDragEnterEvent)" href="../binding/#msl.qt.binding.QtGui.QDragEnterEvent">QDragEnterEvent</a> | <a class="autorefs autorefs-internal" title="            QDropEvent (msl.qt.binding.QtGui.QDropEvent)" href="../binding/#msl.qt.binding.QtGui.QDropEvent">QDropEvent</a></code>
             </td>
             <td>
               <div class="doc-md-description">
@@ -1731,14 +1733,16 @@ See <a class="autorefs autorefs-external" href="https://docs.python.org/3/librar
 
 <a href="#msl.qt.utils.excepthook" class="headerlink" title="Permanent link">¤</a></h2>
 <div class="doc-signature highlight"><pre><span></span><code><span class="nf">excepthook</span><span class="p">(</span>
-    <span class="n">typ</span><span class="p">:</span> <span class="n"><a class="autorefs autorefs-external" href="https://docs.python.org/3/glossary.html#term-type">type</a></span><span class="p">[</span><span class="n"><a class="autorefs autorefs-external" href="https://docs.python.org/3/builtins/exceptions.html#BaseException">BaseException</a></span><span class="p">],</span> <span class="n">value</span><span class="p">:</span> <span class="n"><a class="autorefs autorefs-external" href="https://docs.python.org/3/builtins/exceptions.html#BaseException">BaseException</a></span><span class="p">,</span> <span class="n">tb</span><span class="p">:</span> <span class="n"><a class="autorefs autorefs-external" title="types.TracebackType" href="https://docs.python.org/3/library/types.html#types.TracebackType">TracebackType</a></span> <span class="o">|</span> <span class="kc">None</span>
+    <span class="n">typ</span><span class="p">:</span> <span class="n"><a class="autorefs autorefs-external" href="https://docs.python.org/3/glossary.html#term-type">type</a></span><span class="p">[</span><span class="n"><a class="autorefs autorefs-external" href="https://docs.python.org/3/builtins/exceptions.html#BaseException">BaseException</a></span><span class="p">],</span>
+    <span class="n">value</span><span class="p">:</span> <span class="n"><a class="autorefs autorefs-external" href="https://docs.python.org/3/builtins/exceptions.html#BaseException">BaseException</a></span><span class="p">,</span>
+    <span class="n">tb</span><span class="p">:</span> <span class="n"><a class="autorefs autorefs-external" title="types.TracebackType" href="https://docs.python.org/3/library/types.html#types.TracebackType">TracebackType</a></span> <span class="o">|</span> <span class="kc">None</span><span class="p">,</span>
 <span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span>
 </code></pre></div>
 
     <div class="doc doc-contents ">
 
         <p>Display unhandled exceptions in a <a class="autorefs autorefs-internal" title="            QMessageBox" href="../binding/#msl.qt.binding.QtWidgets.QMessageBox">QMessageBox</a>.</p>
-<p>Because Qt's C++ event loop traps unhandled Python exceptions occurring inside
+<p>Since Qt's C++ event loop traps unhandled Python exceptions occurring inside
 signal slots and virtual methods, relying on Python's default error-handling
 behaviour often leads to silent failures, truncated tracebacks, or abrupt process
 crashes without user feedback. Using this <code>excepthook</code> will help debug Qt errors
@@ -1862,7 +1866,7 @@ by displaying a dialog window with the traceback of the exception.</p>
 <span class="normal">189</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">excepthook</span><span class="p">(</span><span class="n">typ</span><span class="p">:</span> <span class="nb">type</span><span class="p">[</span><span class="ne">BaseException</span><span class="p">],</span> <span class="n">value</span><span class="p">:</span> <span class="ne">BaseException</span><span class="p">,</span> <span class="n">tb</span><span class="p">:</span> <span class="n">TracebackType</span> <span class="o">|</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
 <span class="w">    </span><span class="sd">"""Display unhandled exceptions in a [QMessageBox][QtWidgets.QMessageBox].</span>
 
-<span class="sd">    Because Qt's C++ event loop traps unhandled Python exceptions occurring inside</span>
+<span class="sd">    Since Qt's C++ event loop traps unhandled Python exceptions occurring inside</span>
 <span class="sd">    signal slots and virtual methods, relying on Python's default error-handling</span>
 <span class="sd">    behaviour often leads to silent failures, truncated tracebacks, or abrupt process</span>
 <span class="sd">    crashes without user feedback. Using this `excepthook` will help debug Qt errors</span>
@@ -1980,12 +1984,15 @@ by displaying a dialog window with the traceback of the exception.</p>
 
 <a href="#msl.qt.utils.icon_to_base64" class="headerlink" title="Permanent link">¤</a></h2>
 <div class="doc-signature highlight"><pre><span></span><code><span class="nf">icon_to_base64</span><span class="p">(</span>
-    <span class="n">icon</span><span class="p">:</span> <span class="n"><a class="autorefs autorefs-external" href="https://docs.python.org/3/glossary.html#term-object">object</a></span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">fmt</span><span class="p">:</span> <span class="n"><a class="autorefs autorefs-internal" title="            ImageFormat
+    <span class="n">icon</span><span class="p">:</span> <span class="n"><a class="autorefs autorefs-external" href="https://docs.python.org/3/glossary.html#term-object">object</a></span><span class="p">,</span>
+    <span class="o">*</span><span class="p">,</span>
+    <span class="n">fmt</span><span class="p">:</span> <span class="n"><a class="autorefs autorefs-internal" title="            ImageFormat
 
 
   
       module-attribute
-   (msl.qt.typing.ImageFormat)" href="../typing/#msl.qt.typing.ImageFormat">ImageFormat</a></span> <span class="o">=</span> <span class="s2">"png"</span><span class="p">,</span> <span class="n">dpm</span><span class="p">:</span> <span class="n"><a class="autorefs autorefs-external" href="https://docs.python.org/3/builtins/functions.html#int">int</a></span> <span class="o">=</span> <span class="mi">3780</span>
+   (msl.qt.typing.ImageFormat)" href="../typing/#msl.qt.typing.ImageFormat">ImageFormat</a></span> <span class="o">=</span> <span class="s2">"png"</span><span class="p">,</span>
+    <span class="n">dpm</span><span class="p">:</span> <span class="n"><a class="autorefs autorefs-external" href="https://docs.python.org/3/builtins/functions.html#int">int</a></span> <span class="o">=</span> <span class="mi">3780</span>
 <span class="p">)</span> <span class="o">-&gt;</span> <span class="n"><a class="autorefs autorefs-internal" title="            QByteArray (msl.qt.binding.QtCore.QByteArray)" href="../binding/#msl.qt.binding.QtCore.QByteArray">QByteArray</a></span>
 </code></pre></div>
 
@@ -2257,7 +2264,9 @@ The default value of <code>3780</code> DPM corresponds to <code>96</code> DPI (d
 
 
 <a href="#msl.qt.utils.number_to_si" class="headerlink" title="Permanent link">¤</a></h2>
-<div class="doc-signature highlight"><pre><span></span><code><span class="nf">number_to_si</span><span class="p">(</span><span class="n">number</span><span class="p">:</span> <span class="n"><a class="autorefs autorefs-external" href="https://docs.python.org/3/builtins/functions.html#float">float</a></span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">unicode</span><span class="p">:</span> <span class="n"><a class="autorefs autorefs-external" href="https://docs.python.org/3/builtins/functions.html#bool">bool</a></span> <span class="o">=</span> <span class="kc">True</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n"><a class="autorefs autorefs-external" href="https://docs.python.org/3/builtins/stdtypes.html#tuple">tuple</a></span><span class="p">[</span><span class="n"><a class="autorefs autorefs-external" href="https://docs.python.org/3/builtins/functions.html#float">float</a></span><span class="p">,</span> <span class="n"><a class="autorefs autorefs-external" href="https://docs.python.org/3/builtins/stdtypes.html#str">str</a></span><span class="p">]</span>
+<div class="doc-signature highlight"><pre><span></span><code><span class="nf">number_to_si</span><span class="p">(</span>
+    <span class="n">number</span><span class="p">:</span> <span class="n"><a class="autorefs autorefs-external" href="https://docs.python.org/3/builtins/functions.html#float">float</a></span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">unicode</span><span class="p">:</span> <span class="n"><a class="autorefs autorefs-external" href="https://docs.python.org/3/builtins/functions.html#bool">bool</a></span> <span class="o">=</span> <span class="kc">True</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="n"><a class="autorefs autorefs-external" href="https://docs.python.org/3/builtins/stdtypes.html#tuple">tuple</a></span><span class="p">[</span><span class="n"><a class="autorefs autorefs-external" href="https://docs.python.org/3/builtins/functions.html#float">float</a></span><span class="p">,</span> <span class="n"><a class="autorefs autorefs-external" href="https://docs.python.org/3/builtins/stdtypes.html#str">str</a></span><span class="p">]</span>
 </code></pre></div>
 
     <div class="doc doc-contents ">
@@ -2671,7 +2680,9 @@ The default mode is to keep the aspect ratio.</p>
 
 
 <a href="#msl.qt.utils.save_image" class="headerlink" title="Permanent link">¤</a></h2>
-<div class="doc-signature highlight"><pre><span></span><code><span class="nf">save_image</span><span class="p">(</span><span class="n">widget</span><span class="p">:</span> <span class="n"><a class="autorefs autorefs-internal" title="            QWidget (msl.qt.binding.QtWidgets.QWidget)" href="../binding/#msl.qt.binding.QtWidgets.QWidget">QWidget</a></span><span class="p">,</span> <span class="n">path</span><span class="p">:</span> <span class="n"><a class="autorefs autorefs-external" href="https://docs.python.org/3/builtins/stdtypes.html#str">str</a></span> <span class="o">|</span> <span class="n"><a class="autorefs autorefs-external" title="pathlib.Path" href="https://docs.python.org/3/library/pathlib.html#pathlib.Path">Path</a></span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">quality</span><span class="p">:</span> <span class="n"><a class="autorefs autorefs-external" href="https://docs.python.org/3/builtins/functions.html#int">int</a></span> <span class="o">=</span> <span class="o">-</span><span class="mi">1</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n"><a class="autorefs autorefs-internal" title="            QPixmap (msl.qt.binding.QtGui.QPixmap)" href="../binding/#msl.qt.binding.QtGui.QPixmap">QPixmap</a></span>
+<div class="doc-signature highlight"><pre><span></span><code><span class="nf">save_image</span><span class="p">(</span>
+    <span class="n">widget</span><span class="p">:</span> <span class="n"><a class="autorefs autorefs-internal" title="            QWidget (msl.qt.binding.QtWidgets.QWidget)" href="../binding/#msl.qt.binding.QtWidgets.QWidget">QWidget</a></span><span class="p">,</span> <span class="n">path</span><span class="p">:</span> <span class="n"><a class="autorefs autorefs-external" href="https://docs.python.org/3/builtins/stdtypes.html#str">str</a></span> <span class="o">|</span> <span class="n"><a class="autorefs autorefs-external" title="pathlib.Path" href="https://docs.python.org/3/library/pathlib.html#pathlib.Path">Path</a></span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">quality</span><span class="p">:</span> <span class="n"><a class="autorefs autorefs-external" href="https://docs.python.org/3/builtins/functions.html#int">int</a></span> <span class="o">=</span> <span class="o">-</span><span class="mi">1</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="n"><a class="autorefs autorefs-internal" title="            QPixmap (msl.qt.binding.QtGui.QPixmap)" href="../binding/#msl.qt.binding.QtGui.QPixmap">QPixmap</a></span>
 </code></pre></div>
 
     <div class="doc doc-contents ">

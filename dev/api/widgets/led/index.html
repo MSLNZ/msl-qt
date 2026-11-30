@@ -1921,7 +1921,7 @@
       class-attribute
       instance-attribute
   " href="#msl.qt.widgets.led.LED.clicked">clicked</a> <a class="autorefs autorefs-internal" title="            Signal" href="../../binding/#msl.qt.binding.Signal">Signal</a>. The function receives
-the <em>on</em>/<em>off</em> state from the <a class="autorefs autorefs-internal" title="            Signal" href="../../binding/#msl.qt.binding.Signal">Signal</a>.</p>
+the <em>on</em>/<em>off</em> state (as a <a class="autorefs autorefs-external" href="https://docs.python.org/3/builtins/functions.html#bool">bool</a>) from the <a class="autorefs autorefs-internal" title="            Signal" href="../../binding/#msl.qt.binding.Signal">Signal</a>.</p>
               </div>
             </td>
             <td>
@@ -2021,7 +2021,7 @@ The value is passed to <a class="autorefs autorefs-internal" title="            
       class-attribute
       instance-attribute
   " href="#msl.qt.widgets.led.LED.toggled">toggled</a> <a class="autorefs autorefs-internal" title="            Signal" href="../../binding/#msl.qt.binding.Signal">Signal</a>. The function receives
-the <em>on</em>/<em>off</em> state from the <a class="autorefs autorefs-internal" title="            Signal" href="../../binding/#msl.qt.binding.Signal">Signal</a>.</p>
+the <em>on</em>/<em>off</em> state (as a <a class="autorefs autorefs-external" href="https://docs.python.org/3/builtins/functions.html#bool">bool</a>) from the <a class="autorefs autorefs-internal" title="            Signal" href="../../binding/#msl.qt.binding.Signal">Signal</a>.</p>
               </div>
             </td>
             <td>
@@ -2129,7 +2129,7 @@ the <em>on</em>/<em>off</em> state from the <a class="autorefs autorefs-internal
 <span class="sd">        clickable: Whether the *on*/*off* state of the LED can be changed by clicking on it.</span>
 <span class="sd">        clicked: A callable function to use as a [Slot][msl.qt.binding.Slot] for the</span>
 <span class="sd">            [clicked][..clicked] [Signal][msl.qt.binding.Signal]. The function receives</span>
-<span class="sd">            the *on*/*off* state from the [Signal][msl.qt.binding.Signal].</span>
+<span class="sd">            the *on*/*off* state (as a [bool][]) from the [Signal][msl.qt.binding.Signal].</span>
 <span class="sd">        on_color: The color of the LED when it is *on*.</span>
 <span class="sd">            The value is passed to [to_qcolor][msl.qt.utils.to_qcolor].</span>
 <span class="sd">        off_color: The color of the LED when it is *off*.</span>
@@ -2138,7 +2138,7 @@ the <em>on</em>/<em>off</em> state from the <a class="autorefs autorefs-internal
 <span class="sd">        shape: The shape to draw the LED.</span>
 <span class="sd">        toggled: A callable function to use as a [Slot][msl.qt.binding.Slot] for the</span>
 <span class="sd">            [toggled][..toggled] [Signal][msl.qt.binding.Signal]. The function receives</span>
-<span class="sd">            the *on*/*off* state from the [Signal][msl.qt.binding.Signal].</span>
+<span class="sd">            the *on*/*off* state (as a [bool][]) from the [Signal][msl.qt.binding.Signal].</span>
 <span class="sd">        tooltip: The tooltip to use for the LED.</span>
 <span class="sd">    """</span>
     <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">(</span><span class="n">parent</span><span class="o">=</span><span class="n">parent</span><span class="p">)</span>
@@ -2302,7 +2302,7 @@ the <em>on</em>/<em>off</em> state from the <a class="autorefs autorefs-internal
       property
       writable
   " href="#msl.qt.widgets.led.LED.is_clickable">is_clickable</a> is <code>False</code>).</p>
-<p>The <em>on</em>/<em>off</em> state of the LED is emitted.</p>
+<p>The <em>on</em>/<em>off</em> state (as a <a class="autorefs autorefs-external" href="https://docs.python.org/3/builtins/functions.html#bool">bool</a>) of the LED is emitted.</p>
 
     </div>
 
@@ -2377,7 +2377,7 @@ the <em>on</em>/<em>off</em> state from the <a class="autorefs autorefs-internal
     <div class="doc doc-contents ">
 
         <p><a class="autorefs autorefs-internal" title="            Signal" href="../../binding/#msl.qt.binding.Signal">Signal</a> emitted when the LED changes its <em>on</em>/<em>off</em> state.</p>
-<p>The <em>on</em>/<em>off</em> state of the LED is emitted.</p>
+<p>The <em>on</em>/<em>off</em> state (as a <a class="autorefs autorefs-external" href="https://docs.python.org/3/builtins/functions.html#bool">bool</a>) of the LED is emitted.</p>
 
     </div>
 

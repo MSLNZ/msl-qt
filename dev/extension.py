@@ -274,6 +274,24 @@ def update_qt_gui(qt_gui: griffe.Module) -> None:
     )
     qt_gui.set_member(q_rgba_64.name, q_rgba_64)
 
+    q_drag_enter_event = griffe.Class(
+        name="QDragEnterEvent",
+        docstring=griffe.Docstring(
+            "Binding to the [QDragEnterEvent](https://doc.qt.io/qt-6/qdragenterevent.html) class "
+            "(via [PySide6][PySide6.QtGui.QDragEnterEvent] or [PyQt6][PyQt6.QtGui.QDragEnterEvent])."
+        ),
+    )
+    qt_gui.set_member(q_drag_enter_event.name, q_drag_enter_event)
+
+    q_drop_event = griffe.Class(
+        name="QDropEvent",
+        docstring=griffe.Docstring(
+            "Binding to the [QDropEvent](https://doc.qt.io/qt-6/qdropevent.html) class "
+            "(via [PySide6][PySide6.QtGui.QDropEvent] or [PyQt6][PyQt6.QtGui.QDropEvent])."
+        ),
+    )
+    qt_gui.set_member(q_drop_event.name, q_drop_event)
+
 
 def update_qt_svg(_: griffe.Module) -> None:
     """Update the QtSvg module."""

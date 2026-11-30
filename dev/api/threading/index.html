@@ -1706,8 +1706,92 @@
 </code></pre></div>
 <details class="abstract">
 <summary>Click to view the example source code</summary>
-<div class="highlight"><pre><span></span><code><span class="o">--</span><span class="mi">8</span> <span class="o">&lt;</span> <span class="o">--</span><span class="s2">"src/msl/examples/qt/loop_until_abort_sleep.py"</span>
+<p><!-- fmt: off -->
+<div class="highlight"><pre><span></span><code><span class="sd">"""Illustrates the use of the `LoopUntilAbort` class.</span>
+
+<span class="sd">Uses single-shot mode using a random sleep time.</span>
+<span class="sd">"""</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">__future__</span><span class="w"> </span><span class="kn">import</span> <span class="n">annotations</span>
+
+<span class="kn">import</span><span class="w"> </span><span class="nn">random</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">msl.qt</span><span class="w"> </span><span class="kn">import</span> <span class="n">LoopUntilAbort</span><span class="p">,</span> <span class="n">Sleep</span><span class="p">,</span> <span class="n">Slot</span>
+
+
+<span class="k">class</span><span class="w"> </span><span class="nc">LoopSleep</span><span class="p">(</span><span class="n">LoopUntilAbort</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Illustrates the use of the `LoopUntilAbort` class in single-shot mode."""</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Initialize the `LoopUntilAbort` class in single-shot mode."""</span>
+        <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">(</span><span class="n">single_shot</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+
+        <span class="c1"># Create the `Sleep` thread, which uses `SleepWorker` as the `Worker` class</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">sleep</span><span class="p">:</span> <span class="n">Sleep</span> <span class="o">=</span> <span class="n">Sleep</span><span class="p">()</span>
+
+        <span class="c1"># Call `self.update_status_bar_text` when sleeping is finished</span>
+        <span class="n">_</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">sleep</span><span class="o">.</span><span class="n">finished</span><span class="o">.</span><span class="n">connect</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">update_status_bar_text</span><span class="p">)</span>
+
+        <span class="c1"># To illustrate how to disconnect from a `Signal` we add another</span>
+        <span class="c1"># `Slot` to be called when sleeping is finished</span>
+        <span class="n">_</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">sleep</span><span class="o">.</span><span class="n">finished</span><span class="o">.</span><span class="n">connect</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">countdown</span><span class="p">)</span>
+
+    <span class="nd">@Slot</span><span class="p">()</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">countdown</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Slot to be called on a `Sleep.finished` signal."""</span>
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">iteration</span> <span class="o">==</span> <span class="mi">5</span><span class="p">:</span>  <span class="c1"># then stop being notified of the countdown</span>
+            <span class="n">_</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">sleep</span><span class="o">.</span><span class="n">finished</span><span class="o">.</span><span class="n">disconnect</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">countdown</span><span class="p">)</span>
+        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"countdown: </span><span class="si">{</span><span class="mi">5</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="bp">self</span><span class="o">.</span><span class="n">iteration</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+
+    <span class="nd">@Slot</span><span class="p">()</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">update_status_bar_text</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Slot to be called on a `Sleep.finished` signal."""</span>
+        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"finished loop #: </span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">iteration</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+
+        <span class="c1"># You can access attributes from the `SleepWorker` class (i.e., self.sleep.seconds)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">set_status_bar_text</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Slept for </span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">sleep</span><span class="o">.</span><span class="n">seconds</span><span class="si">:</span><span class="s2">.3f</span><span class="si">}</span><span class="s2"> seconds"</span><span class="p">)</span>
+
+        <span class="c1"># Run the loop one more time (only if the loop's `QTimer` still exists)</span>
+        <span class="c1"># NOTE: Do not call `self.loop()` directly, you must call `self.loop_once()`</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">loop_once</span><span class="p">()</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">loop</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Overrides `LoopUntilAbort.loop()`."""</span>
+        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"started loop  #: </span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">iteration</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+
+        <span class="c1"># Pick a random number of seconds to sleep for</span>
+        <span class="n">sleep_for_this_many_seconds</span> <span class="o">=</span> <span class="n">random</span><span class="o">.</span><span class="n">randint</span><span class="p">(</span><span class="mi">100</span><span class="p">,</span> <span class="mi">2000</span><span class="p">)</span> <span class="o">*</span> <span class="mf">1e-3</span>
+
+        <span class="c1"># The `sleep_for_this_many_seconds` parameter gets passed to the</span>
+        <span class="c1"># constructor of the `SleepWorker` class and the `Sleep` thread starts</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">sleep</span><span class="o">.</span><span class="n">start</span><span class="p">(</span><span class="n">sleep_for_this_many_seconds</span><span class="p">)</span>
+
+        <span class="c1"># The `self.sleep.start()` call does not block (if it did the GUI would freeze)</span>
+        <span class="c1"># so setting the label text will be executed immediately</span>
+        <span class="n">text</span> <span class="o">=</span> <span class="p">(</span>
+            <span class="sa">f</span><span class="s2">"Sleeping for </span><span class="si">{</span><span class="n">sleep_for_this_many_seconds</span><span class="si">:</span><span class="s2">.3f</span><span class="si">}</span><span class="s2"> seconds.</span><span class="se">\n</span><span class="s2">"</span>
+            <span class="sa">f</span><span class="s2">"You can move and resize the window because it remains responsive."</span>
+        <span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">set_label_text</span><span class="p">(</span><span class="n">text</span><span class="p">)</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">cleanup</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Overrides `LoopUntilAbort.cleanup()`."""</span>
+        <span class="c1"># Stop the `Sleep` thread before exiting the program.</span>
+        <span class="c1"># Waiting for the thread to stop is a blocking call,</span>
+        <span class="c1"># so the GUI will be frozen while it is closing.</span>
+        <span class="n">_</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">sleep</span><span class="o">.</span><span class="n">stop</span><span class="p">()</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">show</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Show the widget and start the loop."""</span>
+    <span class="n">loop</span> <span class="o">=</span> <span class="n">LoopSleep</span><span class="p">()</span>
+    <span class="n">loop</span><span class="o">.</span><span class="n">start</span><span class="p">()</span>
+
+
+<span class="k">if</span> <span class="vm">__name__</span> <span class="o">==</span> <span class="s2">"__main__"</span><span class="p">:</span>
+    <span class="n">show</span><span class="p">()</span>
 </code></pre></div>
+<!-- fmt: on --></p>
 </details>
 </div>
 
@@ -1732,7 +1816,7 @@
 
         <p>Process a long running or blocking operation in a background thread.</p>
 
-        <p>Subclass <a class="autorefs autorefs-internal" title="            Worker" href="#msl.qt.threading.Worker">Worker</a> and override the <a class="autorefs autorefs-internal" title="            process" href="#msl.qt.threading.Worker.process">process()</a> method.</p>
+        <p>You must subclass <a class="autorefs autorefs-internal" title="            Worker" href="#msl.qt.threading.Worker">Worker</a> and override the <a class="autorefs autorefs-internal" title="            process" href="#msl.qt.threading.Worker.process">process()</a> method.</p>
 <p>The <code>*args</code> and <code>**kwargs</code> parameters are passed to the constructor of the
 <a class="autorefs autorefs-internal" title="            Worker" href="#msl.qt.threading.Worker">Worker</a> when the <a class="autorefs autorefs-internal" title="            start" href="#msl.qt.threading.Thread.start">Thread.start()</a> method is called.</p>
 <div class="admonition tip">
@@ -1774,7 +1858,7 @@ they are attributes of the <a class="autorefs autorefs-internal" title="        
 <span class="normal">42</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="o">*</span><span class="n">args</span><span class="p">:</span> <span class="n">Any</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">:</span> <span class="n">Any</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>  <span class="c1"># noqa: ANN401, ARG002</span>
 <span class="w">    </span><span class="sa">r</span><span class="sd">"""Process a long running or blocking operation in a background thread.</span>
 
-<span class="sd">    Subclass [Worker][...Worker] and override the [process()][...Worker.process] method.</span>
+<span class="sd">    You must subclass [Worker][...Worker] and override the [process()][...Worker.process] method.</span>
 
 <span class="sd">    The `*args` and `**kwargs` parameters are passed to the constructor of the</span>
 <span class="sd">    [Worker][...Worker] when the [Thread.start()][...Thread.start] method is called.</span>
@@ -2070,7 +2154,9 @@ they are attributes of the <a class="autorefs autorefs-internal" title="        
 
 
 <a href="#msl.qt.threading.Thread.error_handler" class="headerlink" title="Permanent link">¤</a></h3>
-<div class="doc-signature highlight"><pre><span></span><code><span class="nf">error_handler</span><span class="p">(</span><span class="n">exception</span><span class="p">:</span> <span class="n"><a class="autorefs autorefs-external" href="https://docs.python.org/3/builtins/exceptions.html#BaseException">BaseException</a></span><span class="p">,</span> <span class="n">traceback</span><span class="p">:</span> <span class="n"><a class="autorefs autorefs-external" title="types.TracebackType" href="https://docs.python.org/3/library/types.html#types.TracebackType">TracebackType</a></span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span>
+<div class="doc-signature highlight"><pre><span></span><code><span class="nf">error_handler</span><span class="p">(</span>
+    <span class="n">exception</span><span class="p">:</span> <span class="n"><a class="autorefs autorefs-external" href="https://docs.python.org/3/builtins/exceptions.html#BaseException">BaseException</a></span><span class="p">,</span> <span class="n">traceback</span><span class="p">:</span> <span class="n"><a class="autorefs autorefs-external" title="types.TracebackType" href="https://docs.python.org/3/library/types.html#types.TracebackType">TracebackType</a></span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span>
 </code></pre></div>
 
     <div class="doc doc-contents ">
@@ -2543,12 +2629,14 @@ or <code>None</code> if the thread is not running.</p>
 
 <a href="#msl.qt.threading.Thread.worker_connect" class="headerlink" title="Permanent link">¤</a></h3>
 <div class="doc-signature highlight"><pre><span></span><code><span class="nf">worker_connect</span><span class="p">(</span>
-    <span class="n">signal</span><span class="p">:</span> <span class="n"><a class="autorefs autorefs-external" href="https://docs.python.org/3/builtins/stdtypes.html#str">str</a></span> <span class="o">|</span> <span class="n"><a class="autorefs autorefs-internal" title="            Signal (msl.qt.binding.Signal)" href="../binding/#msl.qt.binding.Signal">Signal</a></span><span class="p">,</span> <span class="n">slot</span><span class="p">:</span> <span class="n"><a class="autorefs autorefs-internal" title="            SlotType
+    <span class="n">signal</span><span class="p">:</span> <span class="n"><a class="autorefs autorefs-external" href="https://docs.python.org/3/builtins/stdtypes.html#str">str</a></span> <span class="o">|</span> <span class="n"><a class="autorefs autorefs-internal" title="            Signal (msl.qt.binding.Signal)" href="../binding/#msl.qt.binding.Signal">Signal</a></span><span class="p">,</span>
+    <span class="n">slot</span><span class="p">:</span> <span class="n"><a class="autorefs autorefs-internal" title="            SlotType
 
 
   
       module-attribute
-   (msl.qt.typing.SlotType)" href="../typing/#msl.qt.typing.SlotType">SlotType</a></span><span class="p">,</span> <span class="nb">type</span><span class="p">:</span> <span class="n"><a class="autorefs autorefs-internal" title="            ConnectionType (msl.qt.binding.QtCore.Qt.ConnectionType)" href="../binding/#msl.qt.binding.QtCore.Qt.ConnectionType">ConnectionType</a></span> <span class="o">=</span> <span class="n"><span title="msl.qt.binding.QtCore.Qt.ConnectionType.AutoConnection">AutoConnection</span></span>
+   (msl.qt.typing.SlotType)" href="../typing/#msl.qt.typing.SlotType">SlotType</a></span><span class="p">,</span>
+    <span class="nb">type</span><span class="p">:</span> <span class="n"><a class="autorefs autorefs-internal" title="            ConnectionType (msl.qt.binding.QtCore.Qt.ConnectionType)" href="../binding/#msl.qt.binding.QtCore.Qt.ConnectionType">ConnectionType</a></span> <span class="o">=</span> <span class="n"><span title="msl.qt.binding.QtCore.Qt.ConnectionType.AutoConnection">AutoConnection</span></span><span class="p">,</span>
 <span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span>
 </code></pre></div>
 
@@ -2744,12 +2832,13 @@ the <code>name</code> parameter that was specified in the <a class="autorefs aut
 
 <a href="#msl.qt.threading.Thread.worker_disconnect" class="headerlink" title="Permanent link">¤</a></h3>
 <div class="doc-signature highlight"><pre><span></span><code><span class="nf">worker_disconnect</span><span class="p">(</span>
-    <span class="n">signal</span><span class="p">:</span> <span class="n"><a class="autorefs autorefs-external" href="https://docs.python.org/3/builtins/stdtypes.html#str">str</a></span> <span class="o">|</span> <span class="n"><a class="autorefs autorefs-internal" title="            Signal (msl.qt.binding.Signal)" href="../binding/#msl.qt.binding.Signal">Signal</a></span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span> <span class="n">slot</span><span class="p">:</span> <span class="n"><a class="autorefs autorefs-internal" title="            SlotType
+    <span class="n">signal</span><span class="p">:</span> <span class="n"><a class="autorefs autorefs-external" href="https://docs.python.org/3/builtins/stdtypes.html#str">str</a></span> <span class="o">|</span> <span class="n"><a class="autorefs autorefs-internal" title="            Signal (msl.qt.binding.Signal)" href="../binding/#msl.qt.binding.Signal">Signal</a></span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+    <span class="n">slot</span><span class="p">:</span> <span class="n"><a class="autorefs autorefs-internal" title="            SlotType
 
 
   
       module-attribute
-   (msl.qt.typing.SlotType)" href="../typing/#msl.qt.typing.SlotType">SlotType</a></span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
+   (msl.qt.typing.SlotType)" href="../typing/#msl.qt.typing.SlotType">SlotType</a></span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
 <span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span>
 </code></pre></div>
 

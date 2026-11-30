@@ -1753,7 +1753,7 @@ override the <a class="autorefs autorefs-internal" title="            cleanup" h
     <span class="k">def</span><span class="w"> </span><span class="nf">cleanup</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
 <span class="w">        </span><span class="sd">"""Overrides `LoopUntilAbort.cleanup()`.</span>
 
-<span class="sd">        This method gets called when the LoopExample window is closing.</span>
+<span class="sd">        This method gets called when the `LoopUntilAbort` window is closing.</span>
 <span class="sd">        """</span>
         <span class="n">_</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">f</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Stopped at </span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">current_time</span><span class="si">}</span><span class="se">\n</span><span class="s2">"</span><span class="p">)</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">f</span><span class="o">.</span><span class="n">close</span><span class="p">()</span>

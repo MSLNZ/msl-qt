@@ -1342,7 +1342,7 @@
 <span class="w">    </span><span class="sd">"""Main Window."""</span>
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">"""Main Window to contain ComboBoxes."""</span>
+<span class="w">        </span><span class="sd">"""Main Window to contain the `SpinBox` and `DoubleSpinBox`."""</span>
         <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">()</span>
 
         <span class="bp">self</span><span class="o">.</span><span class="n">angle</span><span class="p">:</span> <span class="n">SpinBox</span> <span class="o">=</span> <span class="n">SpinBox</span><span class="p">(</span>
@@ -1427,7 +1427,7 @@
     <span class="n">step</span><span class="p">:</span> <span class="n"><a class="autorefs autorefs-external" href="https://docs.python.org/3/builtins/functions.html#float">float</a></span> <span class="o">=</span> <span class="mi">1</span><span class="p">,</span>
     <span class="n">decimals</span><span class="p">:</span> <span class="n"><a class="autorefs autorefs-external" href="https://docs.python.org/3/builtins/functions.html#int">int</a></span> <span class="o">=</span> <span class="mi">2</span><span class="p">,</span>
     <span class="n">parent</span><span class="p">:</span> <span class="n"><a class="autorefs autorefs-internal" title="            QWidget (msl.qt.binding.QtWidgets.QWidget)" href="../../binding/#msl.qt.binding.QtWidgets.QWidget">QWidget</a></span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
-    <span class="n">suffix</span><span class="p">:</span> <span class="n"><a class="autorefs autorefs-external" href="https://docs.python.org/3/builtins/stdtypes.html#str">str</a></span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+    <span class="n">suffix</span><span class="p">:</span> <span class="n"><a class="autorefs autorefs-external" href="https://docs.python.org/3/builtins/stdtypes.html#str">str</a></span> <span class="o">|</span> <span class="n"><a class="autorefs autorefs-internal" title="            Greek (msl.qt.unicode.Greek)" href="../../unicode/#msl.qt.unicode.Greek">Greek</a></span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
     <span class="n">tooltip</span><span class="p">:</span> <span class="n"><a class="autorefs autorefs-external" href="https://docs.python.org/3/builtins/stdtypes.html#str">str</a></span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
     <span class="n">use_si_prefix</span><span class="p">:</span> <span class="n"><a class="autorefs autorefs-external" href="https://docs.python.org/3/builtins/functions.html#bool">bool</a></span> <span class="o">=</span> <span class="kc">False</span><span class="p">,</span>
     <span class="n">value_changed</span><span class="p">:</span> <span class="n"><a class="autorefs autorefs-external" title="typing.Callable" href="https://docs.python.org/3/library/typing.html#typing.Callable">Callable</a></span><span class="p">[[</span><span class="n"><a class="autorefs autorefs-external" href="https://docs.python.org/3/builtins/functions.html#float">float</a></span><span class="p">],</span> <span class="n"><a class="autorefs autorefs-external" title="typing.Any" href="https://docs.python.org/3/library/typing.html#typing.Any">Any</a></span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
@@ -1560,11 +1560,11 @@
                 <code>suffix</code>
             </td>
             <td>
-                  <code><a class="autorefs autorefs-external" href="https://docs.python.org/3/builtins/stdtypes.html#str">str</a> | None</code>
+                  <code><a class="autorefs autorefs-external" href="https://docs.python.org/3/builtins/stdtypes.html#str">str</a> | <a class="autorefs autorefs-internal" title="            Greek (msl.qt.unicode.Greek)" href="../../unicode/#msl.qt.unicode.Greek">Greek</a> | None</code>
             </td>
             <td>
               <div class="doc-md-description">
-                <p>The text to display after the value (i.e., the <em>unit</em> of the displayed value).</p>
+                <p>The text to display after the value (i.e., the <em>unit</em> of a measured value).</p>
               </div>
             </td>
             <td>
@@ -1597,7 +1597,7 @@
             <td>
               <div class="doc-md-description">
                 <p>Whether to use an SI prefix to represent the number,
-e.g., a value of <code>0.00431</code> is represented as <code>4.31 m</code>.</p>
+e.g., a value of <code>0.00431</code> is displayed as <code>4.31 m</code>.</p>
               </div>
             </td>
             <td>
@@ -1652,8 +1652,7 @@ The function does not receive any arguments from the <a class="autorefs autorefs
 
                   <details class="mkdocstrings-source">
                     <summary>Source code in <code>src/msl/qt/widgets/spinbox.py</code></summary>
-                    <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 78</span>
-<span class="normal"> 79</span>
+                    <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 79</span>
 <span class="normal"> 80</span>
 <span class="normal"> 81</span>
 <span class="normal"> 82</span>
@@ -1710,7 +1709,8 @@ The function does not receive any arguments from the <a class="autorefs autorefs
 <span class="normal">133</span>
 <span class="normal">134</span>
 <span class="normal">135</span>
-<span class="normal">136</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span>  <span class="c1"># noqa: PLR0913</span>
+<span class="normal">136</span>
+<span class="normal">137</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span>  <span class="c1"># noqa: PLR0913</span>
     <span class="bp">self</span><span class="p">,</span>
     <span class="o">*</span><span class="p">,</span>
     <span class="n">value</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mi">0</span><span class="p">,</span>
@@ -1719,7 +1719,7 @@ The function does not receive any arguments from the <a class="autorefs autorefs
     <span class="n">step</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mi">1</span><span class="p">,</span>
     <span class="n">decimals</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">2</span><span class="p">,</span>
     <span class="n">parent</span><span class="p">:</span> <span class="n">QtWidgets</span><span class="o">.</span><span class="n">QWidget</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
-    <span class="n">suffix</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+    <span class="n">suffix</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="n">Greek</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
     <span class="n">tooltip</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
     <span class="n">use_si_prefix</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span><span class="p">,</span>
     <span class="n">value_changed</span><span class="p">:</span> <span class="n">Callable</span><span class="p">[[</span><span class="nb">float</span><span class="p">],</span> <span class="n">Any</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
@@ -1738,10 +1738,10 @@ The function does not receive any arguments from the <a class="autorefs autorefs
 <span class="sd">        step: The step-by size.</span>
 <span class="sd">        decimals: The number of digits after the decimal place to use to show the value.</span>
 <span class="sd">        parent: The parent widget.</span>
-<span class="sd">        suffix: The text to display after the value (i.e., the *unit* of the displayed value).</span>
+<span class="sd">        suffix: The text to display after the value (i.e., the *unit* of a measured value).</span>
 <span class="sd">        tooltip: The text to use for the tooltip.</span>
 <span class="sd">        use_si_prefix: Whether to use an SI prefix to represent the number,</span>
-<span class="sd">            e.g., a value of `0.00431` is represented as `4.31 m`.</span>
+<span class="sd">            e.g., a value of `0.00431` is displayed as `4.31 m`.</span>
 <span class="sd">        value_changed: A callable function to use as a [Slot][msl.qt.binding.Slot] for the</span>
 <span class="sd">            [valueChanged][QtWidgets.QDoubleSpinBox.valueChanged] [Signal][msl.qt.binding.Signal].</span>
 <span class="sd">            The function receives the value (as a [float][]) from the [Signal][msl.qt.binding.Signal].</span>
@@ -1764,7 +1764,7 @@ The function does not receive any arguments from the <a class="autorefs autorefs
     <span class="k">if</span> <span class="n">tooltip</span><span class="p">:</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">setToolTip</span><span class="p">(</span><span class="n">tooltip</span><span class="p">)</span>
     <span class="k">if</span> <span class="n">suffix</span><span class="p">:</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">setSuffix</span><span class="p">(</span><span class="n">suffix</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">setSuffix</span><span class="p">(</span><span class="n">suffix</span><span class="o">.</span><span class="n">value</span> <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">suffix</span><span class="p">,</span> <span class="n">Greek</span><span class="p">)</span> <span class="k">else</span> <span class="n">suffix</span><span class="p">)</span>
     <span class="k">if</span> <span class="n">value_changed</span><span class="p">:</span>
         <span class="n">_</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">valueChanged</span><span class="o">.</span><span class="n">connect</span><span class="p">(</span><span class="n">value_changed</span><span class="p">)</span>
     <span class="k">if</span> <span class="n">editing_finished</span><span class="p">:</span>
