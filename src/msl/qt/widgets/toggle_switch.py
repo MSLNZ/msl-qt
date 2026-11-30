@@ -51,7 +51,8 @@ class ToggleSwitch(QtWidgets.QAbstractButton):
             parent: The parent widget.
             toggled: A callable function to use as a [Slot][msl.qt.binding.Slot] for the
                 [toggled][QtWidgets.QAbstractButton.toggled] [Signal][msl.qt.binding.Signal].
-                The function receives the *on*/*off* state from the [Signal][msl.qt.binding.Signal].
+                The function receives the *on*/*off* state (as a [bool][]) from the
+                [Signal][msl.qt.binding.Signal].
             tooltip: The tooltip to use for the toggle switch.
         """
         super().__init__(parent=parent)
