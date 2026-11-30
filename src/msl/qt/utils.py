@@ -367,6 +367,8 @@ def rescale_icon(
 def save_image(widget: QtWidgets.QWidget, path: str | Path, *, quality: int = -1) -> QtGui.QPixmap:
     """Convert a widget to an image and then save the image to a file.
 
+    This is equivalent to saving a screen shot of a widget.
+
     Args:
         widget: The widget to convert to an image.
         path: The file path to save the image to. The image format is chosen
@@ -397,9 +399,9 @@ def screen_geometry(widget: QtWidgets.QWidget | None = None) -> QtCore.QRect:
         widget: Get the geometry of the screen that contains this widget.
 
     Returns:
-        If a `widget` is specified then the geometry of the screen that contains
-            the `widget` is returned, otherwise the geometry of the primary screen
-            (i.e., the screen where the main widget resides).
+        If a `widget` is specified, the geometry of the screen that contains
+            the `widget` is returned. Otherwise, the geometry of the primary screen
+            (i.e., the screen where the main widget resides) is returned.
     """
     screen: QtGui.QScreen | None
     if widget is None:
@@ -418,7 +420,7 @@ def si_to_number(string: str) -> float:
 
     ```pycon
     >>> from msl.qt import si_to_number
-    >>> si_to_number("12.3m")  # no space between number and SI prefix is okay
+    >>> si_to_number("12.3m")  # no space between the number and SI prefix is okay
     0.0123
     >>> si_to_number("12.3 m")
     0.0123
@@ -553,7 +555,7 @@ def to_qicon(  # noqa: C901, PLR0912
                 the filename is specified then the directories in [sys.path][] and the `PATH`
                 environment variable are also used to search for the icon file. If `obj` refers to
                 an icon in a Windows DLL/EXE file then `obj` is the path to the DLL/EXE file and
-                the icon index separated by the `|` character. Examples,
+                the icon index number separated by the `|` character. Examples,
 
                 ```python
                 # provide the path to the image file
@@ -642,7 +644,7 @@ def write_base64(
         file: Where to write the output. Default is [sys.stdout][].
         line_width: The maximum number of characters in a line.
         name: The variable name to assign to the icon.
-        size: Passed to [to_qicon][..to_qicon].
+        size: The icon size. Passed to [to_qicon][..to_qicon].
 
     ```pycon
     >>> from msl.qt import write_base64
