@@ -476,7 +476,7 @@ def ok_cancel(message: str, *, title: str | None = None, font: Font | None = Non
 
     Args:
         message: The message to display. The message can use HTML/CSS markup, e.g.,
-            `#!py 'Change the current to <span style="color:red">60 mA</span>?'`.
+            `#!py 'Change the current of the laser diode to <span style="color:blue">60 mA</span>?'`.
         title: The text to display in the title bar of the dialog window.
             If `None`, the text in the title bar of the active window is used.
         font: The font to use.
@@ -503,7 +503,7 @@ def yes_no(message: str, *, title: str | None = None, font: Font | None = None, 
 
     Args:
         message: The message to display. The message can use HTML/CSS markup, e.g.,
-            `#!py 'Change the current to <span style="color:red">60 mA</span>?'`.
+            `#!py 'Change the current of the laser diode to <span style="color:blue">60 mA</span>?'`.
         title: The text to display in the title bar of the dialog window.
             If `None`, the text in the title bar of the active window is used.
         font: The font to use.
@@ -532,7 +532,7 @@ def yes_no_cancel(
 
     Args:
         message: The message to display. The message can use HTML/CSS markup, e.g.,
-            `#!py 'Change the current to <span style="color:red">60 mA</span>?'`.
+            `#!py 'Change the current of the laser diode to <span style="color:blue">60 mA</span>?'`.
         title: The text to display in the title bar of the dialog window.
             If `None`, the text in the title bar of the active window is used.
         font: The font to use.
