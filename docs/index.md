@@ -290,6 +290,9 @@ The following widgets are provided, plus all of the [widget classes](https://doc
   </tr>
 </table>
 
+## A Responsive GUI
+
+When you run a process in the main event loop of the application, the GUI will be frozen until the process completes. For long-running processes, this will make your GUI annoyingly unresponsive. The [Worker][msl.qt.threading.Worker] and [Thread][msl.qt.threading.Thread] classes provide a way to run a process in a background thread so that the main application window remains responsive. See the [threading][] module for more information.
 
 ## Install
 `msl-qt` is available at the [Python Package Index](https://pypi.org/project/msl-qt/). It can be installed using a variety of package managers

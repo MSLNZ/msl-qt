@@ -26,7 +26,7 @@ class Worker(QtCore.QObject):
     def __init__(self, *args: Any, **kwargs: Any) -> None:  # noqa: ANN401, ARG002
         r"""Process a long running or blocking operation in a background thread.
 
-        Subclass [Worker][...Worker] and override the [process()][...Worker.process] method.
+        You must subclass [Worker][...Worker] and override the [process()][...Worker.process] method.
 
         The `*args` and `**kwargs` parameters are passed to the constructor of the
         [Worker][...Worker] when the [Thread.start()][...Thread.start] method is called.

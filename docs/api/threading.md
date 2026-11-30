@@ -19,9 +19,11 @@ As an example, [SleepWorker][msl.qt.threading.SleepWorker] is a class that imple
     ```
 
     ??? abstract "Click to view the example source code"
+        <!-- fmt: off -->
         ```python
-        --8 < --"src/msl/examples/qt/loop_until_abort_sleep.py"
+        --8<-- "src/msl/examples/qt/loop_until_abort_sleep.py"
         ```
+        <!-- fmt: on -->
 
 ::: msl.qt.threading.Worker
     options:
