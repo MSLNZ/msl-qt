@@ -94,6 +94,13 @@ def number(
 ) -> float | None:
     """Prompt for a floating-point number.
 
+    The entry field does not support scientific notation, e.g., `1.23e6` must be
+    entered as `1230000`. To work around this restriction, you could either specify
+    an [SI prefix](https://en.wikipedia.org/wiki/Metric_prefix) of the value in the
+    displayed message, e.g., `#!py "Enter a frequency in MHz"` or
+    `#!py "Enter a time in ns"`, or you could use a [text][..text] prompt and pass
+    the returned string value to the [float][] class.
+
     !!! note "See also"
         [integer][..integer]
 
@@ -104,18 +111,18 @@ def number(
             If `None`, the text in the title bar of the active window is used.
         font: The font to use.
         value: The initial value.
-        minimum: The minimum value that the user can enter.
-        maximum: The maximum value that the user can enter.
-        step: The step size by which the value can be increased and decreased
-            (by pressing the arrow keys or clicking the arrow buttons).
+        minimum: The minimum value that the user can enter. The default value is -[sys.float_info.max][].
+        maximum: The maximum value that the user can enter. The default value is [sys.float_info.max][].
+        step: The step size by which the value can be increased and decreased,
+            by pressing the arrow keys or clicking the arrow buttons.
         decimals: The number of digits that are displayed after the decimal point.
 
     Returns:
         The value or `None` if the dialog was cancelled.
     """
-    info = sys.float_info
-    mn = info.min if minimum is None else minimum
-    mx = info.max if maximum is None else maximum
+    max_ = sys.float_info.max
+    mn = -max_ if minimum is None else minimum
+    mx = max_ if maximum is None else maximum
     _, dialog = _input_dialog(title=title, message=message, font=font)
     dialog.setInputMode(QtWidgets.QInputDialog.InputMode.DoubleInput)
     dialog.setDoubleRange(mn, mx)
@@ -245,10 +252,10 @@ def integer(
             If `None`, the text in the title bar of the active window is used.
         font: The font to use.
         value: The initial value.
-        minimum: The minimum value that the user can enter.
-        maximum: The maximum value that the user can enter.
-        step: The step size by which the value can be increased and decreased
-            (by pressing the arrow keys or clicking the arrow buttons).
+        minimum: The minimum value that the user can enter. The default value is `-(2**31)`.
+        maximum: The maximum value that the user can enter. The default value is `(2**31)-1`.
+        step: The step size by which the value can be increased and decreased,
+            by pressing the arrow keys or clicking the arrow buttons.
 
     Returns:
         The value or `None` if the dialog was cancelled.
