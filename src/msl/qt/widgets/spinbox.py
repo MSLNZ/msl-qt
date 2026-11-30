@@ -40,7 +40,7 @@ class SpinBox(QtWidgets.QSpinBox):
             maximum: The maximum value that can be entered.
             parent: The parent widget.
             step: The step-by size.
-            suffix: The text to display after the value (i.e., the *unit* of the displayed value).
+            suffix: The text to display after the value (i.e., the *unit* of a measured value).
             tooltip: The text to use for the tooltip.
             value_changed: A callable function to use as a [Slot][msl.qt.binding.Slot] for the
                 [valueChanged][QtWidgets.QSpinBox.valueChanged] [Signal][msl.qt.binding.Signal].
@@ -104,10 +104,10 @@ class DoubleSpinBox(QtWidgets.QDoubleSpinBox):
             step: The step-by size.
             decimals: The number of digits after the decimal place to use to show the value.
             parent: The parent widget.
-            suffix: The text to display after the value (i.e., the *unit* of the displayed value).
+            suffix: The text to display after the value (i.e., the *unit* of a measured value).
             tooltip: The text to use for the tooltip.
             use_si_prefix: Whether to use an SI prefix to represent the number,
-                e.g., a value of `0.00431` is represented as `4.31 m`.
+                e.g., a value of `0.00431` is displayed as `4.31 m`.
             value_changed: A callable function to use as a [Slot][msl.qt.binding.Slot] for the
                 [valueChanged][QtWidgets.QDoubleSpinBox.valueChanged] [Signal][msl.qt.binding.Signal].
                 The function receives the value (as a [float][]) from the [Signal][msl.qt.binding.Signal].
