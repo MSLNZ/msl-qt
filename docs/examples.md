@@ -1,4 +1,4 @@
-# Runnable
+# Runnable Examples
 
 There are examples installed when `msl-qt` is installed.
 
