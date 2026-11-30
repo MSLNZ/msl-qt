@@ -1638,9 +1638,9 @@ for the <a class="autorefs autorefs-internal" title="            checkStateChang
     <span class="bp">self</span><span class="o">.</span><span class="n">setCheckable</span><span class="p">(</span><span class="n">checkable</span><span class="p">)</span>
 
     <span class="k">if</span> <span class="n">state_changed</span><span class="p">:</span>
-        <span class="k">if</span> <span class="n">binding</span><span class="o">.</span><span class="n">qt_version_info</span><span class="p">[:</span><span class="mi">2</span><span class="p">]</span> <span class="o">&gt;=</span> <span class="p">(</span><span class="mi">6</span><span class="p">,</span> <span class="mi">7</span><span class="p">):</span>
+        <span class="k">try</span><span class="p">:</span>  <span class="c1"># checkStateChanged was introduced in Qt 6.7</span>
             <span class="n">_</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">checkStateChanged</span><span class="o">.</span><span class="n">connect</span><span class="p">(</span><span class="n">state_changed</span><span class="p">)</span>
-        <span class="k">else</span><span class="p">:</span>
+        <span class="k">except</span> <span class="ne">AttributeError</span><span class="p">:</span>
             <span class="n">_</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">stateChanged</span><span class="o">.</span><span class="n">connect</span><span class="p">(</span><span class="n">state_changed</span><span class="p">)</span>
 
     <span class="k">if</span> <span class="n">tooltip</span><span class="p">:</span>
