@@ -8,7 +8,6 @@ from msl.qt import QtWidgets, Slot, ToggleSwitch, application
 @Slot(bool)
 def print_state(checked: bool) -> None:
     """Slot to handle when the toggle switch is clicked."""
-    print(checked)
     state = "on" if checked else "off"
     print(f"The switch is {state}")
 
