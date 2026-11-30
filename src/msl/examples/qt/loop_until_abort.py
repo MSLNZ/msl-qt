@@ -37,7 +37,7 @@ class Loop(LoopUntilAbort):
     def cleanup(self) -> None:
         """Overrides `LoopUntilAbort.cleanup()`.
 
-        This method gets called when the LoopExample window is closing.
+        This method gets called when the `LoopUntilAbort` window is closing.
         """
         _ = self.f.write(f"Stopped at {self.current_time}\n")
         self.f.close()
