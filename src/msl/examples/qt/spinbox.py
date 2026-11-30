@@ -11,7 +11,7 @@ class Window(QtWidgets.QWidget):
     """Main Window."""
 
     def __init__(self) -> None:
-        """Main Window to contain ComboBoxes."""
+        """Main Window to contain the `SpinBox` and `DoubleSpinBox`."""
         super().__init__()
 
         self.angle: SpinBox = SpinBox(
