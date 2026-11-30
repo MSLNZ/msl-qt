@@ -11,7 +11,7 @@ from msl.qt import Logger, application
 def show() -> None:
     """Create the QApplication and show the `Logger`."""
     app = application()
-    logger = Logger()  # fmt="%(message)s")
+    logger = Logger(fmt="%(message)s")
     logger.setWindowTitle("Logger Widget")
 
     # Configure the root logger
