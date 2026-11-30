@@ -72,13 +72,13 @@ def critical(message: str | Exception, *, title: str | None = None, font: Font |
     """
     if isinstance(message, Exception):
         message = traceback.format_exc()
-    _, mb = _message_box(title=title, message=message, font=font)
+    _, mb = _Private.message_box(title=title, message=message, font=font)
     if font is None:
         mb.setIcon(QtWidgets.QMessageBox.Icon.Critical)
     else:
-        icon = _message_box_icon(mb, QtWidgets.QStyle.StandardPixmap.SP_MessageBoxCritical)
+        icon = _Private.message_box_icon(mb, QtWidgets.QStyle.StandardPixmap.SP_MessageBoxCritical)
         mb.setIconPixmap(icon)
-    _ = mb.exec()
+    _ = _Private.exec(mb)
 
 
 def number(
@@ -123,13 +123,13 @@ def number(
     max_ = sys.float_info.max
     mn = -max_ if minimum is None else minimum
     mx = max_ if maximum is None else maximum
-    _, dialog = _input_dialog(title=title, message=message, font=font)
+    _, dialog = _Private.input_dialog(title=title, message=message, font=font)
     dialog.setInputMode(QtWidgets.QInputDialog.InputMode.DoubleInput)
     dialog.setDoubleRange(mn, mx)
     dialog.setDoubleStep(step)
     dialog.setDoubleDecimals(decimals)
     dialog.setDoubleValue(value)
-    ok = dialog.exec()
+    ok = _Private.exec(dialog)
     return dialog.doubleValue() if ok else None
 
 
@@ -154,8 +154,8 @@ def file(
         The path of the file that was selected. Returns an empty string if the dialog was cancelled.
     """
     d = "" if directory is None else str(directory)
-    app, title = _get_app_and_title(title)
-    filters = _get_file_filters(filters)
+    app, title = _Private.get_app_and_title(title)
+    filters = _Private.get_file_filters(filters)
     name, _ = QtWidgets.QFileDialog.getOpenFileName(app.activeWindow(), title, d, filters)
     return name
 
@@ -181,8 +181,8 @@ def files(
         The paths of the files that were selected. Returns an empty list if the dialog was cancelled.
     """
     d = "" if directory is None else str(directory)
-    app, title = _get_app_and_title(title)
-    filters = _get_file_filters(filters)
+    app, title = _Private.get_app_and_title(title)
+    filters = _Private.get_file_filters(filters)
     names, _ = QtWidgets.QFileDialog.getOpenFileNames(app.activeWindow(), title, d, filters)
     return names
 
@@ -202,7 +202,7 @@ def folder(*, title: str | None = "Select Folder", directory: str | Path | None 
         The path of the selected folder. Returns an empty string if the dialog was cancelled.
     """
     d = "" if directory is None else str(directory)
-    app, title = _get_app_and_title(title)
+    app, title = _Private.get_app_and_title(title)
     return QtWidgets.QFileDialog.getExistingDirectory(app.activeWindow(), title, d)
 
 
@@ -221,13 +221,13 @@ def information(message: str | Exception, *, title: str | None = None, font: Fon
     """
     if isinstance(message, Exception):
         message = traceback.format_exc()
-    _, mb = _message_box(title=title, message=message, font=font)
+    _, mb = _Private.message_box(title=title, message=message, font=font)
     if font is None:
         mb.setIcon(QtWidgets.QMessageBox.Icon.Information)
     else:
-        icon = _message_box_icon(mb, QtWidgets.QStyle.StandardPixmap.SP_MessageBoxInformation)
+        icon = _Private.message_box_icon(mb, QtWidgets.QStyle.StandardPixmap.SP_MessageBoxInformation)
         mb.setIconPixmap(icon)
-    _ = mb.exec()
+    _ = _Private.exec(mb)
 
 
 def integer(
@@ -262,12 +262,12 @@ def integer(
     """
     mn = -0x80000000 if minimum is None else minimum
     mx = 0x7FFFFFFF if maximum is None else maximum
-    _, dialog = _input_dialog(title=title, message=message, font=font)
+    _, dialog = _Private.input_dialog(title=title, message=message, font=font)
     dialog.setInputMode(QtWidgets.QInputDialog.InputMode.IntInput)
     dialog.setIntRange(mn, mx)
     dialog.setIntStep(step)
     dialog.setIntValue(value)
-    ok = dialog.exec()
+    ok = _Private.exec(dialog)
     return dialog.intValue() if ok else None
 
 
@@ -298,13 +298,17 @@ def item(
             `#!py items=[True, 1, 2.2, "hello"]` and the user selects `#!py 2.2`,
             then `#!py 2.2` as a [float][] data type is returned.
     """
+    if not items:
+        msg = "The `items` parameter cannot be an empty sequence"
+        raise ValueError(msg)
+
     strings = [str(i) for i in items]
-    _, dialog = _input_dialog(title=title, message=message, font=font)
+    _, dialog = _Private.input_dialog(title=title, message=message, font=font)
     dialog.setComboBoxItems(strings)
     dialog.setTextValue(strings[index])
     dialog.setComboBoxEditable(False)
     dialog.setInputMethodHints(Qt.InputMethodHint.ImhNone)
-    ok = dialog.exec()
+    ok = _Private.exec(dialog)
     return items[strings.index(dialog.textValue())] if ok else None
 
 
@@ -347,11 +351,11 @@ def comment(*, path: str | Path | None = None, title: str | None = None) -> str:
     Returns:
         The comment.
     """
-    _, title = _get_app_and_title(title)
+    _, title = _Private.get_app_and_title(title)
     p = Path(path) if path else (Path("~/.msl").expanduser() / "msl-qt-comments.json")
     c = _Comment(p)
     c.setWindowTitle(title)
-    _ = c.exec()
+    _ = _Private.exec(c)  # always returns 0
     return c.text()
 
 
@@ -377,8 +381,8 @@ def save(
         The file path. Returns an empty string if the dialog was cancelled.
     """
     d = "" if directory is None else str(directory)
-    app, title = _get_app_and_title(title)
-    filters = _get_file_filters(filters)
+    app, title = _Private.get_app_and_title(title)
+    filters = _Private.get_file_filters(filters)
     if options is None:
         name, _ = QtWidgets.QFileDialog.getSaveFileName(app.activeWindow(), title, d, filters)
     else:
@@ -413,13 +417,13 @@ def text(
     Returns:
         The text that was entered.
     """
-    _, dialog = _input_dialog(title=title, message=message, font=font)
+    _, dialog = _Private.input_dialog(title=title, message=message, font=font)
     dialog.setTextValue(value or "")
     dialog.setInputMethodHints(Qt.InputMethodHint.ImhNone)
     dialog.setTextEchoMode(echo)
     if multi_line:
         dialog.setOption(QtWidgets.QInputDialog.InputDialogOption.UsePlainTextEditForTextInput)
-    _ = dialog.exec()
+    _ = _Private.exec(dialog)
     return dialog.textValue().strip()
 
 
@@ -459,13 +463,13 @@ def warning(message: str | Exception, *, title: str | None = None, font: Font | 
     """
     if isinstance(message, Exception):
         message = traceback.format_exc()
-    _, mb = _message_box(title=title, message=message, font=font)
+    _, mb = _Private.message_box(title=title, message=message, font=font)
     if font is None:
         mb.setIcon(QtWidgets.QMessageBox.Icon.Warning)
     else:
-        icon = _message_box_icon(mb, QtWidgets.QStyle.StandardPixmap.SP_MessageBoxWarning)
+        icon = _Private.message_box_icon(mb, QtWidgets.QStyle.StandardPixmap.SP_MessageBoxWarning)
         mb.setIconPixmap(icon)
-    _ = mb.exec()
+    _ = _Private.exec(mb)
 
 
 def ok_cancel(message: str, *, title: str | None = None, font: Font | None = None, default: bool = True) -> bool:
@@ -488,11 +492,11 @@ def ok_cancel(message: str, *, title: str | None = None, font: Font | None = Non
     """
     ok = QtWidgets.QMessageBox.StandardButton.Ok
     cancel = QtWidgets.QMessageBox.StandardButton.Cancel
-    _, mb = _message_box(title=title, message=message, font=font)
+    _, mb = _Private.message_box(title=title, message=message, font=font)
     mb.setIcon(QtWidgets.QMessageBox.Icon.Question)
     mb.setStandardButtons(ok | cancel)
     mb.setDefaultButton(ok if default else cancel)
-    return mb.exec() == ok
+    return _Private.exec(mb) == ok
 
 
 def yes_no(message: str, *, title: str | None = None, font: Font | None = None, default: bool = True) -> bool:
@@ -515,11 +519,11 @@ def yes_no(message: str, *, title: str | None = None, font: Font | None = None, 
     """
     yes = QtWidgets.QMessageBox.StandardButton.Yes
     no = QtWidgets.QMessageBox.StandardButton.No
-    _, mb = _message_box(title=title, message=message, font=font)
+    _, mb = _Private.message_box(title=title, message=message, font=font)
     mb.setIcon(QtWidgets.QMessageBox.Icon.Question)
     mb.setStandardButtons(yes | no)
     mb.setDefaultButton(yes if default else no)
-    return mb.exec() == yes
+    return _Private.exec(mb) == yes
 
 
 def yes_no_cancel(
@@ -545,7 +549,7 @@ def yes_no_cancel(
     yes = QtWidgets.QMessageBox.StandardButton.Yes
     no = QtWidgets.QMessageBox.StandardButton.No
     cancel = QtWidgets.QMessageBox.StandardButton.Cancel
-    _, mb = _message_box(title=title, message=message, font=font)
+    _, mb = _Private.message_box(title=title, message=message, font=font)
     mb.setIcon(QtWidgets.QMessageBox.Icon.Question)
     mb.setStandardButtons(yes | no | cancel)
     if default is None:
@@ -554,87 +558,97 @@ def yes_no_cancel(
         mb.setDefaultButton(yes)
     else:
         mb.setDefaultButton(no)
-    response = mb.exec()
+    response = _Private.exec(mb)
     if response == cancel:
         return None
     return response == yes
 
 
-def _get_app_and_title(title: str | None) -> tuple[QtWidgets.QApplication, str]:
-    """Returns a tuple of the QApplication instance and the title bar text of the active window."""
-    app = application()
-    if title is None:
-        w = app.activeWindow()
-        title = "MSL-Qt" if w is None else w.windowTitle()
-    return app, title
+class _Private:
+    """Minimise the number of private functions that are exposed at the module level."""
 
+    exec_result: int | None = None
+    """Set to an integer when running the tests."""
 
-def _input_dialog(
-    *, title: str | None, message: str, font: Font | None = None
-) -> tuple[QtWidgets.QApplication, QtWidgets.QInputDialog]:
-    app, title = _get_app_and_title(title)
-    dialog = QtWidgets.QInputDialog(app.activeWindow(), flags=Qt.WindowType.WindowCloseButtonHint)
-    dialog.setWindowTitle(title)
-    dialog.setLabelText(message)
-    if font is not None:
-        dialog.setFont(to_qfont(font))
-    return app, dialog
+    @staticmethod
+    def exec(obj: QtWidgets.QDialog) -> int:
+        """Execute a QDialog or return the `_Private.exec_result` value when testing."""
+        return obj.exec() if _Private.exec_result is None else _Private.exec_result
 
+    @staticmethod
+    def get_app_and_title(title: str | None) -> tuple[QtWidgets.QApplication, str]:
+        """Returns a tuple of the QApplication instance and the title bar text of the active window."""
+        app = application()
+        if title is None:
+            w = app.activeWindow()
+            title = "MSL-Qt" if w is None else w.windowTitle()
+        return app, title
 
-def _message_box(
-    *, title: str | None, message: str, font: Font | None = None
-) -> tuple[QtWidgets.QApplication, QtWidgets.QMessageBox]:
-    app, title = _get_app_and_title(title)
-    mb = QtWidgets.QMessageBox(app.activeWindow())
-    mb.setWindowTitle(title)
-    mb.setText(message)
-    if font is not None:
-        mb.setFont(to_qfont(font))
-    return app, mb
+    @staticmethod
+    def get_file_filters(filters: Filters | None) -> str:
+        """Make the `filters` value be in the appropriate syntax."""
 
+        def _check_ext(ex: str) -> str:
+            """Check the format of the file extension."""
+            if "*" in ex:
+                return ex
+            if ex.startswith("."):
+                return f"*{ex}"
+            return f"*.{ex}"
 
-def _get_file_filters(filters: Filters | None) -> str:  # noqa: C901
-    """Make the `filters` value be in the appropriate syntax."""
+        all_files = "All Files (*)"
 
-    def _check_ext(ex: str) -> str:
-        """Check the format of the file extension."""
-        if not ex:
+        if not filters:
             return all_files
-        if "*" in ex:
-            return ex
-        if ex.startswith("."):
-            return f"*{ex}"
-        return f"*.{ex}"
 
-    all_files = "All Files (*)"
+        if isinstance(filters, dict):
+            f: list[str] = []
+            for name, ext in filters.items():
+                if isinstance(ext, str):
+                    f.append(f"{name} ({_check_ext(ext)})")
+                else:
+                    e = " ".join(_check_ext(e) for e in ext)
+                    f.append(f"{name} ({e})")
+            return ";;".join(f)
 
-    if not filters:
-        return all_files
+        if isinstance(filters, str):
+            if filters.endswith(";;"):
+                return filters[:-2]
+            return filters
 
-    if isinstance(filters, dict):
-        f: list[str] = []
-        for name, ext in filters.items():
-            if isinstance(ext, str):
-                f.append(f"{name} ({_check_ext(ext)})")
-            else:
-                e = " ".join(_check_ext(e) for e in ext)
-                f.append(f"{name} ({e})")
-        return ";;".join(f)
+        return ";;".join(f or all_files for f in filters)
 
-    if isinstance(filters, str):
-        if filters.endswith(";;"):
-            return filters[:-2]
-        return filters
+    @staticmethod
+    def input_dialog(
+        *, title: str | None, message: str, font: Font | None = None
+    ) -> tuple[QtWidgets.QApplication, QtWidgets.QInputDialog]:
+        app, title = _Private.get_app_and_title(title)
+        dialog = QtWidgets.QInputDialog(app.activeWindow(), flags=Qt.WindowType.WindowCloseButtonHint)
+        dialog.setWindowTitle(title)
+        dialog.setLabelText(message)
+        if font is not None:
+            dialog.setFont(to_qfont(font))
+        return app, dialog
 
-    return ";;".join(f or all_files for f in filters)
+    @staticmethod
+    def message_box(
+        *, title: str | None, message: str, font: Font | None = None
+    ) -> tuple[QtWidgets.QApplication, QtWidgets.QMessageBox]:
+        app, title = _Private.get_app_and_title(title)
+        mb = QtWidgets.QMessageBox(app.activeWindow())
+        mb.setWindowTitle(title)
+        mb.setText(message)
+        if font is not None:
+            mb.setFont(to_qfont(font))
+        return app, mb
 
-
-def _message_box_icon(mb: QtWidgets.QMessageBox, pixmap: QtWidgets.QStyle.StandardPixmap) -> QtGui.QPixmap:
-    """Rescale the `pixmap` based on the font size of the QMessageBox."""
-    icon = to_qicon(pixmap)
-    point_size = mb.font().pointSizeF() / 9.0  # Default QMessageBox font size is 9 (on Windows)
-    icon_width = icon.availableSizes()[-1].width() / 48.0  # Default QMessageBox.Icon size is 48 (on Windows)
-    return rescale_icon(icon, point_size / icon_width)
+    @staticmethod
+    def message_box_icon(mb: QtWidgets.QMessageBox, pixmap: QtWidgets.QStyle.StandardPixmap) -> QtGui.QPixmap:
+        """Rescale the `pixmap` based on the font size of the QMessageBox."""
+        icon = to_qicon(pixmap)
+        point_size = mb.font().pointSizeF() / 9.0  # Default QMessageBox font size is 9 (on Windows)
+        icon_width = icon.availableSizes()[-1].width() / 48.0  # Default QMessageBox.Icon size is 48 (on Windows)
+        return rescale_icon(icon, point_size / icon_width)
 
 
 class _Comment(QtWidgets.QDialog):
@@ -701,9 +715,8 @@ class _Comment(QtWidgets.QDialog):
         self.table.setSelectionBehavior(QtWidgets.QAbstractItemView.SelectionBehavior.SelectRows)
         self.table.setToolTip(tip)
         h_header = self.table.horizontalHeader()
-        if h_header:
-            h_header.setStretchLastSection(True)
-            _ = h_header.sectionClicked.connect(self.resize_to_contents)
+        h_header.setStretchLastSection(True)
+        _ = h_header.sectionClicked.connect(self.resize_to_contents)
         _ = self.table.cellDoubleClicked.connect(self.table_double_click)
         self.table.keyPressEvent = self.table_key_press  # type: ignore[method-assign]
         for timestamp, comment in self.comments:
