@@ -35,7 +35,7 @@ if TYPE_CHECKING:
     from collections.abc import Sequence
     from typing import Any
 
-    from .typing import Filter, Font
+    from .typing import Filters, Font
 
 __all__: list[str] = [
     "comment",
@@ -130,7 +130,7 @@ def file(
     *,
     title: str | None = "Select File",
     directory: str | Path | None = None,
-    filters: Filter | None = None,
+    filters: Filters | None = None,
 ) -> str:
     """Select a file.
 
@@ -157,7 +157,7 @@ def files(
     *,
     title: str | None = "Select Files",
     directory: str | Path | None = None,
-    filters: Filter | None = None,
+    filters: Filters | None = None,
 ) -> list[str]:
     """Select multiple files.
 
@@ -352,7 +352,7 @@ def save(
     *,
     title: str = "Save As",
     directory: str | Path | None = None,
-    filters: Filter | None = None,
+    filters: Filters | None = None,
     options: QtWidgets.QFileDialog.Option | None = None,
 ) -> str:
     """Select where to save a file.
@@ -586,7 +586,7 @@ def _message_box(
     return app, mb
 
 
-def _get_file_filters(filters: Filter | None) -> str:  # noqa: C901
+def _get_file_filters(filters: Filters | None) -> str:  # noqa: C901
     """Make the `filters` value be in the appropriate syntax."""
 
     def _check_ext(ex: str) -> str:

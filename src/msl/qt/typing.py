@@ -41,7 +41,7 @@ Font = (
     - (family-name, point-size, weight, italic)
 """
 
-Filter = str | Sequence[str] | Mapping[str, str] | Mapping[str, Sequence[str]] | Mapping[str, str | Sequence[str]]
+Filters = str | Sequence[str] | Mapping[str, str] | Mapping[str, Sequence[str]] | Mapping[str, str | Sequence[str]]
 """Apply filters to select or save a file.
 
 Examples,
