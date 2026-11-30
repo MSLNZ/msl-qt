@@ -59,13 +59,13 @@ class LED(QtWidgets.QWidget):
     clicked: Signal = Signal(bool)
     """[Signal][msl.qt.binding.Signal] emitted when the LED is clicked (even if [is_clickable][..is_clickable] is `False`).
 
-    The *on*/*off* state of the LED is emitted.
+    The *on*/*off* state (as a [bool][]) of the LED is emitted.
     """  # noqa: E501
 
     toggled: Signal = Signal(bool)
     """[Signal][msl.qt.binding.Signal] emitted when the LED changes its *on*/*off* state.
 
-    The *on*/*off* state of the LED is emitted.
+    The *on*/*off* state (as a [bool][]) of the LED is emitted.
     """
 
     def __init__(
@@ -88,7 +88,7 @@ class LED(QtWidgets.QWidget):
             clickable: Whether the *on*/*off* state of the LED can be changed by clicking on it.
             clicked: A callable function to use as a [Slot][msl.qt.binding.Slot] for the
                 [clicked][..clicked] [Signal][msl.qt.binding.Signal]. The function receives
-                the *on*/*off* state from the [Signal][msl.qt.binding.Signal].
+                the *on*/*off* state (as a [bool][]) from the [Signal][msl.qt.binding.Signal].
             on_color: The color of the LED when it is *on*.
                 The value is passed to [to_qcolor][msl.qt.utils.to_qcolor].
             off_color: The color of the LED when it is *off*.
@@ -97,7 +97,7 @@ class LED(QtWidgets.QWidget):
             shape: The shape to draw the LED.
             toggled: A callable function to use as a [Slot][msl.qt.binding.Slot] for the
                 [toggled][..toggled] [Signal][msl.qt.binding.Signal]. The function receives
-                the *on*/*off* state from the [Signal][msl.qt.binding.Signal].
+                the *on*/*off* state (as a [bool][]) from the [Signal][msl.qt.binding.Signal].
             tooltip: The tooltip to use for the LED.
         """
         super().__init__(parent=parent)
