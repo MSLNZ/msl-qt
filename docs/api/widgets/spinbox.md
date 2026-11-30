@@ -21,9 +21,11 @@ The custom implementation emits the [editingFinished][msl.qt.binding.QtWidgets.Q
     ```
 
     ??? abstract "Click to view the example source code"
+        <!-- fmt: off -->
         ```python
-        --8 < --"src/msl/examples/qt/spinbox.py"
+        --8<-- "src/msl/examples/qt/spinbox.py"
         ```
+        <!-- fmt: on -->
 
 !!! note "See Also"
     [DoubleSpinBox][] to enter a floating-point value.
