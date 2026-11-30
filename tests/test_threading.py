@@ -1,9 +1,14 @@
 # cSpell: ignore msleep
 from __future__ import annotations
 
+from typing import TYPE_CHECKING
+
 import pytest
 
 from msl.qt import QtCore, Signal, Slot, Thread, Worker, application, binding
+
+if TYPE_CHECKING:
+    from typing import ClassVar
 
 
 def test_invalid_constructor() -> None:
@@ -160,10 +165,10 @@ def test_finished() -> None:
 
 def test_connect_signal_slot() -> None:  # noqa: C901, PLR0915
     class MyWorker(Worker):
-        empty: Signal = Signal()
-        renamed: Signal = Signal(name="new_name")
-        data: Signal = Signal(float, name="floating_point")
-        state: Signal = Signal(bool, int)
+        empty: ClassVar[Signal] = Signal()
+        renamed: ClassVar[Signal] = Signal(name="new_name")
+        data: ClassVar[Signal] = Signal(float, name="floating_point")
+        state: ClassVar[Signal] = Signal(bool, int)
 
         def process(self) -> None:  # pyright: ignore[reportImplicitOverride]
             for index in range(10):

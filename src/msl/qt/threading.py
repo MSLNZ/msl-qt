@@ -12,7 +12,7 @@ from .binding import QtCore, Signal, Slot
 from .prompt import critical
 
 if TYPE_CHECKING:
-    from typing import Any, Callable
+    from typing import Any, Callable, ClassVar
 
     from .typing import SlotType
 
@@ -20,8 +20,8 @@ if TYPE_CHECKING:
 class Worker(QtCore.QObject):
     """Process a long running or blocking operation in a background thread."""
 
-    finished: Signal = Signal()
-    error: Signal = Signal(BaseException, TracebackType)
+    finished: ClassVar[Signal] = Signal()
+    error: ClassVar[Signal] = Signal(BaseException, TracebackType)
 
     def __init__(self, *args: Any, **kwargs: Any) -> None:  # noqa: ANN401, ARG002
         r"""Process a long running or blocking operation in a background thread.
@@ -64,7 +64,7 @@ class Worker(QtCore.QObject):
 class Thread(QtCore.QObject):
     """Moves a [Worker][msl.qt.threading.Worker] to a new [QThread][QtCore.QThread]."""
 
-    finished: Signal = Signal()
+    finished: ClassVar[Signal] = Signal()
     """A [Signal][] that is emitted when the thread is finished.
 
     Emitted when [Worker.process()][...Worker.process] finishes.

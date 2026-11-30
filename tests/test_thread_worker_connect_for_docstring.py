@@ -1,8 +1,15 @@
+from __future__ import annotations
+
+from typing import TYPE_CHECKING
+
 from msl.qt import Signal, Slot, Thread, Worker
+
+if TYPE_CHECKING:
+    from typing import ClassVar
 
 
 class MyWorker(Worker):
-    value_changed: Signal = Signal(float, name="valueChanged")
+    value_changed: ClassVar[Signal] = Signal(float, name="valueChanged")
 
     def process(self) -> None:
         """Implement the blocking code here."""

@@ -20,7 +20,7 @@ from msl.qt.binding import QtCore, QtGui, QtSvg, QtWidgets, Signal
 from msl.qt.utils import screen_geometry, to_qcolor
 
 if TYPE_CHECKING:
-    from typing import Any, Callable
+    from typing import Any, Callable, ClassVar
 
     from msl.qt.typing import Color
 
@@ -56,13 +56,13 @@ class LED(QtWidgets.QWidget):
     Triangle: Shape = Shape.Triangle
     """Draw the LED as a triangle."""
 
-    clicked: Signal = Signal(bool)
+    clicked: ClassVar[Signal] = Signal(bool)
     """[Signal][msl.qt.binding.Signal] emitted when the LED is clicked (even if [is_clickable][..is_clickable] is `False`).
 
     The *on*/*off* state (as a [bool][]) of the LED is emitted.
     """  # noqa: E501
 
-    toggled: Signal = Signal(bool)
+    toggled: ClassVar[Signal] = Signal(bool)
     """[Signal][msl.qt.binding.Signal] emitted when the LED changes its *on*/*off* state.
 
     The *on*/*off* state (as a [bool][]) of the LED is emitted.
