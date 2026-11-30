@@ -309,6 +309,14 @@ sys.excepthook = excepthook
 
 See [sys.excepthook][] for more details.
 
+## Utility Functions
+
+There are general functions in the [utils][] module. These functions are primary used for converting from one object into another object.
+
+## Unicode Characters
+
+Unicode characters are available from the [unicode][] module.
+
 ## Install
 `msl-qt` is available at the [Python Package Index](https://pypi.org/project/msl-qt/). It can be installed using a variety of package managers
 
