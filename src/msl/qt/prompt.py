@@ -765,7 +765,7 @@ class _Comment(QtWidgets.QDialog):
         flag = re.IGNORECASE if self.filter_ignore_case.isChecked() else 0
         try:
             regex = re.compile(filter_text, flags=flag)
-        except re.PatternError as e:
+        except re.error as e:
             critical(f"PatternError: {e}")
             return
 
