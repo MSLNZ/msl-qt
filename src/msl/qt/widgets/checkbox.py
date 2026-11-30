@@ -15,7 +15,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from msl.qt.binding import QtWidgets, binding
+from msl.qt.binding import QtWidgets
 
 if TYPE_CHECKING:
     from typing import Callable
@@ -62,9 +62,9 @@ class CheckBox(QtWidgets.QCheckBox):
         self.setCheckable(checkable)
 
         if state_changed:
-            if binding.qt_version_info[:2] >= (6, 7):
+            try:  # checkStateChanged was introduced in Qt 6.7
                 _ = self.checkStateChanged.connect(state_changed)
-            else:
+            except AttributeError:
                 _ = self.stateChanged.connect(state_changed)
 
         if tooltip:

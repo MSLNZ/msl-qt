@@ -696,7 +696,10 @@ class _Comment(QtWidgets.QDialog):
         self.filter_ignore_case.setText("Ignore case?")
         self.filter_ignore_case.setChecked(True)
         self.filter_ignore_case.setToolTip("Whether to perform a case-insensitive filter")
-        _ = self.filter_ignore_case.checkStateChanged.connect(self.apply_filter)
+        try:  # checkStateChanged was introduced in Qt 6.7
+            _ = self.filter_ignore_case.checkStateChanged.connect(self.apply_filter)
+        except AttributeError:
+            _ = self.filter_ignore_case.stateChanged.connect(self.apply_filter)
 
         #
         # history table
