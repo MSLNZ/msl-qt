@@ -32,6 +32,7 @@ for i, arg in enumerate(sys.argv, start=1):
         os.environ["QT_API"] = sys.argv[i]
 
 
+# Must be imported after the QT_API environment variable is (maybe) defined
 from msl.qt import application, binding  # noqa: E402
 
 # must be created before running the tests when using PyQt6 as the binding
