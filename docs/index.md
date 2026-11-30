@@ -294,6 +294,21 @@ The following widgets are provided, plus all of the [widget classes](https://doc
 
 When you run a process in the main event loop of the application, the GUI will be frozen until the process completes. For long-running processes, this will make your GUI annoyingly unresponsive. The [Worker][msl.qt.threading.Worker] and [Thread][msl.qt.threading.Thread] classes provide a way to run a process in a background thread so that the main application window remains responsive. See the [threading][] module for more information.
 
+## GUI Crashing?
+
+Since [Qt]'s C++ event loop traps unhandled Python exceptions occurring inside signal slots and virtual methods, relying on Python's default error-handling behaviour often leads to silent failures, truncated tracebacks, or abrupt process crashes without user feedback. Using the [excepthook][msl.qt.utils.excepthook] function will help debug [Qt] errors by displaying a dialog window with the traceback of the exception.
+
+Include the following to implement [excepthook][msl.qt.utils.excepthook] in your own application.
+
+```python
+import sys
+from msl.qt import excepthook
+
+sys.excepthook = excepthook
+```
+
+See [sys.excepthook][] for more details.
+
 ## Install
 `msl-qt` is available at the [Python Package Index](https://pypi.org/project/msl-qt/). It can be installed using a variety of package managers
 

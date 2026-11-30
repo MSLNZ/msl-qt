@@ -84,7 +84,7 @@ def drag_drop_paths(event: QtGui.QDragEnterEvent | QtGui.QDropEvent, *, pattern:
 def excepthook(typ: type[BaseException], value: BaseException, tb: TracebackType | None) -> None:
     """Display unhandled exceptions in a [QMessageBox][QtWidgets.QMessageBox].
 
-    Because Qt's C++ event loop traps unhandled Python exceptions occurring inside
+    Since Qt's C++ event loop traps unhandled Python exceptions occurring inside
     signal slots and virtual methods, relying on Python's default error-handling
     behaviour often leads to silent failures, truncated tracebacks, or abrupt process
     crashes without user feedback. Using this `excepthook` will help debug Qt errors
