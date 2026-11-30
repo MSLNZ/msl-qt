@@ -154,6 +154,15 @@ def update_qt_core(qt_core: griffe.Module) -> None:
     )
     qt_namespace.set_member(global_color.name, global_color)
 
+    aspect_ratio_mode = griffe.Class(
+        name="AspectRatioMode",
+        docstring=griffe.Docstring(
+            "Binding to the [AspectRatioMode](https://doc.qt.io/qt-6/qt.html#AspectRatioMode-enum) enum "
+            "(via [PySide6][PySide6.QtCore.Qt.AspectRatioMode] or [PyQt6](https://www.riverbankcomputing.com/static/Docs/PyQt6/api/qtcore/qt.html#AspectRatioMode))."
+        ),
+    )
+    qt_namespace.set_member(aspect_ratio_mode.name, aspect_ratio_mode)
+
     q_byte_array = griffe.Class(
         name="QByteArray",
         docstring=griffe.Docstring(
@@ -198,6 +207,15 @@ def update_qt_core(qt_core: griffe.Module) -> None:
         ),
     )
     qt_core.set_member(q_size.name, q_size)
+
+    q_rect = griffe.Class(
+        name="QRect",
+        docstring=griffe.Docstring(
+            "Binding to the [QRect](https://doc.qt.io/qt-6/qrect.html) class "
+            "(via [PySide6][PySide6.QtCore.QRect] or [PyQt6][PyQt6.QtCore.QRect])."
+        ),
+    )
+    qt_core.set_member(q_rect.name, q_rect)
 
 
 def update_qt_gui(qt_gui: griffe.Module) -> None:

@@ -1348,7 +1348,7 @@
   <span class="md-ellipsis">
     
   
-    Runnable
+    Runnable Examples
   
 
     
@@ -2461,7 +2461,7 @@ The default value of <code>3780</code> DPM corresponds to <code>96</code> DPI (d
       module-attribute
    (msl.qt.typing.Size)" href="../typing/#msl.qt.typing.Size">Size</a></span> <span class="o">|</span> <span class="kc">None</span><span class="p">,</span>
     <span class="o">*</span><span class="p">,</span>
-    <span class="n">aspect_mode</span><span class="p">:</span> <span class="n"><span title="msl.qt.binding.QtCore.Qt.AspectRatioMode">AspectRatioMode</span></span> <span class="o">=</span> <span class="n"><span title="msl.qt.binding.QtCore.Qt.AspectRatioMode.KeepAspectRatio">KeepAspectRatio</span></span>
+    <span class="n">aspect_mode</span><span class="p">:</span> <span class="n"><a class="autorefs autorefs-internal" title="            AspectRatioMode (msl.qt.binding.QtCore.Qt.AspectRatioMode)" href="../binding/#msl.qt.binding.QtCore.Qt.AspectRatioMode">AspectRatioMode</a></span> <span class="o">=</span> <span class="n"><span title="msl.qt.binding.QtCore.Qt.AspectRatioMode.KeepAspectRatio">KeepAspectRatio</span></span>
 <span class="p">)</span> <span class="o">-&gt;</span> <span class="n"><a class="autorefs autorefs-internal" title="            QPixmap (msl.qt.binding.QtGui.QPixmap)" href="../binding/#msl.qt.binding.QtGui.QPixmap">QPixmap</a></span>
 </code></pre></div>
 
@@ -2526,7 +2526,7 @@ If a <a class="autorefs autorefs-external" href="https://docs.python.org/3/built
                 <code>aspect_mode</code>
             </td>
             <td>
-                  <code><span title="msl.qt.binding.QtCore.Qt.AspectRatioMode">AspectRatioMode</span></code>
+                  <code><a class="autorefs autorefs-internal" title="            AspectRatioMode (msl.qt.binding.QtCore.Qt.AspectRatioMode)" href="../binding/#msl.qt.binding.QtCore.Qt.AspectRatioMode">AspectRatioMode</a></code>
             </td>
             <td>
               <div class="doc-md-description">
@@ -2688,6 +2688,7 @@ The default mode is to keep the aspect ratio.</p>
     <div class="doc doc-contents ">
 
         <p>Convert a widget to an image and then save the image to a file.</p>
+<p>This is equivalent to saving a screen shot of a widget.</p>
 
 
 <p><span class="doc-section-title">Parameters:</span></p>
@@ -2812,8 +2813,12 @@ underlying image format handler.</p>
 <span class="normal">387</span>
 <span class="normal">388</span>
 <span class="normal">389</span>
-<span class="normal">390</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">save_image</span><span class="p">(</span><span class="n">widget</span><span class="p">:</span> <span class="n">QtWidgets</span><span class="o">.</span><span class="n">QWidget</span><span class="p">,</span> <span class="n">path</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="n">Path</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">quality</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="o">-</span><span class="mi">1</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">QtGui</span><span class="o">.</span><span class="n">QPixmap</span><span class="p">:</span>
+<span class="normal">390</span>
+<span class="normal">391</span>
+<span class="normal">392</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">save_image</span><span class="p">(</span><span class="n">widget</span><span class="p">:</span> <span class="n">QtWidgets</span><span class="o">.</span><span class="n">QWidget</span><span class="p">,</span> <span class="n">path</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="n">Path</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">quality</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="o">-</span><span class="mi">1</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">QtGui</span><span class="o">.</span><span class="n">QPixmap</span><span class="p">:</span>
 <span class="w">    </span><span class="sd">"""Convert a widget to an image and then save the image to a file.</span>
+
+<span class="sd">    This is equivalent to saving a screen shot of a widget.</span>
 
 <span class="sd">    Args:</span>
 <span class="sd">        widget: The widget to convert to an image.</span>
@@ -2850,7 +2855,7 @@ underlying image format handler.</p>
 
 
 <a href="#msl.qt.utils.screen_geometry" class="headerlink" title="Permanent link">¤</a></h2>
-<div class="doc-signature highlight"><pre><span></span><code><span class="nf">screen_geometry</span><span class="p">(</span><span class="n">widget</span><span class="p">:</span> <span class="n"><a class="autorefs autorefs-internal" title="            QWidget (msl.qt.binding.QtWidgets.QWidget)" href="../binding/#msl.qt.binding.QtWidgets.QWidget">QWidget</a></span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n"><span title="msl.qt.binding.QtCore.QRect">QRect</span></span>
+<div class="doc-signature highlight"><pre><span></span><code><span class="nf">screen_geometry</span><span class="p">(</span><span class="n">widget</span><span class="p">:</span> <span class="n"><a class="autorefs autorefs-internal" title="            QWidget (msl.qt.binding.QtWidgets.QWidget)" href="../binding/#msl.qt.binding.QtWidgets.QWidget">QWidget</a></span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n"><a class="autorefs autorefs-internal" title="            QRect (msl.qt.binding.QtCore.QRect)" href="../binding/#msl.qt.binding.QtCore.QRect">QRect</a></span>
 </code></pre></div>
 
     <div class="doc doc-contents ">
@@ -2900,13 +2905,13 @@ underlying image format handler.</p>
       <tbody>
           <tr class="doc-section-item">
             <td>
-                  <code><span title="msl.qt.binding.QtCore.QRect">QRect</span></code>
+                  <code><a class="autorefs autorefs-internal" title="            QRect (msl.qt.binding.QtCore.QRect)" href="../binding/#msl.qt.binding.QtCore.QRect">QRect</a></code>
             </td>
             <td>
               <div class="doc-md-description">
-                <p>If a <code>widget</code> is specified then the geometry of the screen that contains
-the <code>widget</code> is returned, otherwise the geometry of the primary screen
-(i.e., the screen where the main widget resides).</p>
+                <p>If a <code>widget</code> is specified, the geometry of the screen that contains
+the <code>widget</code> is returned. Otherwise, the geometry of the primary screen
+(i.e., the screen where the main widget resides) is returned.</p>
               </div>
             </td>
           </tr>
@@ -2916,9 +2921,7 @@ the <code>widget</code> is returned, otherwise the geometry of the primary scree
 
             <details class="mkdocstrings-source">
               <summary>Source code in <code>src/msl/qt/utils.py</code></summary>
-              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">393</span>
-<span class="normal">394</span>
-<span class="normal">395</span>
+              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">395</span>
 <span class="normal">396</span>
 <span class="normal">397</span>
 <span class="normal">398</span>
@@ -2936,16 +2939,18 @@ the <code>widget</code> is returned, otherwise the geometry of the primary scree
 <span class="normal">410</span>
 <span class="normal">411</span>
 <span class="normal">412</span>
-<span class="normal">413</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">screen_geometry</span><span class="p">(</span><span class="n">widget</span><span class="p">:</span> <span class="n">QtWidgets</span><span class="o">.</span><span class="n">QWidget</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">QtCore</span><span class="o">.</span><span class="n">QRect</span><span class="p">:</span>
+<span class="normal">413</span>
+<span class="normal">414</span>
+<span class="normal">415</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">screen_geometry</span><span class="p">(</span><span class="n">widget</span><span class="p">:</span> <span class="n">QtWidgets</span><span class="o">.</span><span class="n">QWidget</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">QtCore</span><span class="o">.</span><span class="n">QRect</span><span class="p">:</span>
 <span class="w">    </span><span class="sd">"""Get the geometry of a screen.</span>
 
 <span class="sd">    Args:</span>
 <span class="sd">        widget: Get the geometry of the screen that contains this widget.</span>
 
 <span class="sd">    Returns:</span>
-<span class="sd">        If a `widget` is specified then the geometry of the screen that contains</span>
-<span class="sd">            the `widget` is returned, otherwise the geometry of the primary screen</span>
-<span class="sd">            (i.e., the screen where the main widget resides).</span>
+<span class="sd">        If a `widget` is specified, the geometry of the screen that contains</span>
+<span class="sd">            the `widget` is returned. Otherwise, the geometry of the primary screen</span>
+<span class="sd">            (i.e., the screen where the main widget resides) is returned.</span>
 <span class="sd">    """</span>
     <span class="n">screen</span><span class="p">:</span> <span class="n">QtGui</span><span class="o">.</span><span class="n">QScreen</span> <span class="o">|</span> <span class="kc">None</span>
     <span class="k">if</span> <span class="n">widget</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
@@ -2978,7 +2983,7 @@ the <code>widget</code> is returned, otherwise the geometry of the primary scree
 
         <p>Convert a string with an <a href="https://en.wikipedia.org/wiki/Metric_prefix">SI prefix</a> to a number.</p>
 <div class="highlight"><pre><span></span><code><span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">msl.qt</span><span class="w"> </span><span class="kn">import</span> <span class="n">si_to_number</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">si_to_number</span><span class="p">(</span><span class="s2">"12.3m"</span><span class="p">)</span>  <span class="c1"># no space between number and SI prefix is okay</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">si_to_number</span><span class="p">(</span><span class="s2">"12.3m"</span><span class="p">)</span>  <span class="c1"># no space between the number and SI prefix is okay</span>
 <span class="go">0.0123</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">si_to_number</span><span class="p">(</span><span class="s2">"12.3 m"</span><span class="p">)</span>
 <span class="go">0.0123</span>
@@ -3047,9 +3052,7 @@ the <code>widget</code> is returned, otherwise the geometry of the primary scree
 
             <details class="mkdocstrings-source">
               <summary>Source code in <code>src/msl/qt/utils.py</code></summary>
-              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">416</span>
-<span class="normal">417</span>
-<span class="normal">418</span>
+              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">418</span>
 <span class="normal">419</span>
 <span class="normal">420</span>
 <span class="normal">421</span>
@@ -3086,12 +3089,14 @@ the <code>widget</code> is returned, otherwise the geometry of the primary scree
 <span class="normal">452</span>
 <span class="normal">453</span>
 <span class="normal">454</span>
-<span class="normal">455</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">si_to_number</span><span class="p">(</span><span class="n">string</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">float</span><span class="p">:</span>
+<span class="normal">455</span>
+<span class="normal">456</span>
+<span class="normal">457</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">si_to_number</span><span class="p">(</span><span class="n">string</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">float</span><span class="p">:</span>
 <span class="w">    </span><span class="sd">"""Convert a string with an [SI prefix](https://en.wikipedia.org/wiki/Metric_prefix) to a number.</span>
 
 <span class="sd">    ```pycon</span>
 <span class="sd">    &gt;&gt;&gt; from msl.qt import si_to_number</span>
-<span class="sd">    &gt;&gt;&gt; si_to_number("12.3m")  # no space between number and SI prefix is okay</span>
+<span class="sd">    &gt;&gt;&gt; si_to_number("12.3m")  # no space between the number and SI prefix is okay</span>
 <span class="sd">    0.0123</span>
 <span class="sd">    &gt;&gt;&gt; si_to_number("12.3 m")</span>
 <span class="sd">    0.0123</span>
@@ -3214,9 +3219,7 @@ the <code>widget</code> is returned, otherwise the geometry of the primary scree
 
             <details class="mkdocstrings-source">
               <summary>Source code in <code>src/msl/qt/utils.py</code></summary>
-              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">458</span>
-<span class="normal">459</span>
-<span class="normal">460</span>
+              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">460</span>
 <span class="normal">461</span>
 <span class="normal">462</span>
 <span class="normal">463</span>
@@ -3225,7 +3228,9 @@ the <code>widget</code> is returned, otherwise the geometry of the primary scree
 <span class="normal">466</span>
 <span class="normal">467</span>
 <span class="normal">468</span>
-<span class="normal">469</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">to_qcolor</span><span class="p">(</span><span class="n">obj</span><span class="p">:</span> <span class="n">Color</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">QtGui</span><span class="o">.</span><span class="n">QColor</span><span class="p">:</span>
+<span class="normal">469</span>
+<span class="normal">470</span>
+<span class="normal">471</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">to_qcolor</span><span class="p">(</span><span class="n">obj</span><span class="p">:</span> <span class="n">Color</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">QtGui</span><span class="o">.</span><span class="n">QColor</span><span class="p">:</span>
 <span class="w">    </span><span class="sd">"""Convert an object into a [QColor][QtGui.QColor].</span>
 
 <span class="sd">    Args:</span>
@@ -3325,9 +3330,7 @@ the <code>widget</code> is returned, otherwise the geometry of the primary scree
 
             <details class="mkdocstrings-source">
               <summary>Source code in <code>src/msl/qt/utils.py</code></summary>
-              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">472</span>
-<span class="normal">473</span>
-<span class="normal">474</span>
+              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">474</span>
 <span class="normal">475</span>
 <span class="normal">476</span>
 <span class="normal">477</span>
@@ -3378,7 +3381,9 @@ the <code>widget</code> is returned, otherwise the geometry of the primary scree
 <span class="normal">522</span>
 <span class="normal">523</span>
 <span class="normal">524</span>
-<span class="normal">525</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">to_qfont</span><span class="p">(</span><span class="n">obj</span><span class="p">:</span> <span class="n">Font</span> <span class="o">|</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">QtGui</span><span class="o">.</span><span class="n">QFont</span><span class="p">:</span>  <span class="c1"># noqa: C901, PLR0912</span>
+<span class="normal">525</span>
+<span class="normal">526</span>
+<span class="normal">527</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">to_qfont</span><span class="p">(</span><span class="n">obj</span><span class="p">:</span> <span class="n">Font</span> <span class="o">|</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">QtGui</span><span class="o">.</span><span class="n">QFont</span><span class="p">:</span>  <span class="c1"># noqa: C901, PLR0912</span>
 <span class="w">    </span><span class="sd">"""Convert an object into a [QFont][QtGui.QFont].</span>
 
 <span class="sd">    Args:</span>
@@ -3455,7 +3460,7 @@ the <code>widget</code> is returned, otherwise the geometry of the primary scree
   
       module-attribute
    (msl.qt.typing.Size)" href="../typing/#msl.qt.typing.Size">Size</a></span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
-    <span class="n">aspect_mode</span><span class="p">:</span> <span class="n"><span title="msl.qt.binding.QtCore.Qt.AspectRatioMode">AspectRatioMode</span></span> <span class="o">=</span> <span class="n"><span title="msl.qt.binding.QtCore.Qt.AspectRatioMode.KeepAspectRatio">KeepAspectRatio</span></span>
+    <span class="n">aspect_mode</span><span class="p">:</span> <span class="n"><a class="autorefs autorefs-internal" title="            AspectRatioMode (msl.qt.binding.QtCore.Qt.AspectRatioMode)" href="../binding/#msl.qt.binding.QtCore.Qt.AspectRatioMode">AspectRatioMode</a></span> <span class="o">=</span> <span class="n"><span title="msl.qt.binding.QtCore.Qt.AspectRatioMode.KeepAspectRatio">KeepAspectRatio</span></span>
 <span class="p">)</span> <span class="o">-&gt;</span> <span class="n"><a class="autorefs autorefs-internal" title="            QIcon (msl.qt.binding.QtGui.QIcon)" href="../binding/#msl.qt.binding.QtGui.QIcon">QIcon</a></span>
 </code></pre></div>
 
@@ -3501,7 +3506,7 @@ the <code>widget</code> is returned, otherwise the geometry of the primary scree
     the filename is specified then the directories in <a class="autorefs autorefs-external" href="https://docs.python.org/3/library/sys.html#sys.path">sys.path</a> and the <code>PATH</code>
     environment variable are also used to search for the icon file. If <code>obj</code> refers to
     an icon in a Windows DLL/EXE file then <code>obj</code> is the path to the DLL/EXE file and
-    the icon index separated by the <code>|</code> character. Examples,</p>
+    the icon index number separated by the <code>|</code> character. Examples,</p>
 <div class="highlight"><pre><span></span><code><span class="c1"># provide the path to the image file</span>
 <span class="n">to_qicon</span><span class="p">(</span><span class="s2">"resources/icons/msl.png')</span>
 
@@ -3549,7 +3554,7 @@ If a <a class="autorefs autorefs-external" href="https://docs.python.org/3/built
                 <code>aspect_mode</code>
             </td>
             <td>
-                  <code><span title="msl.qt.binding.QtCore.Qt.AspectRatioMode">AspectRatioMode</span></code>
+                  <code><a class="autorefs autorefs-internal" title="            AspectRatioMode (msl.qt.binding.QtCore.Qt.AspectRatioMode)" href="../binding/#msl.qt.binding.QtCore.Qt.AspectRatioMode">AspectRatioMode</a></code>
             </td>
             <td>
               <div class="doc-md-description">
@@ -3590,9 +3595,7 @@ is to keep the aspect ratio.</p>
 
             <details class="mkdocstrings-source">
               <summary>Source code in <code>src/msl/qt/utils.py</code></summary>
-              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">528</span>
-<span class="normal">529</span>
-<span class="normal">530</span>
+              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">530</span>
 <span class="normal">531</span>
 <span class="normal">532</span>
 <span class="normal">533</span>
@@ -3686,7 +3689,9 @@ is to keep the aspect ratio.</p>
 <span class="normal">621</span>
 <span class="normal">622</span>
 <span class="normal">623</span>
-<span class="normal">624</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">to_qicon</span><span class="p">(</span>  <span class="c1"># noqa: C901, PLR0912</span>
+<span class="normal">624</span>
+<span class="normal">625</span>
+<span class="normal">626</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">to_qicon</span><span class="p">(</span>  <span class="c1"># noqa: C901, PLR0912</span>
     <span class="n">obj</span><span class="p">:</span> <span class="nb">object</span><span class="p">,</span>
     <span class="o">*</span><span class="p">,</span>
     <span class="n">size</span><span class="p">:</span> <span class="n">Size</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
@@ -3714,7 +3719,7 @@ is to keep the aspect ratio.</p>
 <span class="sd">                the filename is specified then the directories in [sys.path][] and the `PATH`</span>
 <span class="sd">                environment variable are also used to search for the icon file. If `obj` refers to</span>
 <span class="sd">                an icon in a Windows DLL/EXE file then `obj` is the path to the DLL/EXE file and</span>
-<span class="sd">                the icon index separated by the `|` character. Examples,</span>
+<span class="sd">                the icon index number separated by the `|` character. Examples,</span>
 
 <span class="sd">                ```python</span>
 <span class="sd">                # provide the path to the image file</span>
@@ -3924,7 +3929,7 @@ The default value of <code>3780</code> DPM corresponds to <code>96</code> DPI (d
             </td>
             <td>
               <div class="doc-md-description">
-                <p>Passed to <a class="autorefs autorefs-internal" title="            to_qicon" href="#msl.qt.utils.to_qicon">to_qicon</a>.</p>
+                <p>The icon size. Passed to <a class="autorefs autorefs-internal" title="            to_qicon" href="#msl.qt.utils.to_qicon">to_qicon</a>.</p>
               </div>
             </td>
             <td>
@@ -3954,9 +3959,7 @@ The default value of <code>3780</code> DPM corresponds to <code>96</code> DPI (d
 
             <details class="mkdocstrings-source">
               <summary>Source code in <code>src/msl/qt/utils.py</code></summary>
-              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">627</span>
-<span class="normal">628</span>
-<span class="normal">629</span>
+              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">629</span>
 <span class="normal">630</span>
 <span class="normal">631</span>
 <span class="normal">632</span>
@@ -4002,7 +4005,9 @@ The default value of <code>3780</code> DPM corresponds to <code>96</code> DPI (d
 <span class="normal">672</span>
 <span class="normal">673</span>
 <span class="normal">674</span>
-<span class="normal">675</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">write_base64</span><span class="p">(</span>
+<span class="normal">675</span>
+<span class="normal">676</span>
+<span class="normal">677</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">write_base64</span><span class="p">(</span>
     <span class="n">icon</span><span class="p">:</span> <span class="nb">object</span><span class="p">,</span>
     <span class="o">*</span><span class="p">,</span>
     <span class="n">dpm</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">3780</span><span class="p">,</span>
@@ -4020,7 +4025,7 @@ The default value of <code>3780</code> DPM corresponds to <code>96</code> DPI (d
 <span class="sd">        file: Where to write the output. Default is [sys.stdout][].</span>
 <span class="sd">        line_width: The maximum number of characters in a line.</span>
 <span class="sd">        name: The variable name to assign to the icon.</span>
-<span class="sd">        size: Passed to [to_qicon][..to_qicon].</span>
+<span class="sd">        size: The icon size. Passed to [to_qicon][..to_qicon].</span>
 
 <span class="sd">    ```pycon</span>
 <span class="sd">    &gt;&gt;&gt; from msl.qt import write_base64</span>
@@ -4118,13 +4123,13 @@ The default value of <code>3780</code> DPM corresponds to <code>96</code> DPI (d
         
         
           
-          <a href="../../examples/" class="md-footer__link md-footer__link--next" aria-label="Next: Runnable">
+          <a href="../../examples/" class="md-footer__link md-footer__link--next" aria-label="Next: Runnable Examples">
             <div class="md-footer__title">
               <span class="md-footer__direction">
                 Next
               </span>
               <div class="md-ellipsis">
-                Runnable
+                Runnable Examples
               </div>
             </div>
             <div class="md-footer__button md-icon">
