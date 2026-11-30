@@ -743,7 +743,12 @@ class _Comment(QtWidgets.QDialog):
             return
 
         flag = re.IGNORECASE if self.filter_ignore_case.isChecked() else 0
-        regex = re.compile(filter_text, flags=flag)
+        try:
+            regex = re.compile(filter_text, flags=flag)
+        except re.PatternError as e:
+            critical(f"PatternError: {e}")
+            return
+
         self.table.setRowCount(0)
         for timestamp, comment in self.comments:
             if (not filter_text) or (regex.search(timestamp) is not None) or (regex.search(comment) is not None):
