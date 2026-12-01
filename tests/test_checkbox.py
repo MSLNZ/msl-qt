@@ -1,6 +1,6 @@
 from __future__ import annotations
 
-from msl.qt import CheckBox, Qt, Slot
+from msl.qt import CheckBox, Qt, Slot, binding
 
 
 def test_default_kwargs() -> None:
@@ -37,9 +37,12 @@ def test_state_changed() -> None:
     def handler(state: Qt.CheckState) -> None:
         data.append(state)
 
-    data: list[Qt.CheckState] = []
+    data: list[Qt.CheckState | int] = []
 
     cb = CheckBox(state_changed=handler)
     cb.setCheckState(Qt.CheckState.Checked)
 
-    assert data == [Qt.CheckState.Checked]
+    if binding.qt_version_info[:2] >= (6, 7):
+        assert data == [Qt.CheckState.Checked]
+    else:
+        assert data == [2]
