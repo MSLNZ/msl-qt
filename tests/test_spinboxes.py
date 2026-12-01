@@ -5,7 +5,7 @@ import string
 
 import pytest
 
-from msl.qt import DoubleSpinBox, Greek, QtGui
+from msl.qt import DoubleSpinBox, Greek, QtGui, Slot, SpinBox
 from msl.qt.widgets.spinbox import _SIPrefixValidator  # pyright: ignore[reportPrivateUsage]
 
 
@@ -203,3 +203,84 @@ def test_double_spinbox() -> None:  # noqa: PLR0915
     assert dsb.value() == pytest.approx(1e18)
     dsb.setValue("1E0")  # type: ignore[arg-type]  # pyright: ignore[reportArgumentType]
     assert dsb.value() == pytest.approx(1.0)
+
+
+def test_spinbox_default_kwargs() -> None:
+    sb = SpinBox()
+    assert sb.parent() is None
+    assert sb.value() == 0
+    assert sb.minimum() == 0
+    assert sb.maximum() == 100
+    assert sb.singleStep() == 1
+    assert sb.suffix() == ""
+    assert sb.toolTip() == ""
+
+
+def test_spinbox_tooltip_suffix_value_min_max_step() -> None:
+    sb = SpinBox(suffix=Greek.Alpha, tooltip="foo", value=-10, minimum=-20, maximum=0, step=4)
+    assert sb.suffix() == Greek.Alpha.value
+    assert sb.toolTip() == "foo"
+    assert sb.value() == -10
+    assert sb.minimum() == -20
+    assert sb.maximum() == 0
+    assert sb.singleStep() == 4
+
+
+def test_spinbox_value_changed() -> None:
+    @Slot(int)
+    def handler(value: int) -> None:
+        data.append(value)
+
+    data: list[int] = []
+    sb = SpinBox(value_changed=handler)
+
+    sb.stepBy(5)
+    assert data == [5]
+
+
+def test_spinbox_editing_finished() -> None:
+    @Slot()
+    def handler() -> None:
+        data.append(99)
+
+    data: list[int] = []
+    sb = SpinBox(editing_finished=handler)
+
+    sb.stepBy(5)
+    assert data == [99]
+
+
+def test_double_spinbox_value_changed() -> None:
+    @Slot(float)
+    def handler(value: float) -> None:
+        data.append(value)
+
+    data: list[float] = []
+    dsb = DoubleSpinBox(value_changed=handler)
+
+    dsb.setValue(7.7)
+    assert data == [7.7]
+
+    # no validator
+    assert dsb.valueFromText("5.5") == 5.5
+    assert dsb.fixup("5.5") == "5.5"
+
+
+def test_double_spinbox_editing_finished() -> None:
+    @Slot()
+    def handler() -> None:
+        data.append(99.9)
+
+    data: list[float] = []
+    dsb = DoubleSpinBox(editing_finished=handler)
+
+    dsb.stepBy(5)
+    assert data == [99.9]
+
+
+def test_double_prefix_suffix_fixup() -> None:
+    dsb = DoubleSpinBox(suffix="V", use_si_prefix=True)
+    dsb.setPrefix("$")
+
+    dsb.setValue("3.4")  # type: ignore[arg-type]  # pyright: ignore[reportArgumentType]
+    assert dsb.fixup("value is ignored") == "$3.4 V"
