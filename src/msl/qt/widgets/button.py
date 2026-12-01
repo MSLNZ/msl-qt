@@ -99,7 +99,7 @@ class Button(QtWidgets.QToolButton):
         icon: object | None = None,
         shortcut: str | None = None,
         tooltip: str | None = None,
-    ) -> None:
+    ) -> QtGui.QAction:
         """Add a new item to the action menu.
 
         Args:
@@ -110,6 +110,9 @@ class Button(QtWidgets.QToolButton):
             icon: Any object that is supported by [to_qicon][msl.qt.utils.to_qicon].
             shortcut: The keyboard shortcut to use to select this item, e.g., `"Ctrl+A"`.
             tooltip: The tooltip to display for this item.
+
+        Returns:
+            The [QAction][QtGui.QAction] that was added to the menu.
         """
         if self._menu is None:
             self._menu = self._create_menu()
@@ -130,6 +133,7 @@ class Button(QtWidgets.QToolButton):
             action.setStatusTip(tooltip)
 
         self._menu.addAction(action)
+        return action
 
     def add_menu_separator(self) -> None:
         """Insert a separator between menu items."""

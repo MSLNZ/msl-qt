@@ -39,15 +39,15 @@ def show() -> None:
     """Create the QApplication and show the Button."""
     app = application()
     b = Button(text="My button", icon=32, icon_size=1.5, left_click=left, right_click=right, tooltip="Example button")
-    b.add_menu_item(text="Item #1", triggered=item1, icon=43, tooltip="Item #1")
-    b.add_menu_item(text="Item #2", triggered=item2, icon=47, tooltip="Second")
-    b.add_menu_item(
+    _ = b.add_menu_item(text="Item #1", triggered=item1, icon=43, tooltip="Item #1")
+    _ = b.add_menu_item(text="Item #2", triggered=item2, icon=47, tooltip="Second")
+    _ = b.add_menu_item(
         text="Item #3",
         icon=QtWidgets.QStyle.StandardPixmap.SP_DialogResetButton,
         tooltip="Visible but disabled (triggered not set)",
     )
     b.add_menu_separator()
-    b.add_menu_item(text="Item #4", triggered=item4, tooltip="Fourth")
+    _ = b.add_menu_item(text="Item #4", triggered=item4, tooltip="Fourth")
     b.show()
     _ = app.exec()
 

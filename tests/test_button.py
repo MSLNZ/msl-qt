@@ -5,7 +5,7 @@ from pathlib import Path
 
 import pytest
 
-from msl.qt import Button, Qt, QtCore, QtWidgets, icon_to_base64, to_qicon
+from msl.qt import Button, Qt, QtCore, QtWidgets, Slot, icon_to_base64, to_qicon
 
 
 def test_text() -> None:
@@ -130,3 +130,64 @@ def test_tooltip() -> None:
     assert b.icon().isNull()
     assert b.toolTip() == "hello"
     assert b.toolButtonStyle() == Qt.ToolButtonStyle.ToolButtonIconOnly
+
+
+def test_left_right_click() -> None:
+    @Slot()
+    def left_clicked() -> None:
+        clicks["left"] = True
+
+    @Slot()
+    def right_clicked() -> None:
+        clicks["right"] = True
+
+    clicks = {"left": False, "right": False}
+
+    b = Button(left_click=left_clicked, right_click=right_clicked)
+
+    b.clicked.emit()
+    assert clicks == {"left": True, "right": False}
+
+    b.customContextMenuRequested.emit(QtCore.QPoint(0, 0))
+    assert clicks == {"left": True, "right": True}
+
+
+def test_add_menu_item() -> None:
+    @Slot()
+    def handler() -> None:
+        data.append(1)
+
+    data: list[int] = []
+
+    b = Button()
+
+    a1 = b.add_menu_item()
+    assert a1.text() == ""
+    assert a1.icon().isNull()
+    assert a1.shortcut() == ""
+    assert a1.toolTip() == ""
+    assert not a1.isEnabled()
+
+    b.add_menu_separator()
+    a2 = b.add_menu_item(
+        text="Hi",
+        triggered=handler,
+        icon=QtWidgets.QStyle.StandardPixmap.SP_DriveNetIcon,
+        shortcut="Ctrl+D",
+        tooltip="Help",
+    )
+    assert a2.text() == "Hi"
+    assert not a2.icon().isNull()
+    assert a2.shortcut() == "Ctrl+D"
+    assert a2.toolTip() == "Help"
+    assert a2.isEnabled()
+    assert len(data) == 0
+    a2.triggered.emit()
+    assert data == [1]
+
+
+def test_add_menu_separator_show() -> None:
+    b = Button()
+    b.add_menu_separator()
+    _ = b.add_menu_item()
+    b.menu().show()

@@ -310,6 +310,15 @@ def update_qt_gui(qt_gui: griffe.Module) -> None:
     )
     qt_gui.set_member(q_drop_event.name, q_drop_event)
 
+    q_action = griffe.Class(
+        name="QAction",
+        docstring=griffe.Docstring(
+            "Binding to the [QAction](https://doc.qt.io/qt-6/qaction.html) class "
+            "(via [PySide6][PySide6.QtGui.QAction] or [PyQt6][PyQt6.QtGui.QAction])."
+        ),
+    )
+    qt_gui.set_member(q_action.name, q_action)
+
 
 def update_qt_svg(_: griffe.Module) -> None:
     """Update the QtSvg module."""
