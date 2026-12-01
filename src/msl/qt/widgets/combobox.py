@@ -18,7 +18,7 @@ from typing import TYPE_CHECKING
 from msl.qt.binding import QtGui, QtWidgets
 
 if TYPE_CHECKING:
-    from collections.abc import Sequence
+    from collections.abc import Mapping, Sequence
     from typing import Any, Callable
 
 
@@ -28,7 +28,7 @@ class ComboBox(QtWidgets.QComboBox):
     def __init__(  # noqa: C901, PLR0912
         self,
         *,
-        items: str | Sequence[str] | dict[str, QtGui.QIcon | object | tuple[QtGui.QIcon, object]] | None = None,
+        items: str | Sequence[str] | Mapping[str, QtGui.QIcon | object | tuple[QtGui.QIcon, object]] | None = None,
         initial: int | str | None = None,
         index_changed: Callable[[int], Any] | None = None,
         text_changed: Callable[[str], Any] | None = None,
@@ -71,16 +71,11 @@ class ComboBox(QtWidgets.QComboBox):
                     if isinstance(value, QtGui.QIcon):
                         self.addItem(value, key)
                     elif isinstance(value, (list, tuple)):
-                        icon, data = None, None
-                        for item in value:  # pyright: ignore[reportUnknownVariableType]
-                            if isinstance(item, QtGui.QIcon):
-                                icon = item
-                            else:
-                                data = item  # pyright: ignore[reportUnknownVariableType]
-                        if icon:
-                            self.addItem(icon, key, userData=data)
-                        else:
-                            self.addItem(key, userData=data)
+                        icon, data = value  # pyright: ignore[reportUnknownVariableType]
+                        if not isinstance(icon, QtGui.QIcon):
+                            msg = "The first item in the sequence must be a QIcon instance"
+                            raise TypeError(msg)
+                        self.addItem(icon, key, userData=data)
                     else:
                         self.addItem(key, userData=value)
             else:
