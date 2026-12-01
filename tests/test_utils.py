@@ -19,8 +19,8 @@ from msl.qt import (
     icon_to_base64,
     number_to_si,
     rescale_icon,
-    save_image,
     screen_geometry,
+    screenshot,
     si_to_number,
     to_qcolor,
     to_qfont,
@@ -86,12 +86,12 @@ def test_save_image(tmp_path: Path) -> None:
     file = tmp_path / "msl-qt-test-save-image"
 
     # no file extension is specified so cannot determine the image format
-    with pytest.raises(OSError, match=r"Cannot save image"):
-        _ = save_image(QtWidgets.QWidget(), file.name)
+    with pytest.raises(OSError, match=r"Cannot save screenshot"):
+        _ = screenshot(QtWidgets.QWidget(), file.name)
 
     path = file.with_suffix(".png")
     assert not path.is_file()
-    pixmap = save_image(QtWidgets.QWidget(), path)
+    pixmap = screenshot(QtWidgets.QWidget(), path)
     assert path.is_file()
     assert isinstance(pixmap, QtGui.QPixmap)
 

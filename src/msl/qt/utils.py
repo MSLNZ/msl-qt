@@ -43,8 +43,8 @@ __all__: list[str] = [
     "icon_to_base64",
     "number_to_si",
     "rescale_icon",
-    "save_image",
     "screen_geometry",
+    "screenshot",
     "si_to_number",
     "to_qcolor",
     "to_qfont",
@@ -164,7 +164,7 @@ def excepthook(typ: type[BaseException], value: BaseException, tb: TracebackType
         def save_screenshot(self) -> None:
             path, _ = QtWidgets.QFileDialog.getSaveFileName(self, "Save image", "", "Images (*.png *.jpg *.jpeg *.bmp)")
             if path:
-                _ = save_image(self, path)
+                _ = screenshot(self, path)
 
         def show_hide_details(self) -> None:
             if self.detailed_text_edit.isVisible():
@@ -364,13 +364,13 @@ def rescale_icon(
     return pixmap
 
 
-def save_image(widget: QtWidgets.QWidget, path: str | Path, *, quality: int = -1) -> QtGui.QPixmap:
-    """Convert a widget to an image and then save the image to a file.
-
-    This is equivalent to saving a screen shot of a widget.
+def screenshot(
+    widget: QtWidgets.QWidget, path: str | Path, *, quality: int = -1, region: QtCore.QRect | None = None
+) -> QtGui.QPixmap:
+    """Take a *screenshot* of a widget and then save the image to a file.
 
     Args:
-        widget: The widget to convert to an image.
+        widget: The widget to take a *screenshot* of.
         path: The file path to save the image to. The image format is chosen
             based on the file extension (e.g., `.png` to save in the Portable Network
             Graphics image format). See [ImageFormat][typing.ImageFormat] for possible
@@ -379,15 +379,20 @@ def save_image(widget: QtWidgets.QWidget, path: str | Path, *, quality: int = -1
             Specify 0 to obtain small compressed files, 100 for large uncompressed
             files and -1 (the default) to use the default compression value of the
             underlying image format handler.
+        region: The region of the widget to take a *screenshot* of. By default, the
+            entire widget is used.
 
     Returns:
-        The `widget` as a pixmap object.
+        The `widget` as a [QPixmap][QtGui.QPixmap] object.
     """
-    pixmap = QtGui.QPixmap(widget.size())
-    widget.render(pixmap)
-    success = pixmap.toImage().save(str(path), quality=quality)
+    pixmap = widget.grab() if region is None else widget.grab(region)
+    if pixmap.isNull():
+        msg = "Cannot grab a QPixmap from the widget"
+        raise ValueError(msg)
+
+    success = pixmap.save(str(path), quality=quality)
     if not success:
-        msg = f"Cannot save image to '{path}'"
+        msg = f"Cannot save screenshot to '{path}'"
         raise OSError(msg)
     return pixmap
 
