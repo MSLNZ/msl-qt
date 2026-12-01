@@ -2076,7 +2076,6 @@ they are attributes of the <a class="autorefs autorefs-internal" title="        
 
   <span class="doc doc-labels">
       <small class="doc doc-label doc-label-class-attribute"><code>class-attribute</code></small>
-      <small class="doc doc-label doc-label-instance-attribute"><code>instance-attribute</code></small>
   </span>
 
 <a href="#msl.qt.threading.Thread.finished" class="headerlink" title="Permanent link">¤</a></h3>
@@ -2650,11 +2649,18 @@ function is called, which occurs in the <a class="autorefs autorefs-internal" ti
 You may also call this method while the <a class="autorefs autorefs-internal" title="            Thread" href="#msl.qt.threading.Thread">Thread</a> is running.</p>
 <details class="abstract">
 <summary>Click to view an example</summary>
-<div class="highlight"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">msl.qt</span><span class="w"> </span><span class="kn">import</span> <span class="n">Signal</span><span class="p">,</span> <span class="n">Slot</span><span class="p">,</span> <span class="n">Thread</span><span class="p">,</span> <span class="n">Worker</span>
+<div class="highlight"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">__future__</span><span class="w"> </span><span class="kn">import</span> <span class="n">annotations</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">TYPE_CHECKING</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">msl.qt</span><span class="w"> </span><span class="kn">import</span> <span class="n">Signal</span><span class="p">,</span> <span class="n">Slot</span><span class="p">,</span> <span class="n">Thread</span><span class="p">,</span> <span class="n">Worker</span>
+
+<span class="k">if</span> <span class="n">TYPE_CHECKING</span><span class="p">:</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">ClassVar</span>
 
 
 <span class="k">class</span><span class="w"> </span><span class="nc">MyWorker</span><span class="p">(</span><span class="n">Worker</span><span class="p">):</span>
-    <span class="n">value_changed</span><span class="p">:</span> <span class="n">Signal</span> <span class="o">=</span> <span class="n">Signal</span><span class="p">(</span><span class="nb">float</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="s2">"valueChanged"</span><span class="p">)</span>
+    <span class="n">value_changed</span><span class="p">:</span> <span class="n">ClassVar</span><span class="p">[</span><span class="n">Signal</span><span class="p">]</span> <span class="o">=</span> <span class="n">Signal</span><span class="p">(</span><span class="nb">float</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="s2">"valueChanged"</span><span class="p">)</span>
 
     <span class="k">def</span><span class="w"> </span><span class="nf">process</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
 <span class="w">        </span><span class="sd">"""Implement the blocking code here."""</span>
@@ -2666,14 +2672,6 @@ You may also call this method while the <a class="autorefs autorefs-internal" ti
 
 
 <span class="n">t</span> <span class="o">=</span> <span class="n">Thread</span><span class="p">(</span><span class="n">worker</span><span class="o">=</span><span class="n">MyWorker</span><span class="p">)</span>
-
-<span class="c1"># These are equivalent ways to connect the Signal of MyWorker to the Slot</span>
-<span class="c1"># after `MyWorker` has been moved to the QThread</span>
-<span class="n">t</span><span class="o">.</span><span class="n">worker_connect</span><span class="p">(</span><span class="s2">"value_changed"</span><span class="p">,</span> <span class="n">on_value_changed</span><span class="p">)</span>  <span class="c1"># class attribute name</span>
-<span class="n">t</span><span class="o">.</span><span class="n">worker_connect</span><span class="p">(</span><span class="s2">"valueChanged"</span><span class="p">,</span> <span class="n">on_value_changed</span><span class="p">)</span>  <span class="c1"># Signal name parameter</span>
-<span class="n">t</span><span class="o">.</span><span class="n">worker_connect</span><span class="p">(</span><span class="n">MyWorker</span><span class="o">.</span><span class="n">value_changed</span><span class="p">,</span> <span class="n">on_value_changed</span><span class="p">)</span>  <span class="c1"># Signal object</span>
-
-<span class="n">t</span><span class="o">.</span><span class="n">start</span><span class="p">()</span>
 </code></pre></div>
 </details>
 

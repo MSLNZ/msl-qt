@@ -1465,15 +1465,15 @@
 <span class="w">    </span><span class="sd">"""Create the QApplication and show the Button."""</span>
     <span class="n">app</span> <span class="o">=</span> <span class="n">application</span><span class="p">()</span>
     <span class="n">b</span> <span class="o">=</span> <span class="n">Button</span><span class="p">(</span><span class="n">text</span><span class="o">=</span><span class="s2">"My button"</span><span class="p">,</span> <span class="n">icon</span><span class="o">=</span><span class="mi">32</span><span class="p">,</span> <span class="n">icon_size</span><span class="o">=</span><span class="mf">1.5</span><span class="p">,</span> <span class="n">left_click</span><span class="o">=</span><span class="n">left</span><span class="p">,</span> <span class="n">right_click</span><span class="o">=</span><span class="n">right</span><span class="p">,</span> <span class="n">tooltip</span><span class="o">=</span><span class="s2">"Example button"</span><span class="p">)</span>
-    <span class="n">b</span><span class="o">.</span><span class="n">add_menu_item</span><span class="p">(</span><span class="n">text</span><span class="o">=</span><span class="s2">"Item #1"</span><span class="p">,</span> <span class="n">triggered</span><span class="o">=</span><span class="n">item1</span><span class="p">,</span> <span class="n">icon</span><span class="o">=</span><span class="mi">43</span><span class="p">,</span> <span class="n">tooltip</span><span class="o">=</span><span class="s2">"Item #1"</span><span class="p">)</span>
-    <span class="n">b</span><span class="o">.</span><span class="n">add_menu_item</span><span class="p">(</span><span class="n">text</span><span class="o">=</span><span class="s2">"Item #2"</span><span class="p">,</span> <span class="n">triggered</span><span class="o">=</span><span class="n">item2</span><span class="p">,</span> <span class="n">icon</span><span class="o">=</span><span class="mi">47</span><span class="p">,</span> <span class="n">tooltip</span><span class="o">=</span><span class="s2">"Second"</span><span class="p">)</span>
-    <span class="n">b</span><span class="o">.</span><span class="n">add_menu_item</span><span class="p">(</span>
+    <span class="n">_</span> <span class="o">=</span> <span class="n">b</span><span class="o">.</span><span class="n">add_menu_item</span><span class="p">(</span><span class="n">text</span><span class="o">=</span><span class="s2">"Item #1"</span><span class="p">,</span> <span class="n">triggered</span><span class="o">=</span><span class="n">item1</span><span class="p">,</span> <span class="n">icon</span><span class="o">=</span><span class="mi">43</span><span class="p">,</span> <span class="n">tooltip</span><span class="o">=</span><span class="s2">"Item #1"</span><span class="p">)</span>
+    <span class="n">_</span> <span class="o">=</span> <span class="n">b</span><span class="o">.</span><span class="n">add_menu_item</span><span class="p">(</span><span class="n">text</span><span class="o">=</span><span class="s2">"Item #2"</span><span class="p">,</span> <span class="n">triggered</span><span class="o">=</span><span class="n">item2</span><span class="p">,</span> <span class="n">icon</span><span class="o">=</span><span class="mi">47</span><span class="p">,</span> <span class="n">tooltip</span><span class="o">=</span><span class="s2">"Second"</span><span class="p">)</span>
+    <span class="n">_</span> <span class="o">=</span> <span class="n">b</span><span class="o">.</span><span class="n">add_menu_item</span><span class="p">(</span>
         <span class="n">text</span><span class="o">=</span><span class="s2">"Item #3"</span><span class="p">,</span>
         <span class="n">icon</span><span class="o">=</span><span class="n">QtWidgets</span><span class="o">.</span><span class="n">QStyle</span><span class="o">.</span><span class="n">StandardPixmap</span><span class="o">.</span><span class="n">SP_DialogResetButton</span><span class="p">,</span>
         <span class="n">tooltip</span><span class="o">=</span><span class="s2">"Visible but disabled (triggered not set)"</span><span class="p">,</span>
     <span class="p">)</span>
     <span class="n">b</span><span class="o">.</span><span class="n">add_menu_separator</span><span class="p">()</span>
-    <span class="n">b</span><span class="o">.</span><span class="n">add_menu_item</span><span class="p">(</span><span class="n">text</span><span class="o">=</span><span class="s2">"Item #4"</span><span class="p">,</span> <span class="n">triggered</span><span class="o">=</span><span class="n">item4</span><span class="p">,</span> <span class="n">tooltip</span><span class="o">=</span><span class="s2">"Fourth"</span><span class="p">)</span>
+    <span class="n">_</span> <span class="o">=</span> <span class="n">b</span><span class="o">.</span><span class="n">add_menu_item</span><span class="p">(</span><span class="n">text</span><span class="o">=</span><span class="s2">"Item #4"</span><span class="p">,</span> <span class="n">triggered</span><span class="o">=</span><span class="n">item4</span><span class="p">,</span> <span class="n">tooltip</span><span class="o">=</span><span class="s2">"Fourth"</span><span class="p">)</span>
     <span class="n">b</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
     <span class="n">_</span> <span class="o">=</span> <span class="n">app</span><span class="o">.</span><span class="n">exec</span><span class="p">()</span>
 
@@ -1859,7 +1859,7 @@ under (<code>True</code>) or beside (<code>False</code>) the icon.</p>
     <span class="n">icon</span><span class="p">:</span> <span class="n"><a class="autorefs autorefs-external" href="https://docs.python.org/3/glossary.html#term-object">object</a></span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
     <span class="n">shortcut</span><span class="p">:</span> <span class="n"><a class="autorefs autorefs-external" href="https://docs.python.org/3/builtins/stdtypes.html#str">str</a></span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
     <span class="n">tooltip</span><span class="p">:</span> <span class="n"><a class="autorefs autorefs-external" href="https://docs.python.org/3/builtins/stdtypes.html#str">str</a></span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
-<span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="n"><a class="autorefs autorefs-internal" title="            QAction (msl.qt.binding.QtGui.QAction)" href="../../binding/#msl.qt.binding.QtGui.QAction">QAction</a></span>
 </code></pre></div>
 
     <div class="doc doc-contents ">
@@ -1964,6 +1964,29 @@ The function does not receive input arguments from the <a class="autorefs autore
     </table>
 
 
+    <p><span class="doc-section-title">Returns:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Type</th>
+          <th>Description</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                  <code><a class="autorefs autorefs-internal" title="            QAction (msl.qt.binding.QtGui.QAction)" href="../../binding/#msl.qt.binding.QtGui.QAction">QAction</a></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>The <a class="autorefs autorefs-internal" title="            QAction" href="../../binding/#msl.qt.binding.QtGui.QAction">QAction</a> that was added to the menu.</p>
+              </div>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
             <details class="mkdocstrings-source">
               <summary>Source code in <code>src/msl/qt/widgets/button.py</code></summary>
               <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 94</span>
@@ -2004,7 +2027,11 @@ The function does not receive input arguments from the <a class="autorefs autore
 <span class="normal">129</span>
 <span class="normal">130</span>
 <span class="normal">131</span>
-<span class="normal">132</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">add_menu_item</span><span class="p">(</span>
+<span class="normal">132</span>
+<span class="normal">133</span>
+<span class="normal">134</span>
+<span class="normal">135</span>
+<span class="normal">136</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">add_menu_item</span><span class="p">(</span>
     <span class="bp">self</span><span class="p">,</span>
     <span class="o">*</span><span class="p">,</span>
     <span class="n">text</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
@@ -2012,7 +2039,7 @@ The function does not receive input arguments from the <a class="autorefs autore
     <span class="n">icon</span><span class="p">:</span> <span class="nb">object</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
     <span class="n">shortcut</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
     <span class="n">tooltip</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
-<span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="n">QtGui</span><span class="o">.</span><span class="n">QAction</span><span class="p">:</span>
 <span class="w">    </span><span class="sd">"""Add a new item to the action menu.</span>
 
 <span class="sd">    Args:</span>
@@ -2023,6 +2050,9 @@ The function does not receive input arguments from the <a class="autorefs autore
 <span class="sd">        icon: Any object that is supported by [to_qicon][msl.qt.utils.to_qicon].</span>
 <span class="sd">        shortcut: The keyboard shortcut to use to select this item, e.g., `"Ctrl+A"`.</span>
 <span class="sd">        tooltip: The tooltip to display for this item.</span>
+
+<span class="sd">    Returns:</span>
+<span class="sd">        The [QAction][QtGui.QAction] that was added to the menu.</span>
 <span class="sd">    """</span>
     <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">_menu</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">_menu</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_create_menu</span><span class="p">()</span>
@@ -2043,6 +2073,7 @@ The function does not receive input arguments from the <a class="autorefs autore
         <span class="n">action</span><span class="o">.</span><span class="n">setStatusTip</span><span class="p">(</span><span class="n">tooltip</span><span class="p">)</span>
 
     <span class="bp">self</span><span class="o">.</span><span class="n">_menu</span><span class="o">.</span><span class="n">addAction</span><span class="p">(</span><span class="n">action</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">action</span>
 </code></pre></div></td></tr></table></div>
             </details>
     </div>
@@ -2067,11 +2098,11 @@ The function does not receive input arguments from the <a class="autorefs autore
 
             <details class="mkdocstrings-source">
               <summary>Source code in <code>src/msl/qt/widgets/button.py</code></summary>
-              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">134</span>
-<span class="normal">135</span>
-<span class="normal">136</span>
-<span class="normal">137</span>
-<span class="normal">138</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">add_menu_separator</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">138</span>
+<span class="normal">139</span>
+<span class="normal">140</span>
+<span class="normal">141</span>
+<span class="normal">142</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">add_menu_separator</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
 <span class="w">    </span><span class="sd">"""Insert a separator between menu items."""</span>
     <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">_menu</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">_menu</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_create_menu</span><span class="p">()</span>
@@ -2132,14 +2163,14 @@ The function does not receive input arguments from the <a class="autorefs autore
 
             <details class="mkdocstrings-source">
               <summary>Source code in <code>src/msl/qt/widgets/button.py</code></summary>
-              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">140</span>
-<span class="normal">141</span>
-<span class="normal">142</span>
-<span class="normal">143</span>
-<span class="normal">144</span>
+              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">144</span>
 <span class="normal">145</span>
 <span class="normal">146</span>
-<span class="normal">147</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">set_left_click</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">fcn</span><span class="p">:</span> <span class="n">Callable</span><span class="p">[[],</span> <span class="n">Any</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="normal">147</span>
+<span class="normal">148</span>
+<span class="normal">149</span>
+<span class="normal">150</span>
+<span class="normal">151</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">set_left_click</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">fcn</span><span class="p">:</span> <span class="n">Callable</span><span class="p">[[],</span> <span class="n">Any</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
 <span class="w">    </span><span class="sd">"""The function to be called on a mouse left-click event.</span>
 
 <span class="sd">    Args:</span>
@@ -2203,14 +2234,14 @@ The function does not receive input arguments from the <a class="autorefs autore
 
             <details class="mkdocstrings-source">
               <summary>Source code in <code>src/msl/qt/widgets/button.py</code></summary>
-              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">149</span>
-<span class="normal">150</span>
-<span class="normal">151</span>
-<span class="normal">152</span>
-<span class="normal">153</span>
+              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">153</span>
 <span class="normal">154</span>
 <span class="normal">155</span>
-<span class="normal">156</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">set_right_click</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">fcn</span><span class="p">:</span> <span class="n">Callable</span><span class="p">[[],</span> <span class="n">Any</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="normal">156</span>
+<span class="normal">157</span>
+<span class="normal">158</span>
+<span class="normal">159</span>
+<span class="normal">160</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">set_right_click</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">fcn</span><span class="p">:</span> <span class="n">Callable</span><span class="p">[[],</span> <span class="n">Any</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
 <span class="w">    </span><span class="sd">"""The function to be called on a mouse right-click event.</span>
 
 <span class="sd">    Args:</span>
