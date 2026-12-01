@@ -131,7 +131,7 @@ class ToggleSwitch(QtWidgets.QAbstractButton):
 
     def paintEvent(self, _: QtGui.QPaintEvent) -> None:  # pyright: ignore[reportImplicitOverride]  # noqa: N802
         """Overrides `QtWidgets.QWidget.paintEvent`."""
-        diameter = self._height - 2 * self._pad
+        diameter = self._height - (2 * self._pad)
         radius = diameter * 0.5
 
         if self.isChecked():
@@ -147,7 +147,7 @@ class ToggleSwitch(QtWidgets.QAbstractButton):
         p.setPen(QtCore.Qt.PenStyle.NoPen)
         p.setRenderHint(QtGui.QPainter.RenderHint.Antialiasing, True)  # noqa: FBT003
         ellipse = QtCore.QRect(x, self._pad, diameter, diameter)
-        w = max(diameter, self.width() - 2 * self._pad)
+        w = max(diameter, self.width() - (2 * self._pad))
         rect = QtCore.QRect(self._pad, self._pad, w, diameter)
         if self.isEnabled():
             p.setBrush(brush)
@@ -165,4 +165,4 @@ class ToggleSwitch(QtWidgets.QAbstractButton):
 
     def sizeHint(self) -> QtCore.QSize:  # pyright: ignore[reportImplicitOverride]  # noqa: N802
         """Overrides `QtWidgets.QWidget.sizeHint`."""
-        return QtCore.QSize(2 * (self._height + self._pad), self._height + 2 * self._pad)
+        return QtCore.QSize(2 * (self._height + self._pad), self._height + (2 * self._pad))
