@@ -68,11 +68,12 @@ class LED(QtWidgets.QWidget):
     The *on*/*off* state (as a [bool][]) of the LED is emitted.
     """
 
-    def __init__(
+    def __init__(  # noqa: PLR0913
         self,
         *,
         clickable: bool = False,
         clicked: Callable[[bool], Any] | None = None,
+        initial: bool = False,
         on_color: Color = "green",
         off_color: Color = "grey",
         parent: QtWidgets.QWidget | None = None,
@@ -89,6 +90,7 @@ class LED(QtWidgets.QWidget):
             clicked: A callable function to use as a [Slot][msl.qt.binding.Slot] for the
                 [clicked][..clicked] [Signal][msl.qt.binding.Signal]. The function receives
                 the *on*/*off* state (as a [bool][]) from the [Signal][msl.qt.binding.Signal].
+            initial: Whether the LED is initially in the *on* (`True`) or *off* (`False`) state.
             on_color: The color of the LED when it is *on*.
                 The value is passed to [to_qcolor][msl.qt.utils.to_qcolor].
             off_color: The color of the LED when it is *off*.
@@ -101,7 +103,7 @@ class LED(QtWidgets.QWidget):
             tooltip: The tooltip to use for the LED.
         """
         super().__init__(parent=parent)
-        self._is_on: bool = False
+        self._is_on: bool = bool(initial)
         self._renderer: QtSvg.QSvgRenderer = QtSvg.QSvgRenderer()
 
         self._height_hint: int = screen_geometry(self).height() // 38
