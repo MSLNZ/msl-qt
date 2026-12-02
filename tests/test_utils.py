@@ -14,8 +14,10 @@ from msl.qt import (
     QtCore,
     QtGui,
     QtWidgets,
+    application,
     binding,
     drag_drop_paths,
+    excepthook,
     icon_to_base64,
     number_to_si,
     rescale_icon,
@@ -27,6 +29,7 @@ from msl.qt import (
     to_qicon,
     write_base64,
 )
+from msl.qt.utils import _ErrorDialog  # pyright: ignore[reportPrivateUsage]
 
 
 def test_screen_geometry() -> None:
@@ -225,6 +228,10 @@ def test_rescale_icon() -> None:
     assert new_size.width() == int((150.0 / float(size.height())) * size.width())
     assert new_size.height() == 150
 
+    new_size = rescale_icon(icon, QtCore.QSize(150, 150)).size()
+    assert new_size.width() == int((150.0 / float(size.height())) * size.width())
+    assert new_size.height() == 150
+
     new_size = rescale_icon(icon, 300, aspect_mode=Qt.AspectRatioMode.KeepAspectRatioByExpanding).size()
     assert new_size.width() == 300
     assert new_size.height() == int((300.0 / float(size.width())) * size.height())
@@ -255,8 +262,10 @@ def test_rescale_icon() -> None:
             _ = rescale_icon(icon, item)  # type: ignore[arg-type]  # pyright: ignore[reportArgumentType]
 
 
-def test_to_qfont() -> None:
+def test_to_qfont() -> None:  # noqa: PLR0915
     font = QtGui.QFont()
+    assert isinstance(to_qfont(None), QtGui.QFont)
+    assert to_qfont(None) is not font
     assert to_qfont(font) is not font
     assert to_qfont(font).isCopyOf(font)
     assert to_qfont(100).pointSize() == 100
@@ -315,6 +324,12 @@ def test_to_qfont() -> None:
     assert f.pointSizeF() == 36.6
     assert f.weight() == QtGui.QFont.Weight.Normal
     assert not f.italic()
+
+    f = to_qfont(("Ariel", 36, 0x64, True))
+    assert f.family() == "Ariel"
+    assert f.pointSize() == 36
+    assert f.weight() == QtGui.QFont.Weight.Thin
+    assert f.italic()
 
 
 def test_to_qfont_families() -> None:
@@ -666,3 +681,41 @@ def test_write_base64() -> None:
 )
 """.splitlines()
         assert actual == expected
+
+
+def test_excepthook(monkeypatch: pytest.MonkeyPatch, caplog: pytest.LogCaptureFixture) -> None:
+    monkeypatch.setattr(_ErrorDialog, "execute", False)
+    caplog.set_level("ERROR")
+
+    try:
+        _ = 1 / 0
+    except ZeroDivisionError as e:
+        excepthook(ZeroDivisionError, e, e.__traceback__)
+
+    assert len(caplog.records) == 1
+
+    record = caplog.records[0]
+    assert record.name == "msl.qt"
+    assert record.levelname == "ERROR"
+    assert record.message.endswith("division by zero\n")
+
+
+def test_error_dialog() -> None:
+    value: ZeroDivisionError | None = None
+    try:
+        _ = 1 / 0
+    except ZeroDivisionError as e:
+        value = e
+
+    assert value is not None
+
+    app = application()
+    app.clipboard().clear()
+
+    ed = _ErrorDialog(app, value, "ZeroDivisionError: division by zero")
+
+    ed.show_hide_details()
+
+    assert app.clipboard().text() == ""
+    ed.copy_to_clipboard()
+    assert app.clipboard().text() == "ZeroDivisionError: division by zero"

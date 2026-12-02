@@ -81,7 +81,7 @@ def drag_drop_paths(event: QtGui.QDragEnterEvent | QtGui.QDropEvent, *, pattern:
     return []
 
 
-def excepthook(typ: type[BaseException], value: BaseException, tb: TracebackType | None) -> None:
+def excepthook(exc: type[BaseException], value: BaseException, tb: TracebackType | None) -> None:
     """Display unhandled exceptions in a [QMessageBox][QtWidgets.QMessageBox].
 
     Since Qt's C++ event loop traps unhandled Python exceptions occurring inside
@@ -101,92 +101,15 @@ def excepthook(typ: type[BaseException], value: BaseException, tb: TracebackType
 
     See [sys.excepthook][] for more details.
     """
-
-    class ErrorDialog(QtWidgets.QDialog):
-        def __init__(self) -> None:
-            super().__init__(None, QtCore.Qt.WindowType.WindowCloseButtonHint)
-
-            w = app.activeWindow()
-            prefix = "Qt" if (w is None or not w.windowTitle()) else w.windowTitle()
-            self.setWindowTitle(f"{prefix} || Unhandled Exception")
-
-            self.setSizeGripEnabled(True)
-
-            self.icon_label: QtWidgets.QLabel = QtWidgets.QLabel()
-            critical_icon = app.style().standardIcon(QtWidgets.QStyle.StandardPixmap.SP_MessageBoxCritical)
-            sizes = critical_icon.availableSizes()
-            size = sizes[1] if len(sizes) > 1 else sizes[0]  # second largest
-            self.icon_label.setPixmap(critical_icon.pixmap(size))
-
-            self.error_label: QtWidgets.QLabel = QtWidgets.QLabel(f"{value.__class__.__name__}:\n\n{value}")
-            self.error_label.setWordWrap(True)
-
-            self.ok_button: QtWidgets.QPushButton = QtWidgets.QPushButton("Close")
-            _ = self.ok_button.clicked.connect(self.close)
-            self.ok_button.setToolTip("Close")
-
-            self.screenshot_button: QtWidgets.QPushButton = QtWidgets.QPushButton("Screenshot")
-            _ = self.screenshot_button.clicked.connect(self.save_screenshot)
-            self.screenshot_button.setToolTip("Save a screenshot of this window")
-
-            self.copy_button: QtWidgets.QPushButton = QtWidgets.QPushButton("Copy")
-            _ = self.copy_button.clicked.connect(self.copy_to_clipboard)
-            self.copy_button.setToolTip("Copy the error message to the system clipboard")
-
-            self.show_details_button: QtWidgets.QPushButton = QtWidgets.QPushButton("Hide details...")
-            _ = self.show_details_button.clicked.connect(self.show_hide_details)
-            self.show_details_button.setToolTip("Show less information")
-
-            self.detailed_text_edit: QtWidgets.QTextEdit = QtWidgets.QTextEdit()
-            self.detailed_text_edit.setText(details)
-            self.detailed_text_edit.setReadOnly(True)
-
-            expanding = QtWidgets.QSizePolicy.Policy.Expanding
-
-            label_layout = QtWidgets.QHBoxLayout()
-            label_layout.addWidget(self.icon_label)
-            label_layout.addWidget(self.error_label, alignment=QtCore.Qt.AlignmentFlag.AlignLeft)
-            label_layout.addSpacerItem(QtWidgets.QSpacerItem(1, 1, expanding, expanding))
-
-            button_layout = QtWidgets.QHBoxLayout()
-            button_layout.addWidget(self.ok_button)
-            button_layout.addWidget(self.screenshot_button)
-            button_layout.addWidget(self.copy_button)
-            button_layout.addWidget(self.show_details_button)
-            button_layout.addSpacerItem(QtWidgets.QSpacerItem(1, 1, expanding, expanding))
-
-            layout = QtWidgets.QVBoxLayout()
-            layout.addLayout(label_layout)
-            layout.addLayout(button_layout)
-            layout.addWidget(self.detailed_text_edit, stretch=1)
-            self.setLayout(layout)
-
-        def save_screenshot(self) -> None:
-            path, _ = QtWidgets.QFileDialog.getSaveFileName(self, "Save image", "", "Images (*.png *.jpg *.jpeg *.bmp)")
-            if path:
-                _ = screenshot(self, path)
-
-        def show_hide_details(self) -> None:
-            if self.detailed_text_edit.isVisible():
-                self.detailed_text_edit.hide()
-                self.show_details_button.setText("Show details...")
-                self.show_details_button.setToolTip("Show more information")
-                self.adjustSize()
-            else:
-                self.detailed_text_edit.show()
-                self.show_details_button.setText("Hide details...")
-                self.show_details_button.setToolTip("Show less information")
-
-        def copy_to_clipboard(self) -> None:
-            app.clipboard().setText(self.detailed_text_edit.toPlainText())
-
-    details = "".join(traceback.format_exception(typ, value, tb))
+    details = "".join(traceback.format_exception(exc, value, tb))
     logger.error(details)
 
     app = application()
-    dialog = ErrorDialog()
+    dialog = _ErrorDialog(app, value, details)
     dialog.raise_()
-    _ = dialog.exec()
+    dialog.activateWindow()
+    if _ErrorDialog.execute:  #  False when running tests, True otherwise
+        _ = dialog.exec()
 
 
 def icon_to_base64(icon: object, *, fmt: ImageFormat = "png", dpm: int = 3780) -> QtCore.QByteArray:  # noqa: C901, PLR0912, PLR0915
@@ -680,3 +603,85 @@ def write_base64(
     for line in lines:
         print(f'    b"{line}"', file=file)
     print(")", file=file)
+
+
+class _ErrorDialog(QtWidgets.QDialog):
+    execute: bool = True
+    """Set to False when running the tests to not execute the event loop of the QDialog."""
+
+    def __init__(self, app: QtWidgets.QApplication, value: BaseException, details: str) -> None:
+        super().__init__(None, QtCore.Qt.WindowType.WindowCloseButtonHint)
+
+        w = app.activeWindow()
+        prefix = "Qt" if (w is None or not w.windowTitle()) else w.windowTitle()
+        self.setWindowTitle(f"{prefix} || Unhandled Exception")
+
+        self.setSizeGripEnabled(True)
+
+        self.icon_label: QtWidgets.QLabel = QtWidgets.QLabel()
+        critical_icon = app.style().standardIcon(QtWidgets.QStyle.StandardPixmap.SP_MessageBoxCritical)
+        sizes = critical_icon.availableSizes()
+        size = sizes[1] if len(sizes) > 1 else sizes[0]  # second largest
+        self.icon_label.setPixmap(critical_icon.pixmap(size))
+
+        self.error_label: QtWidgets.QLabel = QtWidgets.QLabel(f"{value.__class__.__name__}:\n\n{value}")
+        self.error_label.setWordWrap(True)
+
+        self.ok_button: QtWidgets.QPushButton = QtWidgets.QPushButton("Close")
+        _ = self.ok_button.clicked.connect(self.close)
+        self.ok_button.setToolTip("Close")
+
+        self.screenshot_button: QtWidgets.QPushButton = QtWidgets.QPushButton("Screenshot")
+        _ = self.screenshot_button.clicked.connect(self.save_screenshot)
+        self.screenshot_button.setToolTip("Save a screenshot of this window")
+
+        self.copy_button: QtWidgets.QPushButton = QtWidgets.QPushButton("Copy")
+        _ = self.copy_button.clicked.connect(self.copy_to_clipboard)
+        self.copy_button.setToolTip("Copy the error message to the system clipboard")
+
+        self.show_details_button: QtWidgets.QPushButton = QtWidgets.QPushButton("Hide details...")
+        _ = self.show_details_button.clicked.connect(self.show_hide_details)
+        self.show_details_button.setToolTip("Show less information")
+
+        self.detailed_text_edit: QtWidgets.QTextEdit = QtWidgets.QTextEdit()
+        self.detailed_text_edit.setText(details)
+        self.detailed_text_edit.setReadOnly(True)
+
+        expanding = QtWidgets.QSizePolicy.Policy.Expanding
+
+        label_layout = QtWidgets.QHBoxLayout()
+        label_layout.addWidget(self.icon_label)
+        label_layout.addWidget(self.error_label, alignment=QtCore.Qt.AlignmentFlag.AlignLeft)
+        label_layout.addSpacerItem(QtWidgets.QSpacerItem(1, 1, expanding, expanding))
+
+        button_layout = QtWidgets.QHBoxLayout()
+        button_layout.addWidget(self.ok_button)
+        button_layout.addWidget(self.screenshot_button)
+        button_layout.addWidget(self.copy_button)
+        button_layout.addWidget(self.show_details_button)
+        button_layout.addSpacerItem(QtWidgets.QSpacerItem(1, 1, expanding, expanding))
+
+        layout = QtWidgets.QVBoxLayout()
+        layout.addLayout(label_layout)
+        layout.addLayout(button_layout)
+        layout.addWidget(self.detailed_text_edit, stretch=1)
+        self.setLayout(layout)
+
+    def save_screenshot(self) -> None:
+        path, _ = QtWidgets.QFileDialog.getSaveFileName(self, "Save image", "", "Images (*.png *.jpg *.jpeg *.bmp)")
+        if path:
+            _ = screenshot(self, path)
+
+    def show_hide_details(self) -> None:
+        if self.detailed_text_edit.isVisible():
+            self.detailed_text_edit.hide()
+            self.show_details_button.setText("Show details...")
+            self.show_details_button.setToolTip("Show more information")
+        else:
+            self.detailed_text_edit.show()
+            self.show_details_button.setText("Hide details...")
+            self.show_details_button.setToolTip("Show less information")
+        self.adjustSize()
+
+    def copy_to_clipboard(self) -> None:
+        application().clipboard().setText(self.detailed_text_edit.toPlainText())
