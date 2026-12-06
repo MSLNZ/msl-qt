@@ -86,7 +86,7 @@ def number(
     *,
     title: str | None = None,
     font: Font | None = None,
-    value: float = 0,
+    initial: float = 0,
     minimum: float | None = None,
     maximum: float | None = None,
     step: float = 1,
@@ -110,7 +110,7 @@ def number(
         title: The text to display in the title bar of the dialog window.
             If `None`, the text in the title bar of the active window is used.
         font: The font to use.
-        value: The initial value.
+        initial: The initial value.
         minimum: The minimum value that the user can enter. The default value is -[sys.float_info.max][].
         maximum: The maximum value that the user can enter. The default value is [sys.float_info.max][].
         step: The step size by which the value can be increased and decreased,
@@ -128,7 +128,7 @@ def number(
     dialog.setDoubleRange(mn, mx)
     dialog.setDoubleStep(step)
     dialog.setDoubleDecimals(decimals)
-    dialog.setDoubleValue(value)
+    dialog.setDoubleValue(initial)
     ok = _Private.exec(dialog)
     return dialog.doubleValue() if ok else None
 
@@ -255,7 +255,7 @@ def integer(
     *,
     title: str | None = None,
     font: Font | None = None,
-    value: int = 0,
+    initial: int = 0,
     minimum: int | None = None,
     maximum: int | None = None,
     step: int = 1,
@@ -271,7 +271,7 @@ def integer(
         title: The text to display in the title bar of the dialog window.
             If `None`, the text in the title bar of the active window is used.
         font: The font to use.
-        value: The initial value.
+        initial: The initial value.
         minimum: The minimum value that the user can enter. The default value is `-(2**31)`.
         maximum: The maximum value that the user can enter. The default value is `(2**31)-1`.
         step: The step size by which the value can be increased and decreased,
@@ -286,7 +286,7 @@ def integer(
     dialog.setInputMode(QtWidgets.QInputDialog.InputMode.IntInput)
     dialog.setIntRange(mn, mx)
     dialog.setIntStep(step)
-    dialog.setIntValue(value)
+    dialog.setIntValue(initial)
     ok = _Private.exec(dialog)
     return dialog.intValue() if ok else None
 
@@ -297,7 +297,7 @@ def item(
     *,
     title: str | None = None,
     font: Font | None = None,
-    index: int = 0,
+    initial: int = 0,
 ) -> Any:  # noqa: ANN401
     """Prompt for an item from a sequence of items.
 
@@ -310,12 +310,12 @@ def item(
         title: The text to display in the title bar of the dialog window.
             If `None`, the text in the title bar of the active window is used.
         font: The font to use.
-        index: The index of the initial item that is selected.
+        initial: The index of the initial item that is selected.
 
     Returns:
         The selected item or `None` if the user cancelled the request.
             The data type of the selected item is preserved. For example, if
-            `#!py items=[True, 1, 2.2, "hello"]` and the user selects `#!py 2.2`,
+            `#!py items=[True, 1, 2.2, "hello"]` and the user selects `#!py "2.2"`,
             then `#!py 2.2` as a [float][] data type is returned.
     """
     if not items:
@@ -325,7 +325,7 @@ def item(
     strings = [str(i) for i in items]
     _, dialog = _Private.input_dialog(title=title, message=message, font=font)
     dialog.setComboBoxItems(strings)
-    dialog.setTextValue(strings[index])
+    dialog.setTextValue(strings[initial])
     dialog.setComboBoxEditable(False)
     dialog.setInputMethodHints(Qt.InputMethodHint.ImhNone)
     ok = _Private.exec(dialog)
@@ -416,7 +416,7 @@ def text(
     *,
     title: str | None = None,
     font: Font | None = None,
-    value: str | None = None,
+    initial: str | None = None,
     multi_line: bool = False,
     echo: QtWidgets.QLineEdit.EchoMode = QtWidgets.QLineEdit.EchoMode.Normal,
 ) -> str:
@@ -431,7 +431,7 @@ def text(
         title: The text to display in the title bar of the dialog window.
             If `None`, the text in the title bar of the active window is used.
         font: The font to use.
-        value: The initial value.
+        initial: The initial value.
         multi_line: Whether the entered text can span multiple lines.
         echo: How the entered content should be displayed.
 
@@ -439,7 +439,7 @@ def text(
         The text that was entered.
     """
     _, dialog = _Private.input_dialog(title=title, message=message, font=font)
-    dialog.setTextValue(value or "")
+    dialog.setTextValue(initial or "")
     dialog.setInputMethodHints(Qt.InputMethodHint.ImhNone)
     dialog.setTextEchoMode(echo)
     if multi_line:
@@ -493,7 +493,7 @@ def warning(message: str | Exception, *, title: str | None = None, font: Font | 
     _ = _Private.exec(mb)
 
 
-def ok_cancel(message: str, *, title: str | None = None, font: Font | None = None, default: bool = True) -> bool:
+def ok_cancel(message: str, *, title: str | None = None, font: Font | None = None, initial: bool = True) -> bool:
     """Prompt for a response to a message where the logical options are _Ok_ or _Cancel_.
 
     !!! note "See also"
@@ -505,7 +505,7 @@ def ok_cancel(message: str, *, title: str | None = None, font: Font | None = Non
         title: The text to display in the title bar of the dialog window.
             If `None`, the text in the title bar of the active window is used.
         font: The font to use.
-        default: The button to initially select. If `True` then _Ok_ is selected,
+        initial: The button to initially select. If `True` then _Ok_ is selected,
             otherwise _Cancel_ is selected.
 
     Returns:
@@ -516,11 +516,11 @@ def ok_cancel(message: str, *, title: str | None = None, font: Font | None = Non
     _, mb = _Private.message_box(title=title, message=message, font=font)
     mb.setIcon(QtWidgets.QMessageBox.Icon.Question)
     mb.setStandardButtons(ok | cancel)
-    mb.setDefaultButton(ok if default else cancel)
+    mb.setDefaultButton(ok if initial else cancel)
     return _Private.exec(mb) == ok
 
 
-def yes_no(message: str, *, title: str | None = None, font: Font | None = None, default: bool = True) -> bool:
+def yes_no(message: str, *, title: str | None = None, font: Font | None = None, initial: bool = True) -> bool:
     """Prompt for a response to a message where the logical options are _Yes_ or _No_.
 
     !!! note "See also"
@@ -532,7 +532,7 @@ def yes_no(message: str, *, title: str | None = None, font: Font | None = None, 
         title: The text to display in the title bar of the dialog window.
             If `None`, the text in the title bar of the active window is used.
         font: The font to use.
-        default: The button to initially select. If `True` then _Yes_ is selected,
+        initial: The button to initially select. If `True` then _Yes_ is selected,
             otherwise _No_ is selected.
 
     Returns:
@@ -543,12 +543,12 @@ def yes_no(message: str, *, title: str | None = None, font: Font | None = None, 
     _, mb = _Private.message_box(title=title, message=message, font=font)
     mb.setIcon(QtWidgets.QMessageBox.Icon.Question)
     mb.setStandardButtons(yes | no)
-    mb.setDefaultButton(yes if default else no)
+    mb.setDefaultButton(yes if initial else no)
     return _Private.exec(mb) == yes
 
 
 def yes_no_cancel(
-    message: str, *, title: str | None = None, font: Font | None = None, default: bool | None = True
+    message: str, *, title: str | None = None, font: Font | None = None, initial: bool | None = True
 ) -> bool | None:
     """Prompt for a response to a message where the logical options are _Yes_, _No_ or _Cancel_.
 
@@ -561,7 +561,7 @@ def yes_no_cancel(
         title: The text to display in the title bar of the dialog window.
             If `None`, the text in the title bar of the active window is used.
         font: The font to use.
-        default: The button to initially select. If `True` then _Yes_ is selected,
+        initial: The button to initially select. If `True` then _Yes_ is selected,
             if `False` then _No_ is selected, if `None` then _Cancel_ is selected.
 
     Returns:
@@ -573,9 +573,9 @@ def yes_no_cancel(
     _, mb = _Private.message_box(title=title, message=message, font=font)
     mb.setIcon(QtWidgets.QMessageBox.Icon.Question)
     mb.setStandardButtons(yes | no | cancel)
-    if default is None:
+    if initial is None:
         mb.setDefaultButton(cancel)
-    elif default:
+    elif initial:
         mb.setDefaultButton(yes)
     else:
         mb.setDefaultButton(no)
@@ -850,7 +850,7 @@ class _Comment(QtWidgets.QDialog):
         selected = sorted([s.row() for s in model.selectedRows()], reverse=True)
 
         msg = "this comment" if len(selected) == 1 else f"these {len(selected)} comments"
-        if not yes_no(f"Remove {msg} from the history?", default=False):
+        if not yes_no(f"Remove {msg} from the history?", initial=False):
             return
 
         for index in selected:

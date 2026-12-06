@@ -93,7 +93,7 @@ def test_number_ok(monkeypatch: pytest.MonkeyPatch) -> None:
 
     assert prompt.number("message") == 0
 
-    result = prompt.number("message", title="title", font=12, value=-10, minimum=-20, maximum=0, step=2, decimals=1)
+    result = prompt.number("message", title="title", font=12, initial=-10, minimum=-20, maximum=0, step=2, decimals=1)
     assert isinstance(result, float)
     assert result == -10.0
 
@@ -108,7 +108,7 @@ def test_integer_ok(monkeypatch: pytest.MonkeyPatch) -> None:
 
     assert prompt.integer("message") == 0
 
-    result = prompt.integer("message", title="title", font=12, value=-10, minimum=-20, maximum=0, step=5)
+    result = prompt.integer("message", title="title", font=12, initial=-10, minimum=-20, maximum=0, step=5)
     assert isinstance(result, int)
     assert result == -10
 
@@ -124,19 +124,19 @@ def test_item_ok(monkeypatch: pytest.MonkeyPatch) -> None:
     items = ["a", True, 100, 4.3]
     assert prompt.item("message", items) == "a"  # index 0 by default
 
-    result = prompt.item("message", items, title="title", font=12, index=0)
+    result = prompt.item("message", items, title="title", font=12, initial=0)
     assert isinstance(result, str)
     assert result == "a"
 
-    result = prompt.item("message", items, index=1)
+    result = prompt.item("message", items, initial=1)
     assert isinstance(result, bool)
     assert result is True
 
-    result = prompt.item("message", items, index=2)
+    result = prompt.item("message", items, initial=2)
     assert isinstance(result, int)
     assert result == 100
 
-    result = prompt.item("message", items, index=3)
+    result = prompt.item("message", items, initial=3)
     assert isinstance(result, float)
     assert result == 4.3
 
@@ -186,7 +186,7 @@ def test_text(monkeypatch: pytest.MonkeyPatch) -> None:
     assert prompt.text("message") == ""
 
     echo = QtWidgets.QLineEdit.EchoMode.NoEcho
-    t = prompt.text("message", title="title", font=11, value="hi", multi_line=True, echo=echo)
+    t = prompt.text("message", title="title", font=11, initial="hi", multi_line=True, echo=echo)
     assert t == "hi"
 
 
@@ -203,7 +203,7 @@ def test_ok_cancel_1(monkeypatch: pytest.MonkeyPatch) -> None:
     assert prompt.ok_cancel("message") is True
 
     # Default button is Cancel, but monkeypatch forces Ok to be returned
-    assert prompt.ok_cancel("message", title="title", font=16, default=False) is True
+    assert prompt.ok_cancel("message", title="title", font=16, initial=False) is True
 
 
 def test_ok_cancel_2(monkeypatch: pytest.MonkeyPatch) -> None:
@@ -212,7 +212,7 @@ def test_ok_cancel_2(monkeypatch: pytest.MonkeyPatch) -> None:
     # Default button is Ok, but monkeypatch forces Cancel to be returned
     assert prompt.ok_cancel("message") is False
 
-    assert prompt.ok_cancel("message", title="title", font=16, default=False) is False
+    assert prompt.ok_cancel("message", title="title", font=16, initial=False) is False
 
 
 def test_yes_no_1(monkeypatch: pytest.MonkeyPatch) -> None:
@@ -221,7 +221,7 @@ def test_yes_no_1(monkeypatch: pytest.MonkeyPatch) -> None:
     assert prompt.yes_no("message") is True
 
     # Default button is No, but monkeypatch forces Yes to be returned
-    assert prompt.yes_no("message", title="title", font=16, default=False) is True
+    assert prompt.yes_no("message", title="title", font=16, initial=False) is True
 
 
 def test_yes_no_2(monkeypatch: pytest.MonkeyPatch) -> None:
@@ -230,7 +230,7 @@ def test_yes_no_2(monkeypatch: pytest.MonkeyPatch) -> None:
     # Default button is Yes, but monkeypatch forces No to be returned
     assert prompt.yes_no("message") is False
 
-    assert prompt.yes_no("message", title="title", font=16, default=False) is False
+    assert prompt.yes_no("message", title="title", font=16, initial=False) is False
 
 
 def test_yes_no_cancel_1(monkeypatch: pytest.MonkeyPatch) -> None:
@@ -239,10 +239,10 @@ def test_yes_no_cancel_1(monkeypatch: pytest.MonkeyPatch) -> None:
     assert prompt.yes_no_cancel("message") is True
 
     # Default button is No, but monkeypatch forces Yes to be returned
-    assert prompt.yes_no_cancel("message", title="title", font=16, default=False) is True
+    assert prompt.yes_no_cancel("message", title="title", font=16, initial=False) is True
 
     # Default button is Cancel, but monkeypatch forces Yes to be returned
-    assert prompt.yes_no_cancel("message", title="title", font=16, default=None) is True
+    assert prompt.yes_no_cancel("message", title="title", font=16, initial=None) is True
 
 
 def test_yes_no_cancel_2(monkeypatch: pytest.MonkeyPatch) -> None:
@@ -251,10 +251,10 @@ def test_yes_no_cancel_2(monkeypatch: pytest.MonkeyPatch) -> None:
     # Default button is Yes, but monkeypatch forces No to be returned
     assert prompt.yes_no_cancel("message") is False
 
-    assert prompt.yes_no_cancel("message", title="title", font=16, default=False) is False
+    assert prompt.yes_no_cancel("message", title="title", font=16, initial=False) is False
 
     # Default button is Cancel, but monkeypatch forces No to be returned
-    assert prompt.yes_no_cancel("message", title="title", font=16, default=None) is False
+    assert prompt.yes_no_cancel("message", title="title", font=16, initial=None) is False
 
 
 def test_yes_no_cancel_3(monkeypatch: pytest.MonkeyPatch) -> None:
@@ -264,9 +264,9 @@ def test_yes_no_cancel_3(monkeypatch: pytest.MonkeyPatch) -> None:
     assert prompt.yes_no_cancel("message") is None
 
     # Default button is No, but monkeypatch forces Cancel to be returned
-    assert prompt.yes_no_cancel("message", title="title", font=16, default=False) is None
+    assert prompt.yes_no_cancel("message", title="title", font=16, initial=False) is None
 
-    assert prompt.yes_no_cancel("message", title="title", font=16, default=None) is None
+    assert prompt.yes_no_cancel("message", title="title", font=16, initial=None) is None
 
 
 def test_comment_class_filter_delete(monkeypatch: pytest.MonkeyPatch, tmp_path: Path) -> None:

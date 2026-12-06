@@ -101,7 +101,7 @@ def test_double_spinbox() -> None:  # noqa: PLR0915
     assert dsb.suffix() == Greek.beta.value
 
     dsb = DoubleSpinBox(
-        value=4.3, minimum=-632, maximum=1e5, step=0.02, decimals=4, use_si_prefix=False, suffix="C", tooltip="hi"
+        initial=4.3, minimum=-632, maximum=1e5, step=0.02, decimals=4, use_si_prefix=False, suffix="C", tooltip="hi"
     )
     assert dsb.value() == 4.3
     assert dsb.minimum() == -632.0
@@ -217,7 +217,7 @@ def test_spinbox_default_kwargs() -> None:
 
 
 def test_spinbox_tooltip_suffix_value_min_max_step() -> None:
-    sb = SpinBox(suffix=Greek.Alpha, tooltip="foo", value=-10, minimum=-20, maximum=0, step=4)
+    sb = SpinBox(suffix=Greek.Alpha, tooltip="foo", initial=-10, minimum=-20, maximum=0, step=4)
     assert sb.suffix() == Greek.Alpha.value
     assert sb.toolTip() == "foo"
     assert sb.value() == -10

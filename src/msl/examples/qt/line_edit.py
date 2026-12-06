@@ -14,8 +14,8 @@ class Window(QtWidgets.QWidget):
         """Main window to contain the `LineEdit`."""
         super().__init__()
 
-        self.e1: LineEdit = LineEdit(text="fixed", read_only=True)
-        self.e2: LineEdit = LineEdit(text="resize window", rescale=True, text_changed=self.on_text_changed)
+        self.e1: LineEdit = LineEdit(initial="fixed", read_only=True)
+        self.e2: LineEdit = LineEdit(initial="resize window", rescale=True, text_changed=self.on_text_changed)
         self.e3: LineEdit = LineEdit(rescale=True, tooltip="Connected to QTimer")
 
         layout = QtWidgets.QVBoxLayout()

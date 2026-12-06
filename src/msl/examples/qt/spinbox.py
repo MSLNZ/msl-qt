@@ -15,7 +15,7 @@ class Window(QtWidgets.QWidget):
         super().__init__()
 
         self.angle: SpinBox = SpinBox(
-            value=100,
+            initial=100,
             suffix=DEGREE,
             minimum=0,
             maximum=360,
@@ -25,7 +25,7 @@ class Window(QtWidgets.QWidget):
         )
 
         self.voltage: DoubleSpinBox = DoubleSpinBox(
-            value=3.1e-6,
+            initial=3.1e-6,
             suffix="V",
             minimum=1e-9,
             maximum=1,

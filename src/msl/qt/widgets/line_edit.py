@@ -33,7 +33,7 @@ class LineEdit(QtWidgets.QLineEdit):
         parent: QtWidgets.QWidget | None = None,
         read_only: bool = False,
         rescale: bool = False,
-        text: str | None = None,
+        initial: str | None = None,
         text_changed: Callable[[str], Any] | None = None,
         tooltip: str | None = None,
     ) -> None:
@@ -44,7 +44,7 @@ class LineEdit(QtWidgets.QLineEdit):
             parent: The parent widget.
             read_only: Whether the displayed text is read only.
             rescale: Whether the displayed text rescales its font size when the widget is resized.
-            text: The initial text to display.
+            initial: The initial text to display.
             text_changed: A callable function to use as a [Slot][msl.qt.binding.Slot] for the
                 [textChanged][QtWidgets.QLineEdit.textChanged] [Signal][msl.qt.binding.Signal].
                 The function receives the text (as a [str][]) from the [Signal][msl.qt.binding.Signal].
@@ -58,8 +58,8 @@ class LineEdit(QtWidgets.QLineEdit):
         self._rescalable: bool = rescale
         self.rescale = rescale
 
-        if text:
-            self.setText(text)
+        if initial:
+            self.setText(initial)
 
         if text_changed:
             _ = self.textChanged.connect(text_changed)

@@ -14,7 +14,7 @@ def test_default_kwargs() -> None:
 
 
 def test_text_tooltip_align_read_only() -> None:
-    le = LineEdit(text="foo", tooltip="bar", read_only=True, align=Qt.AlignmentFlag.AlignCenter)
+    le = LineEdit(initial="foo", tooltip="bar", read_only=True, align=Qt.AlignmentFlag.AlignCenter)
     assert le.text() == "foo"
     assert le.toolTip() == "bar"
     assert le.alignment() == Qt.AlignmentFlag.AlignCenter
@@ -34,7 +34,7 @@ def test_text_changed() -> None:
 
 
 def test_rescale() -> None:
-    le = LineEdit(text="foo", rescale=True)
+    le = LineEdit(initial="foo", rescale=True)
     assert le.rescale
     assert le.text() == "foo"
 

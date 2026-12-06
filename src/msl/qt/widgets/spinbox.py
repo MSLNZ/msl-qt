@@ -18,7 +18,7 @@ class SpinBox(QtWidgets.QSpinBox):
     def __init__(  # noqa: PLR0913
         self,
         *,
-        value: int = 0,
+        initial: int = 0,
         minimum: int = 0,
         maximum: int = 100,
         parent: QtWidgets.QWidget | None = None,
@@ -35,7 +35,7 @@ class SpinBox(QtWidgets.QSpinBox):
         after a [stepBy][QtWidgets.QAbstractSpinBox.stepBy] event.
 
         Args:
-            value: The initial value.
+            initial: The initial value.
             minimum: The minimum value that can be entered.
             maximum: The maximum value that can be entered.
             parent: The parent widget.
@@ -51,7 +51,7 @@ class SpinBox(QtWidgets.QSpinBox):
         """
         super().__init__(parent=parent)
         self.setRange(minimum, maximum)
-        self.setValue(value)
+        self.setValue(initial)
         self.setSingleStep(step)
         if tooltip:
             self.setToolTip(tooltip)
@@ -79,7 +79,7 @@ class DoubleSpinBox(QtWidgets.QDoubleSpinBox):
     def __init__(  # noqa: PLR0913
         self,
         *,
-        value: float = 0,
+        initial: float = 0,
         minimum: float = 0,
         maximum: float = 100,
         step: float = 1,
@@ -98,7 +98,7 @@ class DoubleSpinBox(QtWidgets.QDoubleSpinBox):
         [stepBy][QtWidgets.QAbstractSpinBox.stepBy] event.
 
         Args:
-            value: The initial value.
+            initial: The initial value.
             minimum: The minimum value that can be entered.
             maximum: The maximum value that can be entered.
             step: The step-by size.
@@ -126,7 +126,7 @@ class DoubleSpinBox(QtWidgets.QDoubleSpinBox):
         self.setDecimals(decimals)  # must come before setValue
         self.setSingleStep(step)
         self.setRange(minimum, maximum)
-        self.setValue(value)
+        self.setValue(initial)
         if tooltip:
             self.setToolTip(tooltip)
         if suffix:
