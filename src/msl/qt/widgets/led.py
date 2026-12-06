@@ -44,16 +44,16 @@ class Shape(Enum):
 class LED(QtWidgets.QWidget):
     """An LED (i.e., light-emitting diode) to signify two states &mdash; *on* and *off*."""
 
-    Circle: Shape = Shape.Circle
+    Circle: ClassVar[Shape] = Shape.Circle
     """Draw the LED as a circle."""
 
-    Rounded: Shape = Shape.Rounded
+    Rounded: ClassVar[Shape] = Shape.Rounded
     """Draw the LED as a rounded rectangle."""
 
-    Square: Shape = Shape.Square
+    Square: ClassVar[Shape] = Shape.Square
     """Draw the LED as a square."""
 
-    Triangle: Shape = Shape.Triangle
+    Triangle: ClassVar[Shape] = Shape.Triangle
     """Draw the LED as a triangle."""
 
     clicked: ClassVar[Signal] = Signal(bool)
