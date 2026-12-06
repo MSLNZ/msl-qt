@@ -136,8 +136,9 @@ def number(
 def file(
     *,
     title: str | None = "Select File",
-    directory: str | Path | None = None,
+    initial: str | Path | None = None,
     filters: Filters | None = None,
+    options: QtWidgets.QFileDialog.Option | None = None,
 ) -> str:
     """Select a file.
 
@@ -147,24 +148,30 @@ def file(
     Args:
         title: The text to display in the title bar of the dialog window.
             If `None`, the text in the title bar of the active window is used.
-        directory: The initial directory to start in.
+        initial: The initial directory to start in. If the value also includes
+            a file name, the file is selected.
         filters: Only files that match the specified `filters` are shown.
+        options: Additional options on how to run the dialog.
 
     Returns:
         The path of the file that was selected. Returns an empty string if the dialog was cancelled.
     """
-    d = "" if directory is None else str(directory)
+    d = "" if initial is None else str(initial)
     app, title = _Private.get_app_and_title(title)
     filters = _Private.get_file_filters(filters)
-    name, _ = QtWidgets.QFileDialog.getOpenFileName(app.activeWindow(), title, d, filters)
+    if options is None:
+        name, _ = QtWidgets.QFileDialog.getOpenFileName(app.activeWindow(), title, d, filters)
+    else:
+        name, _ = QtWidgets.QFileDialog.getOpenFileName(app.activeWindow(), title, d, filters, options=options)
     return name
 
 
 def files(
     *,
     title: str | None = "Select Files",
-    directory: str | Path | None = None,
+    initial: str | Path | None = None,
     filters: Filters | None = None,
+    options: QtWidgets.QFileDialog.Option | None = None,
 ) -> list[str]:
     """Select multiple files.
 
@@ -174,20 +181,30 @@ def files(
     Args:
         title: The text to display in the title bar of the dialog window.
             If `None`, the text in the title bar of the active window is used.
-        directory: The initial directory to start in.
+        initial: The initial directory to start in. If the value also includes
+            a file name, the file is selected.
         filters: Only files that match the specified `filters` are shown.
+        options: Additional options on how to run the dialog.
 
     Returns:
         The paths of the files that were selected. Returns an empty list if the dialog was cancelled.
     """
-    d = "" if directory is None else str(directory)
+    d = "" if initial is None else str(initial)
     app, title = _Private.get_app_and_title(title)
     filters = _Private.get_file_filters(filters)
-    names, _ = QtWidgets.QFileDialog.getOpenFileNames(app.activeWindow(), title, d, filters)
+    if options is None:
+        names, _ = QtWidgets.QFileDialog.getOpenFileNames(app.activeWindow(), title, d, filters)
+    else:
+        names, _ = QtWidgets.QFileDialog.getOpenFileNames(app.activeWindow(), title, d, filters, options=options)
     return names
 
 
-def folder(*, title: str | None = "Select Folder", directory: str | Path | None = None) -> str:
+def folder(
+    *,
+    title: str | None = "Select Folder",
+    initial: str | Path | None = None,
+    options: QtWidgets.QFileDialog.Option | None = None,
+) -> str:
     """Select a folder.
 
     !!! note "See also"
@@ -196,14 +213,17 @@ def folder(*, title: str | None = "Select Folder", directory: str | Path | None 
     Args:
         title: The text to display in the title bar of the dialog window.
             If `None`, the text in the title bar of the active window is used.
-        directory: The initial directory to start in.
+        initial: The initial directory to start in.
+        options: Additional options on how to run the dialog.
 
     Returns:
         The path of the selected folder. Returns an empty string if the dialog was cancelled.
     """
-    d = "" if directory is None else str(directory)
+    d = "" if initial is None else str(initial)
     app, title = _Private.get_app_and_title(title)
-    return QtWidgets.QFileDialog.getExistingDirectory(app.activeWindow(), title, d)
+    if options is None:
+        return QtWidgets.QFileDialog.getExistingDirectory(app.activeWindow(), title, d)
+    return QtWidgets.QFileDialog.getExistingDirectory(app.activeWindow(), title, d, options=options)
 
 
 def information(message: str | Exception, *, title: str | None = None, font: Font | None = None) -> None:
@@ -361,8 +381,8 @@ def comment(*, path: str | Path | None = None, title: str | None = None) -> str:
 
 def save(
     *,
-    title: str = "Save As",
-    directory: str | Path | None = None,
+    title: str = "Save File",
+    initial: str | Path | None = None,
     filters: Filters | None = None,
     options: QtWidgets.QFileDialog.Option | None = None,
 ) -> str:
@@ -373,14 +393,15 @@ def save(
 
     Args:
         title: The text to display in the title bar of the dialog window.
-        directory: The initial directory to start in.
+        initial: The initial directory to start in. If the value also includes
+            a file name, the file is selected.
         filters: Only files that match the specified `filters` are shown.
         options: Additional options on how to run the dialog.
 
     Returns:
         The file path. Returns an empty string if the dialog was cancelled.
     """
-    d = "" if directory is None else str(directory)
+    d = "" if initial is None else str(initial)
     app, title = _Private.get_app_and_title(title)
     filters = _Private.get_file_filters(filters)
     if options is None:

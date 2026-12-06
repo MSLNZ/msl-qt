@@ -2,16 +2,13 @@ from __future__ import annotations
 
 import json
 from datetime import datetime
-from typing import TYPE_CHECKING
+from pathlib import Path
 
 import pytest
 
 from msl.qt import Qt, QtCore, QtGui, QtWidgets, prompt
 from msl.qt.prompt import _Comment  # pyright: ignore[reportPrivateUsage]
 from msl.qt.prompt import _Private as P  # pyright: ignore[reportPrivateUsage]
-
-if TYPE_CHECKING:
-    from pathlib import Path
 
 
 def test_get_file_filters() -> None:
@@ -369,3 +366,134 @@ def test_comment_class_prepend_and_close(tmp_path: Path) -> None:
     c.prepend_and_close()
 
     assert path.read_text() == content
+
+
+def test_file(monkeypatch: pytest.MonkeyPatch) -> None:
+    def get(
+        window: QtWidgets.QWidget | None,
+        title: str,
+        initial: str,
+        filters: str,
+        options: QtWidgets.QFileDialog.Option | None = None,
+    ) -> tuple[str, str]:
+        assert window is None
+        data.append((title, initial, filters, options))
+        return "foo.bar", "ignored"
+
+    monkeypatch.setattr(QtWidgets.QFileDialog, "getOpenFileName", get)
+
+    data: list[tuple[str, str, str, QtWidgets.QFileDialog.Option | None]] = []
+    assert prompt.file() == "foo.bar"
+    assert (
+        prompt.file(
+            title="t",
+            initial="d",
+            filters="Python (*.py)",
+            options=QtWidgets.QFileDialog.Option.DontResolveSymlinks,
+        )
+        == "foo.bar"
+    )
+    assert prompt.file(initial=Path("folder")) == "foo.bar"
+
+    assert data == [
+        ("Select File", "", "All Files (*)", None),
+        ("t", "d", "Python (*.py)", QtWidgets.QFileDialog.Option.DontResolveSymlinks),
+        ("Select File", "folder", "All Files (*)", None),
+    ]
+
+
+def test_files(monkeypatch: pytest.MonkeyPatch) -> None:
+    def get(
+        window: QtWidgets.QWidget | None,
+        title: str,
+        initial: str,
+        filters: str,
+        options: QtWidgets.QFileDialog.Option | None = None,
+    ) -> tuple[list[str], str]:
+        assert window is None
+        data.append((title, initial, filters, options))
+        return ["foo", "bar"], "ignored"
+
+    monkeypatch.setattr(QtWidgets.QFileDialog, "getOpenFileNames", get)
+
+    data: list[tuple[str, str, str, QtWidgets.QFileDialog.Option | None]] = []
+    assert prompt.files() == ["foo", "bar"]
+    assert prompt.files(
+        title="t",
+        initial="d",
+        filters="Python (*.py)",
+        options=QtWidgets.QFileDialog.Option.ShowDirsOnly,
+    ) == ["foo", "bar"]
+    assert prompt.files(initial=Path("folder")) == ["foo", "bar"]
+
+    assert data == [
+        ("Select Files", "", "All Files (*)", None),
+        ("t", "d", "Python (*.py)", QtWidgets.QFileDialog.Option.ShowDirsOnly),
+        ("Select Files", "folder", "All Files (*)", None),
+    ]
+
+
+def test_folder(monkeypatch: pytest.MonkeyPatch) -> None:
+    def get(
+        window: QtWidgets.QWidget | None,
+        title: str,
+        initial: str,
+        options: QtWidgets.QFileDialog.Option | None = None,
+    ) -> str:
+        assert window is None
+        data.append((title, initial, options))
+        return "foo"
+
+    monkeypatch.setattr(QtWidgets.QFileDialog, "getExistingDirectory", get)
+
+    data: list[tuple[str, str, QtWidgets.QFileDialog.Option | None]] = []
+    assert prompt.folder() == "foo"
+    assert (
+        prompt.folder(
+            title="t",
+            initial="d",
+            options=QtWidgets.QFileDialog.Option.DontResolveSymlinks,
+        )
+        == "foo"
+    )
+    assert prompt.folder(initial=Path("folder")) == "foo"
+
+    assert data == [
+        ("Select Folder", "", None),
+        ("t", "d", QtWidgets.QFileDialog.Option.DontResolveSymlinks),
+        ("Select Folder", "folder", None),
+    ]
+
+
+def test_save(monkeypatch: pytest.MonkeyPatch) -> None:
+    def get(
+        window: QtWidgets.QWidget | None,
+        title: str,
+        initial: str,
+        filters: str,
+        options: QtWidgets.QFileDialog.Option | None = None,
+    ) -> tuple[str, str]:
+        assert window is None
+        data.append((title, initial, filters, options))
+        return "foo.bar", "ignored"
+
+    monkeypatch.setattr(QtWidgets.QFileDialog, "getSaveFileName", get)
+
+    data: list[tuple[str, str, str, QtWidgets.QFileDialog.Option | None]] = []
+    assert prompt.save() == "foo.bar"
+    assert (
+        prompt.save(
+            title="t",
+            initial="d",
+            filters="Python (*.py)",
+            options=QtWidgets.QFileDialog.Option.DontConfirmOverwrite,
+        )
+        == "foo.bar"
+    )
+    assert prompt.save(initial=Path("folder")) == "foo.bar"
+
+    assert data == [
+        ("Save File", "", "All Files (*)", None),
+        ("t", "d", "Python (*.py)", QtWidgets.QFileDialog.Option.DontConfirmOverwrite),
+        ("Save File", "folder", "All Files (*)", None),
+    ]
