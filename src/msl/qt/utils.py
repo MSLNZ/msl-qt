@@ -65,7 +65,7 @@ def drag_drop_paths(event: QtGui.QDragEnterEvent | QtGui.QDropEvent, *, pattern:
     Args:
         event: A drag-enter event or a drop event.
         pattern: Include only files that match the `pattern`.
-            For example, to only include JPEG or JPG image files use `"*.jp*g"`.
+            For example, to only include JPEG or JPG image files use `#!py "*.jp*g"`.
             See [fnmatch][fnmatch.fnmatch] for more details.
 
     Returns:
@@ -119,7 +119,7 @@ def icon_to_base64(icon: object, *, fmt: ImageFormat = "png", dpm: int = 3780) -
         icon: Any object that is supported by [to_qicon][..to_qicon].
         fmt: The image format to use when converting.
         dpm: The number of pixels that fit in a physical meter (dots-per-meter).
-            The default value of `3780` DPM corresponds to `96` DPI (dots-per-inch).
+            The default value of `#!py 3780` DPM corresponds to `#!py 96` DPI (dots-per-inch).
 
     Returns:
         The base64 representation of the icon.
@@ -568,7 +568,7 @@ def write_base64(
     Args:
         icon: Any object that is supported by [to_qicon][..to_qicon].
         dpm: The number of pixels that fit in a physical meter (dots-per-meter).
-            The default value of `3780` DPM corresponds to `96` DPI (dots-per-inch).
+            The default value of `#!py 3780` DPM corresponds to `#!py 96` DPI (dots-per-inch).
         file: Where to write the output. Default is [sys.stdout][].
         line_width: The maximum number of characters in a line.
         name: The variable name to assign to the icon.

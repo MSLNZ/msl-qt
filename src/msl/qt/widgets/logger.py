@@ -53,9 +53,9 @@ class Logger(QtWidgets.QWidget):
                     This `level` parameter is only for selecting which logging records are
                     initially displayed.
             fmt: The [attributes][logrecord-attributes] to use to display a [LogRecord][logging.LogRecord].
-                If `None`, the format `"%(asctime)s [%(levelname)s] %(message)s"` is used.
+                If `None`, the `#!py "%(asctime)s [%(levelname)s] %(message)s"` format is used.
             datefmt: The [strftime format][strftime-strptime-behavior] to use for the time stamp.
-                If `None`, the `YYYY-mm-dd HH:MM:SS.sss` format is used.
+                If `None`, the `#!py "YYYY-mm-dd HH:MM:SS.sss"` format is used.
             logger: The [Logger][logging.Logger] to handle logging records from.
                 If `None`, the root [Logger][logging.Logger] is used.
             parent: The parent widget.
@@ -185,9 +185,9 @@ class Logger(QtWidgets.QWidget):
 
         Args:
             level: The logging [level][levels] to change the color of.
-                Can be the name or value of a logging [level][levels], e.g., `"INFO"`, `20`
-                or [logging.INFO][]. If you want to set the color of a custom logging level,
-                you must specify the value as an [int][].
+                Can be the name or value of a logging [level][levels], e.g., `#!py "INFO"`,
+                `#!py 20` or [logging.INFO][]. If you want to set the color of a custom
+                logging level, you must specify the value as an [int][].
             color: The color to use. The value is passed to [to_qcolor][msl.qt.utils.to_qcolor].
         """
         if isinstance(level, str):
