@@ -2838,7 +2838,7 @@ If <code>None</code>, the text in the title bar of the active window is used.</p
   
       module-attribute
    (msl.qt.typing.Font)" href="../typing/#msl.qt.typing.Font">Font</a></span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
-    <span class="n">value</span><span class="p">:</span> <span class="n"><a class="autorefs autorefs-external" href="https://docs.python.org/3/builtins/functions.html#int">int</a></span> <span class="o">=</span> <span class="mi">0</span><span class="p">,</span>
+    <span class="n">initial</span><span class="p">:</span> <span class="n"><a class="autorefs autorefs-external" href="https://docs.python.org/3/builtins/functions.html#int">int</a></span> <span class="o">=</span> <span class="mi">0</span><span class="p">,</span>
     <span class="n">minimum</span><span class="p">:</span> <span class="n"><a class="autorefs autorefs-external" href="https://docs.python.org/3/builtins/functions.html#int">int</a></span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
     <span class="n">maximum</span><span class="p">:</span> <span class="n"><a class="autorefs autorefs-external" href="https://docs.python.org/3/builtins/functions.html#int">int</a></span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
     <span class="n">step</span><span class="p">:</span> <span class="n"><a class="autorefs autorefs-external" href="https://docs.python.org/3/builtins/functions.html#int">int</a></span> <span class="o">=</span> <span class="mi">1</span>
@@ -2922,7 +2922,7 @@ If <code>None</code>, the text in the title bar of the active window is used.</p
           </tr>
           <tr class="doc-section-item">
             <td>
-                <code>value</code>
+                <code>initial</code>
             </td>
             <td>
                   <code><a class="autorefs autorefs-external" href="https://docs.python.org/3/builtins/functions.html#int">int</a></code>
@@ -3057,7 +3057,7 @@ by pressing the arrow keys or clicking the arrow buttons.</p>
     <span class="o">*</span><span class="p">,</span>
     <span class="n">title</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
     <span class="n">font</span><span class="p">:</span> <span class="n">Font</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
-    <span class="n">value</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">0</span><span class="p">,</span>
+    <span class="n">initial</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">0</span><span class="p">,</span>
     <span class="n">minimum</span><span class="p">:</span> <span class="nb">int</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
     <span class="n">maximum</span><span class="p">:</span> <span class="nb">int</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
     <span class="n">step</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">1</span><span class="p">,</span>
@@ -3073,7 +3073,7 @@ by pressing the arrow keys or clicking the arrow buttons.</p>
 <span class="sd">        title: The text to display in the title bar of the dialog window.</span>
 <span class="sd">            If `None`, the text in the title bar of the active window is used.</span>
 <span class="sd">        font: The font to use.</span>
-<span class="sd">        value: The initial value.</span>
+<span class="sd">        initial: The initial value.</span>
 <span class="sd">        minimum: The minimum value that the user can enter. The default value is `-(2**31)`.</span>
 <span class="sd">        maximum: The maximum value that the user can enter. The default value is `(2**31)-1`.</span>
 <span class="sd">        step: The step size by which the value can be increased and decreased,</span>
@@ -3088,7 +3088,7 @@ by pressing the arrow keys or clicking the arrow buttons.</p>
     <span class="n">dialog</span><span class="o">.</span><span class="n">setInputMode</span><span class="p">(</span><span class="n">QtWidgets</span><span class="o">.</span><span class="n">QInputDialog</span><span class="o">.</span><span class="n">InputMode</span><span class="o">.</span><span class="n">IntInput</span><span class="p">)</span>
     <span class="n">dialog</span><span class="o">.</span><span class="n">setIntRange</span><span class="p">(</span><span class="n">mn</span><span class="p">,</span> <span class="n">mx</span><span class="p">)</span>
     <span class="n">dialog</span><span class="o">.</span><span class="n">setIntStep</span><span class="p">(</span><span class="n">step</span><span class="p">)</span>
-    <span class="n">dialog</span><span class="o">.</span><span class="n">setIntValue</span><span class="p">(</span><span class="n">value</span><span class="p">)</span>
+    <span class="n">dialog</span><span class="o">.</span><span class="n">setIntValue</span><span class="p">(</span><span class="n">initial</span><span class="p">)</span>
     <span class="n">ok</span> <span class="o">=</span> <span class="n">_Private</span><span class="o">.</span><span class="n">exec</span><span class="p">(</span><span class="n">dialog</span><span class="p">)</span>
     <span class="k">return</span> <span class="n">dialog</span><span class="o">.</span><span class="n">intValue</span><span class="p">()</span> <span class="k">if</span> <span class="n">ok</span> <span class="k">else</span> <span class="kc">None</span>
 </code></pre></div></td></tr></table></div>
@@ -3116,7 +3116,7 @@ by pressing the arrow keys or clicking the arrow buttons.</p>
   
       module-attribute
    (msl.qt.typing.Font)" href="../typing/#msl.qt.typing.Font">Font</a></span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
-    <span class="n">index</span><span class="p">:</span> <span class="n"><a class="autorefs autorefs-external" href="https://docs.python.org/3/builtins/functions.html#int">int</a></span> <span class="o">=</span> <span class="mi">0</span>
+    <span class="n">initial</span><span class="p">:</span> <span class="n"><a class="autorefs autorefs-external" href="https://docs.python.org/3/builtins/functions.html#int">int</a></span> <span class="o">=</span> <span class="mi">0</span>
 <span class="p">)</span> <span class="o">-&gt;</span> <span class="n"><a class="autorefs autorefs-external" title="typing.Any" href="https://docs.python.org/3/library/typing.html#typing.Any">Any</a></span>
 </code></pre></div>
 
@@ -3211,7 +3211,7 @@ If <code>None</code>, the text in the title bar of the active window is used.</p
           </tr>
           <tr class="doc-section-item">
             <td>
-                <code>index</code>
+                <code>initial</code>
             </td>
             <td>
                   <code><a class="autorefs autorefs-external" href="https://docs.python.org/3/builtins/functions.html#int">int</a></code>
@@ -3246,7 +3246,7 @@ If <code>None</code>, the text in the title bar of the active window is used.</p
               <div class="doc-md-description">
                 <p>The selected item or <code>None</code> if the user cancelled the request.
 The data type of the selected item is preserved. For example, if
-<code class="highlight"><span class="n">items</span><span class="o">=</span><span class="p">[</span><span class="kc">True</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mf">2.2</span><span class="p">,</span> <span class="s2">"hello"</span><span class="p">]</span></code> and the user selects <code class="highlight"><span class="mf">2.2</span></code>,
+<code class="highlight"><span class="n">items</span><span class="o">=</span><span class="p">[</span><span class="kc">True</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mf">2.2</span><span class="p">,</span> <span class="s2">"hello"</span><span class="p">]</span></code> and the user selects <code class="highlight"><span class="s2">"2.2"</span></code>,
 then <code class="highlight"><span class="mf">2.2</span></code> as a <a class="autorefs autorefs-external" href="https://docs.python.org/3/builtins/functions.html#float">float</a> data type is returned.</p>
               </div>
             </td>
@@ -3301,7 +3301,7 @@ then <code class="highlight"><span class="mf">2.2</span></code> as a <a class="a
     <span class="o">*</span><span class="p">,</span>
     <span class="n">title</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
     <span class="n">font</span><span class="p">:</span> <span class="n">Font</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
-    <span class="n">index</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">0</span><span class="p">,</span>
+    <span class="n">initial</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">0</span><span class="p">,</span>
 <span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Any</span><span class="p">:</span>  <span class="c1"># noqa: ANN401</span>
 <span class="w">    </span><span class="sd">"""Prompt for an item from a sequence of items.</span>
 
@@ -3314,12 +3314,12 @@ then <code class="highlight"><span class="mf">2.2</span></code> as a <a class="a
 <span class="sd">        title: The text to display in the title bar of the dialog window.</span>
 <span class="sd">            If `None`, the text in the title bar of the active window is used.</span>
 <span class="sd">        font: The font to use.</span>
-<span class="sd">        index: The index of the initial item that is selected.</span>
+<span class="sd">        initial: The index of the initial item that is selected.</span>
 
 <span class="sd">    Returns:</span>
 <span class="sd">        The selected item or `None` if the user cancelled the request.</span>
 <span class="sd">            The data type of the selected item is preserved. For example, if</span>
-<span class="sd">            `#!py items=[True, 1, 2.2, "hello"]` and the user selects `#!py 2.2`,</span>
+<span class="sd">            `#!py items=[True, 1, 2.2, "hello"]` and the user selects `#!py "2.2"`,</span>
 <span class="sd">            then `#!py 2.2` as a [float][] data type is returned.</span>
 <span class="sd">    """</span>
     <span class="k">if</span> <span class="ow">not</span> <span class="n">items</span><span class="p">:</span>
@@ -3329,7 +3329,7 @@ then <code class="highlight"><span class="mf">2.2</span></code> as a <a class="a
     <span class="n">strings</span> <span class="o">=</span> <span class="p">[</span><span class="nb">str</span><span class="p">(</span><span class="n">i</span><span class="p">)</span> <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="n">items</span><span class="p">]</span>
     <span class="n">_</span><span class="p">,</span> <span class="n">dialog</span> <span class="o">=</span> <span class="n">_Private</span><span class="o">.</span><span class="n">input_dialog</span><span class="p">(</span><span class="n">title</span><span class="o">=</span><span class="n">title</span><span class="p">,</span> <span class="n">message</span><span class="o">=</span><span class="n">message</span><span class="p">,</span> <span class="n">font</span><span class="o">=</span><span class="n">font</span><span class="p">)</span>
     <span class="n">dialog</span><span class="o">.</span><span class="n">setComboBoxItems</span><span class="p">(</span><span class="n">strings</span><span class="p">)</span>
-    <span class="n">dialog</span><span class="o">.</span><span class="n">setTextValue</span><span class="p">(</span><span class="n">strings</span><span class="p">[</span><span class="n">index</span><span class="p">])</span>
+    <span class="n">dialog</span><span class="o">.</span><span class="n">setTextValue</span><span class="p">(</span><span class="n">strings</span><span class="p">[</span><span class="n">initial</span><span class="p">])</span>
     <span class="n">dialog</span><span class="o">.</span><span class="n">setComboBoxEditable</span><span class="p">(</span><span class="kc">False</span><span class="p">)</span>
     <span class="n">dialog</span><span class="o">.</span><span class="n">setInputMethodHints</span><span class="p">(</span><span class="n">Qt</span><span class="o">.</span><span class="n">InputMethodHint</span><span class="o">.</span><span class="n">ImhNone</span><span class="p">)</span>
     <span class="n">ok</span> <span class="o">=</span> <span class="n">_Private</span><span class="o">.</span><span class="n">exec</span><span class="p">(</span><span class="n">dialog</span><span class="p">)</span>
@@ -3358,7 +3358,7 @@ then <code class="highlight"><span class="mf">2.2</span></code> as a <a class="a
   
       module-attribute
    (msl.qt.typing.Font)" href="../typing/#msl.qt.typing.Font">Font</a></span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
-    <span class="n">value</span><span class="p">:</span> <span class="n"><a class="autorefs autorefs-external" href="https://docs.python.org/3/builtins/functions.html#float">float</a></span> <span class="o">=</span> <span class="mi">0</span><span class="p">,</span>
+    <span class="n">initial</span><span class="p">:</span> <span class="n"><a class="autorefs autorefs-external" href="https://docs.python.org/3/builtins/functions.html#float">float</a></span> <span class="o">=</span> <span class="mi">0</span><span class="p">,</span>
     <span class="n">minimum</span><span class="p">:</span> <span class="n"><a class="autorefs autorefs-external" href="https://docs.python.org/3/builtins/functions.html#float">float</a></span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
     <span class="n">maximum</span><span class="p">:</span> <span class="n"><a class="autorefs autorefs-external" href="https://docs.python.org/3/builtins/functions.html#float">float</a></span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
     <span class="n">step</span><span class="p">:</span> <span class="n"><a class="autorefs autorefs-external" href="https://docs.python.org/3/builtins/functions.html#float">float</a></span> <span class="o">=</span> <span class="mi">1</span><span class="p">,</span>
@@ -3449,7 +3449,7 @@ If <code>None</code>, the text in the title bar of the active window is used.</p
           </tr>
           <tr class="doc-section-item">
             <td>
-                <code>value</code>
+                <code>initial</code>
             </td>
             <td>
                   <code><a class="autorefs autorefs-external" href="https://docs.python.org/3/builtins/functions.html#float">float</a></code>
@@ -3611,7 +3611,7 @@ by pressing the arrow keys or clicking the arrow buttons.</p>
     <span class="o">*</span><span class="p">,</span>
     <span class="n">title</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
     <span class="n">font</span><span class="p">:</span> <span class="n">Font</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
-    <span class="n">value</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mi">0</span><span class="p">,</span>
+    <span class="n">initial</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mi">0</span><span class="p">,</span>
     <span class="n">minimum</span><span class="p">:</span> <span class="nb">float</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
     <span class="n">maximum</span><span class="p">:</span> <span class="nb">float</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
     <span class="n">step</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mi">1</span><span class="p">,</span>
@@ -3635,7 +3635,7 @@ by pressing the arrow keys or clicking the arrow buttons.</p>
 <span class="sd">        title: The text to display in the title bar of the dialog window.</span>
 <span class="sd">            If `None`, the text in the title bar of the active window is used.</span>
 <span class="sd">        font: The font to use.</span>
-<span class="sd">        value: The initial value.</span>
+<span class="sd">        initial: The initial value.</span>
 <span class="sd">        minimum: The minimum value that the user can enter. The default value is -[sys.float_info.max][].</span>
 <span class="sd">        maximum: The maximum value that the user can enter. The default value is [sys.float_info.max][].</span>
 <span class="sd">        step: The step size by which the value can be increased and decreased,</span>
@@ -3653,7 +3653,7 @@ by pressing the arrow keys or clicking the arrow buttons.</p>
     <span class="n">dialog</span><span class="o">.</span><span class="n">setDoubleRange</span><span class="p">(</span><span class="n">mn</span><span class="p">,</span> <span class="n">mx</span><span class="p">)</span>
     <span class="n">dialog</span><span class="o">.</span><span class="n">setDoubleStep</span><span class="p">(</span><span class="n">step</span><span class="p">)</span>
     <span class="n">dialog</span><span class="o">.</span><span class="n">setDoubleDecimals</span><span class="p">(</span><span class="n">decimals</span><span class="p">)</span>
-    <span class="n">dialog</span><span class="o">.</span><span class="n">setDoubleValue</span><span class="p">(</span><span class="n">value</span><span class="p">)</span>
+    <span class="n">dialog</span><span class="o">.</span><span class="n">setDoubleValue</span><span class="p">(</span><span class="n">initial</span><span class="p">)</span>
     <span class="n">ok</span> <span class="o">=</span> <span class="n">_Private</span><span class="o">.</span><span class="n">exec</span><span class="p">(</span><span class="n">dialog</span><span class="p">)</span>
     <span class="k">return</span> <span class="n">dialog</span><span class="o">.</span><span class="n">doubleValue</span><span class="p">()</span> <span class="k">if</span> <span class="n">ok</span> <span class="k">else</span> <span class="kc">None</span>
 </code></pre></div></td></tr></table></div>
@@ -3680,7 +3680,7 @@ by pressing the arrow keys or clicking the arrow buttons.</p>
   
       module-attribute
    (msl.qt.typing.Font)" href="../typing/#msl.qt.typing.Font">Font</a></span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
-    <span class="n">default</span><span class="p">:</span> <span class="n"><a class="autorefs autorefs-external" href="https://docs.python.org/3/builtins/functions.html#bool">bool</a></span> <span class="o">=</span> <span class="kc">True</span>
+    <span class="n">initial</span><span class="p">:</span> <span class="n"><a class="autorefs autorefs-external" href="https://docs.python.org/3/builtins/functions.html#bool">bool</a></span> <span class="o">=</span> <span class="kc">True</span>
 <span class="p">)</span> <span class="o">-&gt;</span> <span class="n"><a class="autorefs autorefs-external" href="https://docs.python.org/3/builtins/functions.html#bool">bool</a></span>
 </code></pre></div>
 
@@ -3761,7 +3761,7 @@ If <code>None</code>, the text in the title bar of the active window is used.</p
           </tr>
           <tr class="doc-section-item">
             <td>
-                <code>default</code>
+                <code>initial</code>
             </td>
             <td>
                   <code><a class="autorefs autorefs-external" href="https://docs.python.org/3/builtins/functions.html#bool">bool</a></code>
@@ -3829,7 +3829,7 @@ otherwise <em>Cancel</em> is selected.</p>
 <span class="normal">517</span>
 <span class="normal">518</span>
 <span class="normal">519</span>
-<span class="normal">520</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">ok_cancel</span><span class="p">(</span><span class="n">message</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">title</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span> <span class="n">font</span><span class="p">:</span> <span class="n">Font</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span> <span class="n">default</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">True</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">bool</span><span class="p">:</span>
+<span class="normal">520</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">ok_cancel</span><span class="p">(</span><span class="n">message</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">title</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span> <span class="n">font</span><span class="p">:</span> <span class="n">Font</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span> <span class="n">initial</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">True</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">bool</span><span class="p">:</span>
 <span class="w">    </span><span class="sd">"""Prompt for a response to a message where the logical options are _Ok_ or _Cancel_.</span>
 
 <span class="sd">    !!! note "See also"</span>
@@ -3841,7 +3841,7 @@ otherwise <em>Cancel</em> is selected.</p>
 <span class="sd">        title: The text to display in the title bar of the dialog window.</span>
 <span class="sd">            If `None`, the text in the title bar of the active window is used.</span>
 <span class="sd">        font: The font to use.</span>
-<span class="sd">        default: The button to initially select. If `True` then _Ok_ is selected,</span>
+<span class="sd">        initial: The button to initially select. If `True` then _Ok_ is selected,</span>
 <span class="sd">            otherwise _Cancel_ is selected.</span>
 
 <span class="sd">    Returns:</span>
@@ -3852,7 +3852,7 @@ otherwise <em>Cancel</em> is selected.</p>
     <span class="n">_</span><span class="p">,</span> <span class="n">mb</span> <span class="o">=</span> <span class="n">_Private</span><span class="o">.</span><span class="n">message_box</span><span class="p">(</span><span class="n">title</span><span class="o">=</span><span class="n">title</span><span class="p">,</span> <span class="n">message</span><span class="o">=</span><span class="n">message</span><span class="p">,</span> <span class="n">font</span><span class="o">=</span><span class="n">font</span><span class="p">)</span>
     <span class="n">mb</span><span class="o">.</span><span class="n">setIcon</span><span class="p">(</span><span class="n">QtWidgets</span><span class="o">.</span><span class="n">QMessageBox</span><span class="o">.</span><span class="n">Icon</span><span class="o">.</span><span class="n">Question</span><span class="p">)</span>
     <span class="n">mb</span><span class="o">.</span><span class="n">setStandardButtons</span><span class="p">(</span><span class="n">ok</span> <span class="o">|</span> <span class="n">cancel</span><span class="p">)</span>
-    <span class="n">mb</span><span class="o">.</span><span class="n">setDefaultButton</span><span class="p">(</span><span class="n">ok</span> <span class="k">if</span> <span class="n">default</span> <span class="k">else</span> <span class="n">cancel</span><span class="p">)</span>
+    <span class="n">mb</span><span class="o">.</span><span class="n">setDefaultButton</span><span class="p">(</span><span class="n">ok</span> <span class="k">if</span> <span class="n">initial</span> <span class="k">else</span> <span class="n">cancel</span><span class="p">)</span>
     <span class="k">return</span> <span class="n">_Private</span><span class="o">.</span><span class="n">exec</span><span class="p">(</span><span class="n">mb</span><span class="p">)</span> <span class="o">==</span> <span class="n">ok</span>
 </code></pre></div></td></tr></table></div>
             </details>
@@ -4253,7 +4253,7 @@ a file name, the file is selected.</p>
   
       module-attribute
    (msl.qt.typing.Font)" href="../typing/#msl.qt.typing.Font">Font</a></span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
-    <span class="n">value</span><span class="p">:</span> <span class="n"><a class="autorefs autorefs-external" href="https://docs.python.org/3/builtins/stdtypes.html#str">str</a></span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+    <span class="n">initial</span><span class="p">:</span> <span class="n"><a class="autorefs autorefs-external" href="https://docs.python.org/3/builtins/stdtypes.html#str">str</a></span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
     <span class="n">multi_line</span><span class="p">:</span> <span class="n"><a class="autorefs autorefs-external" href="https://docs.python.org/3/builtins/functions.html#bool">bool</a></span> <span class="o">=</span> <span class="kc">False</span><span class="p">,</span>
     <span class="n">echo</span><span class="p">:</span> <span class="n"><a class="autorefs autorefs-internal" title="            EchoMode (msl.qt.binding.QtWidgets.QLineEdit.EchoMode)" href="../binding/#msl.qt.binding.QtWidgets.QLineEdit.EchoMode">EchoMode</a></span> <span class="o">=</span> <span class="n"><span title="msl.qt.binding.QtWidgets.QLineEdit.EchoMode.Normal">Normal</span></span>
 <span class="p">)</span> <span class="o">-&gt;</span> <span class="n"><a class="autorefs autorefs-external" href="https://docs.python.org/3/builtins/stdtypes.html#str">str</a></span>
@@ -4336,7 +4336,7 @@ If <code>None</code>, the text in the title bar of the active window is used.</p
           </tr>
           <tr class="doc-section-item">
             <td>
-                <code>value</code>
+                <code>initial</code>
             </td>
             <td>
                   <code><a class="autorefs autorefs-external" href="https://docs.python.org/3/builtins/stdtypes.html#str">str</a> | None</code>
@@ -4450,7 +4450,7 @@ If <code>None</code>, the text in the title bar of the active window is used.</p
     <span class="o">*</span><span class="p">,</span>
     <span class="n">title</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
     <span class="n">font</span><span class="p">:</span> <span class="n">Font</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
-    <span class="n">value</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+    <span class="n">initial</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
     <span class="n">multi_line</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span><span class="p">,</span>
     <span class="n">echo</span><span class="p">:</span> <span class="n">QtWidgets</span><span class="o">.</span><span class="n">QLineEdit</span><span class="o">.</span><span class="n">EchoMode</span> <span class="o">=</span> <span class="n">QtWidgets</span><span class="o">.</span><span class="n">QLineEdit</span><span class="o">.</span><span class="n">EchoMode</span><span class="o">.</span><span class="n">Normal</span><span class="p">,</span>
 <span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
@@ -4465,7 +4465,7 @@ If <code>None</code>, the text in the title bar of the active window is used.</p
 <span class="sd">        title: The text to display in the title bar of the dialog window.</span>
 <span class="sd">            If `None`, the text in the title bar of the active window is used.</span>
 <span class="sd">        font: The font to use.</span>
-<span class="sd">        value: The initial value.</span>
+<span class="sd">        initial: The initial value.</span>
 <span class="sd">        multi_line: Whether the entered text can span multiple lines.</span>
 <span class="sd">        echo: How the entered content should be displayed.</span>
 
@@ -4473,7 +4473,7 @@ If <code>None</code>, the text in the title bar of the active window is used.</p
 <span class="sd">        The text that was entered.</span>
 <span class="sd">    """</span>
     <span class="n">_</span><span class="p">,</span> <span class="n">dialog</span> <span class="o">=</span> <span class="n">_Private</span><span class="o">.</span><span class="n">input_dialog</span><span class="p">(</span><span class="n">title</span><span class="o">=</span><span class="n">title</span><span class="p">,</span> <span class="n">message</span><span class="o">=</span><span class="n">message</span><span class="p">,</span> <span class="n">font</span><span class="o">=</span><span class="n">font</span><span class="p">)</span>
-    <span class="n">dialog</span><span class="o">.</span><span class="n">setTextValue</span><span class="p">(</span><span class="n">value</span> <span class="ow">or</span> <span class="s2">""</span><span class="p">)</span>
+    <span class="n">dialog</span><span class="o">.</span><span class="n">setTextValue</span><span class="p">(</span><span class="n">initial</span> <span class="ow">or</span> <span class="s2">""</span><span class="p">)</span>
     <span class="n">dialog</span><span class="o">.</span><span class="n">setInputMethodHints</span><span class="p">(</span><span class="n">Qt</span><span class="o">.</span><span class="n">InputMethodHint</span><span class="o">.</span><span class="n">ImhNone</span><span class="p">)</span>
     <span class="n">dialog</span><span class="o">.</span><span class="n">setTextEchoMode</span><span class="p">(</span><span class="n">echo</span><span class="p">)</span>
     <span class="k">if</span> <span class="n">multi_line</span><span class="p">:</span>
@@ -4655,7 +4655,7 @@ If <code>None</code>, the text in the title bar of the active window is used.</p
   
       module-attribute
    (msl.qt.typing.Font)" href="../typing/#msl.qt.typing.Font">Font</a></span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
-    <span class="n">default</span><span class="p">:</span> <span class="n"><a class="autorefs autorefs-external" href="https://docs.python.org/3/builtins/functions.html#bool">bool</a></span> <span class="o">=</span> <span class="kc">True</span>
+    <span class="n">initial</span><span class="p">:</span> <span class="n"><a class="autorefs autorefs-external" href="https://docs.python.org/3/builtins/functions.html#bool">bool</a></span> <span class="o">=</span> <span class="kc">True</span>
 <span class="p">)</span> <span class="o">-&gt;</span> <span class="n"><a class="autorefs autorefs-external" href="https://docs.python.org/3/builtins/functions.html#bool">bool</a></span>
 </code></pre></div>
 
@@ -4736,7 +4736,7 @@ If <code>None</code>, the text in the title bar of the active window is used.</p
           </tr>
           <tr class="doc-section-item">
             <td>
-                <code>default</code>
+                <code>initial</code>
             </td>
             <td>
                   <code><a class="autorefs autorefs-external" href="https://docs.python.org/3/builtins/functions.html#bool">bool</a></code>
@@ -4804,7 +4804,7 @@ otherwise <em>No</em> is selected.</p>
 <span class="normal">544</span>
 <span class="normal">545</span>
 <span class="normal">546</span>
-<span class="normal">547</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">yes_no</span><span class="p">(</span><span class="n">message</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">title</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span> <span class="n">font</span><span class="p">:</span> <span class="n">Font</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span> <span class="n">default</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">True</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">bool</span><span class="p">:</span>
+<span class="normal">547</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">yes_no</span><span class="p">(</span><span class="n">message</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">title</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span> <span class="n">font</span><span class="p">:</span> <span class="n">Font</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span> <span class="n">initial</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">True</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">bool</span><span class="p">:</span>
 <span class="w">    </span><span class="sd">"""Prompt for a response to a message where the logical options are _Yes_ or _No_.</span>
 
 <span class="sd">    !!! note "See also"</span>
@@ -4816,7 +4816,7 @@ otherwise <em>No</em> is selected.</p>
 <span class="sd">        title: The text to display in the title bar of the dialog window.</span>
 <span class="sd">            If `None`, the text in the title bar of the active window is used.</span>
 <span class="sd">        font: The font to use.</span>
-<span class="sd">        default: The button to initially select. If `True` then _Yes_ is selected,</span>
+<span class="sd">        initial: The button to initially select. If `True` then _Yes_ is selected,</span>
 <span class="sd">            otherwise _No_ is selected.</span>
 
 <span class="sd">    Returns:</span>
@@ -4827,7 +4827,7 @@ otherwise <em>No</em> is selected.</p>
     <span class="n">_</span><span class="p">,</span> <span class="n">mb</span> <span class="o">=</span> <span class="n">_Private</span><span class="o">.</span><span class="n">message_box</span><span class="p">(</span><span class="n">title</span><span class="o">=</span><span class="n">title</span><span class="p">,</span> <span class="n">message</span><span class="o">=</span><span class="n">message</span><span class="p">,</span> <span class="n">font</span><span class="o">=</span><span class="n">font</span><span class="p">)</span>
     <span class="n">mb</span><span class="o">.</span><span class="n">setIcon</span><span class="p">(</span><span class="n">QtWidgets</span><span class="o">.</span><span class="n">QMessageBox</span><span class="o">.</span><span class="n">Icon</span><span class="o">.</span><span class="n">Question</span><span class="p">)</span>
     <span class="n">mb</span><span class="o">.</span><span class="n">setStandardButtons</span><span class="p">(</span><span class="n">yes</span> <span class="o">|</span> <span class="n">no</span><span class="p">)</span>
-    <span class="n">mb</span><span class="o">.</span><span class="n">setDefaultButton</span><span class="p">(</span><span class="n">yes</span> <span class="k">if</span> <span class="n">default</span> <span class="k">else</span> <span class="n">no</span><span class="p">)</span>
+    <span class="n">mb</span><span class="o">.</span><span class="n">setDefaultButton</span><span class="p">(</span><span class="n">yes</span> <span class="k">if</span> <span class="n">initial</span> <span class="k">else</span> <span class="n">no</span><span class="p">)</span>
     <span class="k">return</span> <span class="n">_Private</span><span class="o">.</span><span class="n">exec</span><span class="p">(</span><span class="n">mb</span><span class="p">)</span> <span class="o">==</span> <span class="n">yes</span>
 </code></pre></div></td></tr></table></div>
             </details>
@@ -4853,7 +4853,7 @@ otherwise <em>No</em> is selected.</p>
   
       module-attribute
    (msl.qt.typing.Font)" href="../typing/#msl.qt.typing.Font">Font</a></span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
-    <span class="n">default</span><span class="p">:</span> <span class="n"><a class="autorefs autorefs-external" href="https://docs.python.org/3/builtins/functions.html#bool">bool</a></span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">True</span>
+    <span class="n">initial</span><span class="p">:</span> <span class="n"><a class="autorefs autorefs-external" href="https://docs.python.org/3/builtins/functions.html#bool">bool</a></span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">True</span>
 <span class="p">)</span> <span class="o">-&gt;</span> <span class="n"><a class="autorefs autorefs-external" href="https://docs.python.org/3/builtins/functions.html#bool">bool</a></span> <span class="o">|</span> <span class="kc">None</span>
 </code></pre></div>
 
@@ -4934,7 +4934,7 @@ If <code>None</code>, the text in the title bar of the active window is used.</p
           </tr>
           <tr class="doc-section-item">
             <td>
-                <code>default</code>
+                <code>initial</code>
             </td>
             <td>
                   <code><a class="autorefs autorefs-external" href="https://docs.python.org/3/builtins/functions.html#bool">bool</a> | None</code>
@@ -5014,7 +5014,7 @@ if <code>False</code> then <em>No</em> is selected, if <code>None</code> then <e
 <span class="normal">583</span>
 <span class="normal">584</span>
 <span class="normal">585</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">yes_no_cancel</span><span class="p">(</span>
-    <span class="n">message</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">title</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span> <span class="n">font</span><span class="p">:</span> <span class="n">Font</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span> <span class="n">default</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">True</span>
+    <span class="n">message</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">title</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span> <span class="n">font</span><span class="p">:</span> <span class="n">Font</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span> <span class="n">initial</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">True</span>
 <span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">bool</span> <span class="o">|</span> <span class="kc">None</span><span class="p">:</span>
 <span class="w">    </span><span class="sd">"""Prompt for a response to a message where the logical options are _Yes_, _No_ or _Cancel_.</span>
 
@@ -5027,7 +5027,7 @@ if <code>False</code> then <em>No</em> is selected, if <code>None</code> then <e
 <span class="sd">        title: The text to display in the title bar of the dialog window.</span>
 <span class="sd">            If `None`, the text in the title bar of the active window is used.</span>
 <span class="sd">        font: The font to use.</span>
-<span class="sd">        default: The button to initially select. If `True` then _Yes_ is selected,</span>
+<span class="sd">        initial: The button to initially select. If `True` then _Yes_ is selected,</span>
 <span class="sd">            if `False` then _No_ is selected, if `None` then _Cancel_ is selected.</span>
 
 <span class="sd">    Returns:</span>
@@ -5039,9 +5039,9 @@ if <code>False</code> then <em>No</em> is selected, if <code>None</code> then <e
     <span class="n">_</span><span class="p">,</span> <span class="n">mb</span> <span class="o">=</span> <span class="n">_Private</span><span class="o">.</span><span class="n">message_box</span><span class="p">(</span><span class="n">title</span><span class="o">=</span><span class="n">title</span><span class="p">,</span> <span class="n">message</span><span class="o">=</span><span class="n">message</span><span class="p">,</span> <span class="n">font</span><span class="o">=</span><span class="n">font</span><span class="p">)</span>
     <span class="n">mb</span><span class="o">.</span><span class="n">setIcon</span><span class="p">(</span><span class="n">QtWidgets</span><span class="o">.</span><span class="n">QMessageBox</span><span class="o">.</span><span class="n">Icon</span><span class="o">.</span><span class="n">Question</span><span class="p">)</span>
     <span class="n">mb</span><span class="o">.</span><span class="n">setStandardButtons</span><span class="p">(</span><span class="n">yes</span> <span class="o">|</span> <span class="n">no</span> <span class="o">|</span> <span class="n">cancel</span><span class="p">)</span>
-    <span class="k">if</span> <span class="n">default</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+    <span class="k">if</span> <span class="n">initial</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
         <span class="n">mb</span><span class="o">.</span><span class="n">setDefaultButton</span><span class="p">(</span><span class="n">cancel</span><span class="p">)</span>
-    <span class="k">elif</span> <span class="n">default</span><span class="p">:</span>
+    <span class="k">elif</span> <span class="n">initial</span><span class="p">:</span>
         <span class="n">mb</span><span class="o">.</span><span class="n">setDefaultButton</span><span class="p">(</span><span class="n">yes</span><span class="p">)</span>
     <span class="k">else</span><span class="p">:</span>
         <span class="n">mb</span><span class="o">.</span><span class="n">setDefaultButton</span><span class="p">(</span><span class="n">no</span><span class="p">)</span>

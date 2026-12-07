@@ -1374,8 +1374,8 @@
 <span class="w">        </span><span class="sd">"""Main window to contain the `LineEdit`."""</span>
         <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">()</span>
 
-        <span class="bp">self</span><span class="o">.</span><span class="n">e1</span><span class="p">:</span> <span class="n">LineEdit</span> <span class="o">=</span> <span class="n">LineEdit</span><span class="p">(</span><span class="n">text</span><span class="o">=</span><span class="s2">"fixed"</span><span class="p">,</span> <span class="n">read_only</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">e2</span><span class="p">:</span> <span class="n">LineEdit</span> <span class="o">=</span> <span class="n">LineEdit</span><span class="p">(</span><span class="n">text</span><span class="o">=</span><span class="s2">"resize window"</span><span class="p">,</span> <span class="n">rescale</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">text_changed</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">on_text_changed</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">e1</span><span class="p">:</span> <span class="n">LineEdit</span> <span class="o">=</span> <span class="n">LineEdit</span><span class="p">(</span><span class="n">initial</span><span class="o">=</span><span class="s2">"fixed"</span><span class="p">,</span> <span class="n">read_only</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">e2</span><span class="p">:</span> <span class="n">LineEdit</span> <span class="o">=</span> <span class="n">LineEdit</span><span class="p">(</span><span class="n">initial</span><span class="o">=</span><span class="s2">"resize window"</span><span class="p">,</span> <span class="n">rescale</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">text_changed</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">on_text_changed</span><span class="p">)</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">e3</span><span class="p">:</span> <span class="n">LineEdit</span> <span class="o">=</span> <span class="n">LineEdit</span><span class="p">(</span><span class="n">rescale</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">tooltip</span><span class="o">=</span><span class="s2">"Connected to QTimer"</span><span class="p">)</span>
 
         <span class="n">layout</span> <span class="o">=</span> <span class="n">QtWidgets</span><span class="o">.</span><span class="n">QVBoxLayout</span><span class="p">()</span>
@@ -1447,7 +1447,7 @@
     <span class="n">parent</span><span class="p">:</span> <span class="n"><a class="autorefs autorefs-internal" title="            QWidget (msl.qt.binding.QtWidgets.QWidget)" href="../../binding/#msl.qt.binding.QtWidgets.QWidget">QWidget</a></span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
     <span class="n">read_only</span><span class="p">:</span> <span class="n"><a class="autorefs autorefs-external" href="https://docs.python.org/3/builtins/functions.html#bool">bool</a></span> <span class="o">=</span> <span class="kc">False</span><span class="p">,</span>
     <span class="n">rescale</span><span class="p">:</span> <span class="n"><a class="autorefs autorefs-external" href="https://docs.python.org/3/builtins/functions.html#bool">bool</a></span> <span class="o">=</span> <span class="kc">False</span><span class="p">,</span>
-    <span class="n">text</span><span class="p">:</span> <span class="n"><a class="autorefs autorefs-external" href="https://docs.python.org/3/builtins/stdtypes.html#str">str</a></span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+    <span class="n">initial</span><span class="p">:</span> <span class="n"><a class="autorefs autorefs-external" href="https://docs.python.org/3/builtins/stdtypes.html#str">str</a></span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
     <span class="n">text_changed</span><span class="p">:</span> <span class="n"><a class="autorefs autorefs-external" title="typing.Callable" href="https://docs.python.org/3/library/typing.html#typing.Callable">Callable</a></span><span class="p">[[</span><span class="n"><a class="autorefs autorefs-external" href="https://docs.python.org/3/builtins/stdtypes.html#str">str</a></span><span class="p">],</span> <span class="n"><a class="autorefs autorefs-external" title="typing.Any" href="https://docs.python.org/3/library/typing.html#typing.Any">Any</a></span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
     <span class="n">tooltip</span><span class="p">:</span> <span class="n"><a class="autorefs autorefs-external" href="https://docs.python.org/3/builtins/stdtypes.html#str">str</a></span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
 <span class="p">)</span>
@@ -1540,7 +1540,7 @@
           </tr>
           <tr class="doc-section-item">
             <td>
-                <code>text</code>
+                <code>initial</code>
             </td>
             <td>
                   <code><a class="autorefs autorefs-external" href="https://docs.python.org/3/builtins/stdtypes.html#str">str</a> | None</code>
@@ -1646,7 +1646,7 @@ The function receives the text (as a <a class="autorefs autorefs-external" href=
     <span class="n">parent</span><span class="p">:</span> <span class="n">QtWidgets</span><span class="o">.</span><span class="n">QWidget</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
     <span class="n">read_only</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span><span class="p">,</span>
     <span class="n">rescale</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span><span class="p">,</span>
-    <span class="n">text</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+    <span class="n">initial</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
     <span class="n">text_changed</span><span class="p">:</span> <span class="n">Callable</span><span class="p">[[</span><span class="nb">str</span><span class="p">],</span> <span class="n">Any</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
     <span class="n">tooltip</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
 <span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
@@ -1657,7 +1657,7 @@ The function receives the text (as a <a class="autorefs autorefs-external" href=
 <span class="sd">        parent: The parent widget.</span>
 <span class="sd">        read_only: Whether the displayed text is read only.</span>
 <span class="sd">        rescale: Whether the displayed text rescales its font size when the widget is resized.</span>
-<span class="sd">        text: The initial text to display.</span>
+<span class="sd">        initial: The initial text to display.</span>
 <span class="sd">        text_changed: A callable function to use as a [Slot][msl.qt.binding.Slot] for the</span>
 <span class="sd">            [textChanged][QtWidgets.QLineEdit.textChanged] [Signal][msl.qt.binding.Signal].</span>
 <span class="sd">            The function receives the text (as a [str][]) from the [Signal][msl.qt.binding.Signal].</span>
@@ -1671,8 +1671,8 @@ The function receives the text (as a <a class="autorefs autorefs-external" href=
     <span class="bp">self</span><span class="o">.</span><span class="n">_rescalable</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="n">rescale</span>
     <span class="bp">self</span><span class="o">.</span><span class="n">rescale</span> <span class="o">=</span> <span class="n">rescale</span>
 
-    <span class="k">if</span> <span class="n">text</span><span class="p">:</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">setText</span><span class="p">(</span><span class="n">text</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">initial</span><span class="p">:</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">setText</span><span class="p">(</span><span class="n">initial</span><span class="p">)</span>
 
     <span class="k">if</span> <span class="n">text_changed</span><span class="p">:</span>
         <span class="n">_</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">textChanged</span><span class="o">.</span><span class="n">connect</span><span class="p">(</span><span class="n">text_changed</span><span class="p">)</span>
