@@ -18,7 +18,7 @@ import random
 from datetime import datetime
 from typing import TYPE_CHECKING
 
-from msl.qt.binding import Qt, QtGui, QtWidgets, application
+from msl.qt.binding import Qt, QtGui, QtWidgets, Slot, application
 from msl.qt.prompt import information, save
 from msl.qt.utils import to_qcolor, to_qicon
 
@@ -44,9 +44,16 @@ class Logger(QtWidgets.QWidget):
         """A [QWidget][QtWidgets.QWidget] to display [logging][] records.
 
         Args:
-            level: The [Logging Level][levels] to use to display the [LogRecord][logging.LogRecord].
-            fmt: The [attributes][logrecord-attributes] to use to display the [LogRecord][logging.LogRecord].
-                Default is `"%(asctime)s [%(levelname)s] %(message)s"`.
+            level: The [Logging Level][levels] to use to display [LogRecord][logging.LogRecord]s.
+                The value can be changed through the [ComboBox][] on the widget. If you want to
+                display a custom logging level, you must specify the value as an [int][].
+                !!! note
+                    The value you set to display logging records is different than setting
+                    the level that the `logger` parameter uses to filter logging records.
+                    This `level` parameter is only for selecting which logging records are
+                    initially displayed.
+            fmt: The [attributes][logrecord-attributes] to use to display a [LogRecord][logging.LogRecord].
+                If `None`, the format `"%(asctime)s [%(levelname)s] %(message)s"` is used.
             datefmt: The [strftime format][strftime-strptime-behavior] to use for the time stamp.
                 If `None`, the `YYYY-mm-dd HH:MM:SS.sss` format is used.
             logger: The [Logger][logging.Logger] to handle logging records from.
@@ -79,9 +86,11 @@ class Logger(QtWidgets.QWidget):
             }
 
         self._level_names: dict[str, int] = {
+            "NOTSET": logging.NOTSET,
             "DEBUG": logging.DEBUG,
             "INFO": logging.INFO,
             "WARN": logging.WARNING,
+            "WARNING": logging.WARNING,
             "ERROR": logging.ERROR,
             "CRITICAL": logging.CRITICAL,
         }
@@ -148,7 +157,11 @@ class Logger(QtWidgets.QWidget):
 
     @property
     def records(self) -> list[LogRecord]:
-        """[list][][[LogRecord][logging.LogRecord]] &mdash; Returns the logging records."""
+        """[list][][[LogRecord][logging.LogRecord]] &mdash; Returns the logging records.
+
+        These correspond to all [LogRecord][logging.LogRecord]s that were captured, not just
+        the [LogRecord][logging.LogRecord]s that are currently displayed in the widget.
+        """
         return self._records
 
     def save(self, path: str | Path, *, level: int = logging.INFO) -> None:
@@ -172,7 +185,9 @@ class Logger(QtWidgets.QWidget):
 
         Args:
             level: The logging [level][levels] to change the color of.
-                Can be the name or value of a logging [level][levels], e.g., `"INFO"`, `20` or [logging.INFO][].
+                Can be the name or value of a logging [level][levels], e.g., `"INFO"`, `20`
+                or [logging.INFO][]. If you want to set the color of a custom logging level,
+                you must specify the value as an [int][].
             color: The color to use. The value is passed to [to_qcolor][msl.qt.utils.to_qcolor].
         """
         if isinstance(level, str):
@@ -218,9 +233,11 @@ class Logger(QtWidgets.QWidget):
             self._append_record(record)
         self._update_label()
 
+    @Slot(int)
     def _level_checkbox_changed(self, _: int) -> None:
         self._update_records(self._level_combobox.currentText())
 
+    @Slot(bool)
     def _save_records(self, _: bool) -> None:  # noqa: FBT001
         """Save the LogRecords that are currently displayed in the QTextBrowser to a file."""
         if len(self._records) == 0:
@@ -251,6 +268,7 @@ class Logger(QtWidgets.QWidget):
         """Update the ToolTip for self._level_checkbox."""
         self._level_checkbox.setToolTip(f"Show {self._level_combobox.currentText()} level only")
 
+    @Slot(str)
     def _update_records(self, name: str) -> None:
         """Update the displayed LogRecords.
 
