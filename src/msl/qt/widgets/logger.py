@@ -86,11 +86,9 @@ class Logger(QtWidgets.QWidget):
             }
 
         self._level_names: dict[str, int] = {
-            "NOTSET": logging.NOTSET,
             "DEBUG": logging.DEBUG,
             "INFO": logging.INFO,
             "WARN": logging.WARNING,
-            "WARNING": logging.WARNING,
             "ERROR": logging.ERROR,
             "CRITICAL": logging.CRITICAL,
         }
@@ -102,6 +100,8 @@ class Logger(QtWidgets.QWidget):
             logger.setLevel(logging.DEBUG)
 
         if isinstance(level, str):
+            if level == "WARNING":
+                level = "WARN"
             level = self._level_names[level.upper()]
 
         if not fmt:
@@ -194,26 +194,24 @@ class Logger(QtWidgets.QWidget):
             level = self._level_names[level.upper()]
         self._color_map[level] = to_qcolor(color)
 
-    def _add_new_level(self, record: LogRecord) -> None:
-        color = QtGui.QColor(random.randint(0, 255), random.randint(0, 255), random.randint(0, 255))
-        self._color_map[record.levelno] = color
-        self._level_names[record.levelname] = record.levelno
+    def _add_new_level(self, level_number: int, level_name: str) -> None:
+        if level_number not in self._color_map:
+            self._color_map[level_number] = QtGui.QColor(
+                random.randint(0, 255), random.randint(0, 255), random.randint(0, 255)
+            )
+        self._level_names[level_name] = level_number
         for i in range(self._level_combobox.count()):
-            if record.levelno < self._level_combobox.itemData(i):
-                self._level_combobox.insertItem(i, record.levelname, userData=record.levelno)
+            if level_number < self._level_combobox.itemData(i):
+                self._level_combobox.insertItem(i, level_name, userData=level_number)
                 return
-        self._level_combobox.addItem(record.levelname, userData=record.levelno)
+        self._level_combobox.addItem(level_name, userData=level_number)
 
-    def _append_record(self, record: LogRecord) -> None:
+    def _append_record_to_text_browser(self, record: LogRecord) -> None:
         """Append a LogRecord to the QTextBrowser."""
         if self._level_checkbox.isChecked() and record.levelno != self._level_combobox.currentData():
             return
         msg = self._handler.format(record)
-        try:
-            self._text_browser.setTextColor(self._color_map[record.levelno])
-        except KeyError:
-            self._add_new_level(record)
-            self._text_browser.setTextColor(self._color_map[record.levelno])
+        self._text_browser.setTextColor(self._color_map[record.levelno])
         self._text_browser.append(msg)
         self._num_displayed += 1
         if self._vsb.maximum() - self._vsb.value() <= self._vsb.singleStep():
@@ -222,6 +220,9 @@ class Logger(QtWidgets.QWidget):
 
     def _emit(self, record: LogRecord) -> None:
         self._records.append(record)
+        if record.levelname not in self._level_names:
+            self._add_new_level(record.levelno, record.levelname)
+
         try:
             data = self._level_combobox.currentData()
         except RuntimeError:
@@ -230,7 +231,7 @@ class Logger(QtWidgets.QWidget):
             return
 
         if record.levelno >= data:
-            self._append_record(record)
+            self._append_record_to_text_browser(record)
         self._update_label()
 
     @Slot(int)
@@ -281,7 +282,7 @@ class Logger(QtWidgets.QWidget):
         levelno = self._level_names[name]
         for record in self._records:
             if record.levelno >= levelno:
-                self._append_record(record)
+                self._append_record_to_text_browser(record)
         self._update_label()
 
     @staticmethod
