@@ -216,10 +216,6 @@ class LoopUntilAbort(ABC):
         This method should be called if the class was initialised with `single_shot=True`,
         in order to run the [loop][..loop] method one more time.
         """
-        if not self._loop_timer:
-            msg = "The loop timer has stopped"
-            raise RuntimeError(msg)
-
         if not self._loop_timer.isSingleShot():
             self._stop_timers()
             msg = "Single shots are not enabled"
@@ -279,7 +275,7 @@ class LoopUntilAbort(ABC):
                 self._loop_error = True
                 self._stop_timers()
                 err_time = self.current_time.strftime("%d %B %Y at %H:%M:%S")
-                self.set_status_bar_text("Error occurred on " + err_time)
+                self.set_status_bar_text(f"Error occurred on {err_time}")
             else:
                 self._update_iteration_label()
 
