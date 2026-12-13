@@ -15,6 +15,8 @@ from msl.qt import (
 )
 ```
 
+The binding is chosen when `msl.qt` is imported. If only one of [PySide6] or [PyQt6] is installed, then that binding is used. If both are installed in the Python environment then [PySide6] is used by default. To explicitly specify a binding, define a `QT_API` environment variable with the value being the name of the binding that you want to use, e.g., `QT_API=PyQt6`. If you want to specify the binding, then the `QT_API` environment variable must be defined before `msl.qt` is imported.
+
 ## PyQt6 Compatibility
 
 If you are using [PyQt6] as the [binding][], the following aliases should be used instead.
