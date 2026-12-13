@@ -70,7 +70,7 @@ class LoopUntilAbort(ABC):
             loop_delay: The delay time, in milliseconds, to wait between successive
                 calls to the [loop][..loop] method.
             max_iterations: The maximum number of times to call the [loop][..loop] method.
-                The default value is `-1`, which means to loop until the program is aborted.
+                The default value is `#!py -1`, which means to loop until the program is aborted.
             single_shot: Whether to call the [loop][..loop] method once (and only once).
                 If you specify the value to be `True` then you must call the [loop_once][..loop_once]
                 method in the subclass when you want to run the [loop][..loop] one more time.

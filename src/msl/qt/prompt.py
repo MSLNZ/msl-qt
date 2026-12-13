@@ -94,8 +94,8 @@ def number(
 ) -> float | None:
     """Prompt for a floating-point number.
 
-    The entry field does not support scientific notation, e.g., `1.23e6` must be
-    entered as `1230000`. To work around this restriction, you could either specify
+    The entry field does not support scientific notation, e.g., `#!py 1.23e6` must be
+    entered as `#!py 1230000`. To work around this restriction, you could either specify
     an [SI prefix](https://en.wikipedia.org/wiki/Metric_prefix) of the value in the
     displayed message, e.g., `#!py "Enter a frequency in MHz"` or
     `#!py "Enter a time in ns"`, or you could use a [text][..text] prompt and pass
@@ -111,8 +111,12 @@ def number(
             If `None`, the text in the title bar of the active window is used.
         font: The font to use.
         initial: The initial value.
-        minimum: The minimum value that the user can enter. The default value is -[sys.float_info.max][].
-        maximum: The maximum value that the user can enter. The default value is [sys.float_info.max][].
+        minimum: The minimum value that the user can enter. The default value is the
+            maximum representable negative finite float value of the operating system
+            (based on [sys.float_info.max][]).
+        maximum: The maximum value that the user can enter. The default value is the
+            maximum representable positive finite float value of the operating system.
+            (based on [sys.float_info.max][]).
         step: The step size by which the value can be increased and decreased,
             by pressing the arrow keys or clicking the arrow buttons.
         decimals: The number of digits that are displayed after the decimal point.
@@ -272,8 +276,8 @@ def integer(
             If `None`, the text in the title bar of the active window is used.
         font: The font to use.
         initial: The initial value.
-        minimum: The minimum value that the user can enter. The default value is `-(2**31)`.
-        maximum: The maximum value that the user can enter. The default value is `(2**31)-1`.
+        minimum: The minimum value that the user can enter. The default value is `#!py -(2**31)`.
+        maximum: The maximum value that the user can enter. The default value is `#!py (2**31)-1`.
         step: The step size by which the value can be increased and decreased,
             by pressing the arrow keys or clicking the arrow buttons.
 

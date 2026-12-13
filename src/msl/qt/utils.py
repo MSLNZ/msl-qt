@@ -295,7 +295,7 @@ def screenshot(
     Args:
         widget: The widget to take a *screenshot* of.
         path: The file path to save the image to. The image format is chosen
-            based on the file extension (e.g., `.png` to save in the Portable Network
+            based on the file extension (e.g., `#!py ".png"` to save in the Portable Network
             Graphics image format). See [ImageFormat][typing.ImageFormat] for possible
             extension values.
         quality: The quality factor. Must be in the range 0 to 100 (or -1).
