@@ -222,4 +222,4 @@ convention = "google"
 max-args = 8
 
 [tool.uv.sources]
-mike = { git = "https://github.com/squidfunk/mike.git" }
+mike = { url = "https://github.com/squidfunk/mike/releases/download/2.2.0+zensical-0.1.2/mike-2.2.0+zensical.0.1.2-py3-none-any.whl" }
